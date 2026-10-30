@@ -102,6 +102,16 @@ versionCode 5（1.2.0）の公開から間もないので、更新前の利用�
 ・再生に関する軽微な不具合を修正しました
 ・再生中のシャッフルと同じシャッフルボタンを押すと、再生位置が数秒前に戻ってしまうことがある不具合を修正しました
 
+### 1.3.2 リリースノート
+
+1.3.1も公開済みだが、更新を遅らせている利用者にも1.3.0の変更が伝わるよう、1.3.0の2項目を残す。1.3.1の「シャッフルボタンで巻き戻る」は、「再生に関する軽微な不具合」にまとめた（222文字、上限500）。足すのは2行：(1) メドレーをOFFにすると、再生中の曲がフェードなしで途中で切れていた不具合（Androidだけ。OFFは次の曲から効く、という仕様をカッコで添えた。要件4.3・7.4.2）、(2) 「この曲を最初から」がOFFでも使える（画面とウィジェット）。
+
+・「最近追加」タブを新設しました。端末に最近追加した曲が、アーティストごと・追加した日ごとに並びます
+・「続きから」で再開したとき、そのキューのリピートとメドレーのON/OFFも戻るようになりました
+・メドレーをOFFにしたとき、再生中の曲がフェードなしで途中で切れてしまう不具合を修正しました（OFFは次の曲から効きます）
+・「この曲を最初から」ボタンを、メドレーOFFのときにも使えるようにしました
+・再生に関する軽微な不具合を修正しました
+
 ## English (default, en-US)
 
 ### App name
@@ -202,3 +212,13 @@ Same reason as the Japanese notes: 1.3.0 has just been published, so keep its th
 • Resuming from the "Resume" tab now also restores that queue's repeat and Medley on/off settings
 • Fixed a minor playback issue
 • Fixed an issue where tapping the shuffle button for the shuffle that is already playing could jump playback back by a few seconds
+
+### 1.3.2 release notes
+
+1.3.1 is already published; the notes still keep the 1.3.0 items for users who have not updated yet, and fold the 1.3.1 shuffle-button fix into "minor playback issues" (440 characters; the limit is 500). Two lines are new: the Medley-off cut-off fix (Android only; it takes effect from the next track) and "Play this track from the start" with Medley off.
+
+• New "Recent" tab: songs you recently added to your device, grouped by artist and by the day they were added
+• Resuming from the "Resume" tab now also restores that queue's repeat and Medley on/off settings
+• Fixed an issue where turning Medley off cut the current track short without a fade-out (it now takes effect from the next track)
+• "Play this track from the start" is now available with Medley off too
+• Fixed minor playback issues
