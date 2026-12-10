@@ -222,8 +222,9 @@ const RESCAN_AFTER_MS = 5 * 60 * 1000;
  * 保存してあるキューを続きから再生する入口（キュータブ、全曲の「シャッフル再開」）が渡す。
  *
  * restoreSettings が真のとき、続きから再開できたキューに限り、そのキューを最後に鳴らして
- * いたときのリピートとメドレーのON/OFFへ戻す（要件 5.3）。渡さない開始（アーティスト詳細の
- * シャッフルなど）は、いまの設定のまま始め、そのキューの控えもいまの設定で上書きする。
+ * いたときのリピートへ戻す（要件 5.3）。**メドレーのON/OFFは戻さない**（全体で1つ。2026-12-10、
+ * 利用者の判断）。渡さない開始（アーティスト詳細のシャッフルなど）は、いまの設定のまま始め、
+ * そのキューの控えもいまの設定で上書きする。
  */
 export type ResumeOptions = {
   restoreSettings?: boolean;
@@ -480,7 +481,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   }, []);
 
   /**
-   * いま鳴っているキューのうち、再生設定（リピート・メドレー）を控える対象のキー。
+   * いま鳴っているキューのうち、再生設定（リピート）を控える対象のキー。
    * 位置・カーソルと同じ条件で、シャッフル状態があるか、保存中の順番再生のときだけ。
    * どちらでもないキュー（保存しない再生）は queueKeyRef が 'all' のままなので、
    * 書くと全曲キューの控えを別のキューの設定で上書きしてしまう。
@@ -490,60 +491,49 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     []
   );
 
-  /** 画面のメドレーのトグル。いま鳴っているキューの控えにも書く。 */
-  const setRushOn = useCallback(
-    (on: boolean) => {
-      applyRush(on);
-      const key = persistedQueueKey();
-      if (key) void savePlaybackSettings(key, { rushOn: on }).catch(() => {});
-    },
-    [applyRush, persistedQueueKey]
-  );
+  /**
+   * 画面のメドレーのトグル。メドレーのON/OFFは、キューごとには控えない（全体で1つ。
+   * 続きから再開でも戻さない。2026-12-10、利用者の判断。→ restorePlaybackSettings）。
+   */
+  const setRushOn = applyRush;
 
   const currentPlaybackSettings = useCallback(
-    (): Required<QueuePlaybackSettings> => ({
+    (): Required<Pick<QueuePlaybackSettings, 'repeat'>> => ({
       repeat: RetracksPlayer.getStatus().repeatMode ?? RepeatMode.All,
-      rushOn: rushOnRef.current,
     }),
     []
   );
 
   /**
-   * キューに控えてあった再生設定へ戻し、いま有効な設定を返す（キューの控えに書く値）。
-   * 控えに無い項目は、いまの設定のまま。
+   * キューに控えてあったリピートへ戻し、いま有効な設定を返す（キューの控えに書く値）。
+   * 控えに無ければ、いまの設定のまま。
+   *
+   * **メドレーのON/OFFは戻さない**（2026-12-10、利用者の判断。「いま聴いているメドレー設定のまま
+   * 再生したい」。当初〔2026-10-27〕は戻していた）。控えにメドレーが書いてあっても（旧版が書いた
+   * もの）読まない。復元でトグルを動かす処理を足し戻さない。
    *
    * 次の順序を守ること。
    * - queueKeyRef を新しいキューへ切り替えた**後**に呼ぶ。リピートの変更は
    *   onRepeatModeChange で届き、そのとき queueKeyRef のキューの控えに書かれる。
    *   切り替え前に呼ぶと、戻した値が前のキューの控えに入る
-   * - **setQueue() の前**に呼ぶ。区間は MediaItem に焼き込まれ、setSegment() は
-   *   鳴っている曲を組み直さない（requirements 7.4.1）ので、後で呼ぶと1曲目だけ
-   *   前の区間のまま鳴る。state だけ変えて区間設定の effect（350ms後）に任せるのも同じ
+   * - **setQueue() の前**に呼ぶ（下の setSegment のため）
    */
   const restorePlaybackSettings = useCallback(
-    (saved: QueuePlaybackSettings): Required<QueuePlaybackSettings> => {
+    (saved: QueuePlaybackSettings): Required<Pick<QueuePlaybackSettings, 'repeat'>> => {
       const current = currentPlaybackSettings();
-      const next = {
-        repeat: saved.repeat ?? current.repeat,
-        rushOn: saved.rushOn ?? current.rushOn,
-      };
+      const next = { repeat: saved.repeat ?? current.repeat };
       if (next.repeat !== current.repeat) RetracksPlayer.setRepeatMode(next.repeat);
-      if (next.rushOn !== current.rushOn) {
-        applyRush(next.rushOn);
-        // 区間設定の effect は350ms後。それより前にアプリが終わっても、次の起動で
-        // ネイティブが引き継いだ区間とずれないよう、ここでも保存する
-        const stored: StoredSegmentSettings = { ...settingRef.current, rushOn: next.rushOn };
-        void writeJson(StorageKeys.settings, stored).catch(() => {});
-      }
-      // 比べて送るかを決めない。current は JS の ref で、ネイティブに届いた値ではない:
-      // トグルの直後（350ms以内）は、ref が新しくても区間設定の effect がまだ送っておらず、
-      // ネイティブは前の区間のまま。そこで「変更なし」として送らずに setQueue() すると、
-      // 1曲目だけ前の区間で組まれる。同じ値ならネイティブは何もしない（Android は等値で
-      // 戻る。iOS は代入するだけ）ので、常に送って害はない
-      RetracksPlayer.setSegment(toSegmentInput(next.rushOn, settingRef.current));
+      // いまのメドレーの区間を、ネイティブへ必ず送る。区間は MediaItem に焼き込まれ、
+      // setSegment() は鳴っている曲を組み直さない（requirements 7.4.1）ので、setQueue() の後だと
+      // 1曲目だけ前の区間のまま鳴る。比べて送るかを決めない：JS の ref は、ネイティブに届いた値では
+      // ない。トグルの直後（350ms以内）は、区間設定の effect がまだ送っておらず、ネイティブは
+      // 前の区間のまま。そこで「変更なし」として送らずに setQueue() すると、1曲目だけ前の区間で
+      // 組まれる。同じ値ならネイティブは何もしない（Android は等値で戻る。iOS は代入するだけ）ので、
+      // 常に送って害はない
+      RetracksPlayer.setSegment(toSegmentInput(rushOnRef.current, settingRef.current));
       return next;
     },
-    [applyRush, currentPlaybackSettings]
+    [currentPlaybackSettings]
   );
 
   const addLog = useCallback((line: string) => {
@@ -1040,7 +1030,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
    * meta が null なら、保存済みのメタデータには触れない（全曲、または続きから）。
    *
    * options.restoreSettings が真で、保存済みの1巡を続きから再開できたときに限り、
-   * リピートとメドレーのON/OFFをそのキューの控えへ戻す（→ ResumeOptions）。
+   * リピートをそのキューの控えへ戻す（→ ResumeOptions。メドレーは戻さない）。
    */
   const startShuffleQueue = useCallback(
     async (
@@ -1198,7 +1188,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         orderedLiveRef.current = true;
         setActiveQueueKey(key);
 
-        // 始め直しなので、リピートとメドレーの控えは、いまの設定で上書きする
+        // 始め直しなので、リピートの控えは、いまの設定で上書きする
         // （戻すのは「続きから」の入口だけ。→ ResumeOptions）。
         // 並び（saveOrdered）より先に列へ入れる。後ろに置くと、並びの保存を待つ間に
         // onRepeatModeChange が書いた新しいリピートを、開始時点の古い値で上書きする

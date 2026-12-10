@@ -206,9 +206,10 @@ JS 側はキューを積むときにリピートを上書きしない。上書�
 設定が再生のたびに戻ってしまう。
 
 **例外：続きから再開の入口だけ、キューを最後に鳴らしていたときのリピートへ戻す**
-（2026-10-27。メドレーのON/OFFも同じ。10.4「キューごとの再生設定」）。再開の入口は、
-キュータブの行と全曲のFAB（「シャッフル再開」）。それ以外の開始は、これまでどおり
-いまの設定のまま始める。
+（2026-10-27。10.4「キューごとの再生設定」）。再開の入口は、キュータブの行と全曲のFAB
+（「シャッフル再開」）。それ以外の開始は、これまでどおりいまの設定のまま始める。
+**メドレーのON/OFFは戻さない**（全体で1つ。2026-12-10、利用者の判断：「いま聴いている
+メドレー設定のまま再生したい」。当初は、リピートと一緒に戻していた）。
 
 ---
 
@@ -261,7 +262,7 @@ UI上は「1巡」の概念自体を出さず、プレイヤー画面ヘッダ�
   鳴り出すのは、メドレーOFFで違和感がある。メドレーONでも、区間の頭から鳴らす）。
   全曲のFAB（「シャッフル再開 N/M」。`restorePosition`を渡す）は、保存位置から。
   同じキューの始め直し（一時停止中にもう一度押した、など）も、止めた続きを頭に戻さないよう、
-  保存位置から。リピート・メドレーのON/OFFを戻す入口（`restoreSettings`。キュータブの行と
+  保存位置から。リピートを戻す入口（`restoreSettings`。キュータブの行と
   全曲のFAB）とは別の条件。判定は`src/shuffleRestart.ts`の`shouldSeekToSavedPosition()`
   （`npm run check:keep-playing`）
 - 保存の上限：全曲は、上限であふれても残す（1巡の進捗が押し出されないように。利用者が
@@ -920,42 +921,46 @@ TSX（`@expo/ui/swift-ui`のコンポーネント、`'widget'`ディレクティ
   読み込みが済んでから（`seekWhenLoaded()`。1247曲のキューでは直後のシークが無視される）。
   どちらも v2.48
 
-**キューごとの再生設定（リピート・メドレーのON/OFF）**（2026-10-27 実装、`feat/resume-playback-settings`）
+**キューごとの再生設定（リピート。メドレーは戻さない）**（2026-10-27 実装、`feat/resume-playback-settings`。
+メドレーを外したのは2026-12-10、`fix/shuffle-start-from-head`）
 
-キューごとに`{ repeat, rushOn }`を`retracks:playback-settings:v1:<キー>`に控え、続きから
-再開するときに戻す。区間の数値（開始位置・長さ・フェード）はキューごとには持たず、
-全体で1つのまま。
+キューごとにリピートを`retracks:playback-settings:v1:<キー>`に控え、続きから再開するときに戻す。
+
+**メドレーのON/OFFは、キューごとに控えず、戻さない**（2026-12-10、利用者の判断：「いま聴いている
+メドレー設定のまま再生したい」）。当初は`{ repeat, rushOn }`を控えて戻していたが、メドレーOFFで
+聴いているときにキュータブの行や全曲のFABを押すと、そのキューの最後の値（ON）へ勝手に切り替わる、
+という指摘を受けて外した。メドレーは全体で1つ（ON/OFFも区間の数値も、`StorageKeys.settings`）。
+1.3.0・1.3.1が書いた控えの`rushOn`は、読まない・書き直さない（保存層は項目を通すだけ）。
+以下の表・箇条のうち、メドレーに触れる行は外した。「戻す」はリピートだけを指す。
 
 | いつ | 何をする |
 |---|---|
-| 続きから再開（キュータブの行、全曲のFAB） | 控えがあれば、リピートとON/OFFをそのキューの値へ戻す。控えに無い項目、または保存済みの1巡を再開できなかったときは、いまの設定のまま |
+| 続きから再開（キュータブの行、全曲のFAB） | 控えがあれば、リピートをそのキューの値へ戻す。控えに無い、または保存済みの1巡を再開できなかったときは、いまの設定のまま。**メドレーはいまのまま** |
 | それ以外の開始（詳細画面のシャッフル・順番再生、曲タップ等） | いまの設定のまま始め、**そのキューの控えをいまの設定で上書きする**（保存済みの1巡を続きから再生するシャッフルでも同じ） |
 | リピートの変更（画面・ウィジェット） | `onRepeatModeChange`で、鳴っているキューの控えへ書く |
-| メドレーのトグル | トグルの時点で、鳴っているキューの控えへ書く |
 | 起動時、生きているセッションへ合流 | ウィジェットがJSの動いていない間に変えたリピートを、鳴っているキューの控えへ写す |
 
 - **書くのは、位置・カーソルと同じ条件のときだけ**（シャッフル状態があるか、保存中の順番再生）。
   保存しない再生はキーが`all`のままなので、書くと全曲の控えを別のキューの設定で上書きする
-- **戻す順序**：キューのキーを切り替えた**後**、`setQueue()`の**前**。区間はMediaItemに焼き込まれ、
-  `setSegment()`は鳴っている曲を組み直さない（7.4.1）ので、`setQueue()`の後や、stateだけ変えて
-  区間設定のeffect（350ms後）に任せると、1曲目だけ前の区間のまま鳴る。リピートは、
-  切り替え前に戻すと、値が前のキューの控えに書かれる
+- **戻す順序**：キューのキーを切り替えた**後**、`setQueue()`の**前**。リピートは、
+  切り替え前に戻すと、値が前のキューの控えに書かれる。`setQueue()`の前に呼ぶのは、下の`setSegment()`のため
+  （区間はMediaItemに焼き込まれ、`setSegment()`は鳴っている曲を組み直さない。7.4.1）
 - **控えは、切り替える前に読む**（位置と同じ理由）。始める側の「いまの設定で書く」を先に
   走らせると、戻すはずの値を潰す
-- **復元では、ネイティブの区間を比べずに必ず送る**（`restorePlaybackSettings()`の`setSegment()`）。
+- **復元では、いまのメドレーの区間を、ネイティブへ必ず送る**（`restorePlaybackSettings()`の`setSegment()`）。
   比較相手の`rushOnRef`はJSの値で、ネイティブに届いた値ではない。メドレーをトグルして350ms以内
-  （effectがまだ送っていない間）に、控えが同じ値のキューを再開すると「変更なし」とみなされ、
-  `setQueue()`が前の区間で1曲目を組む。同じ値ならネイティブは何もしない（Androidは等値で戻る、
-  iOSは代入だけ）ので、常に送って害はない。**エミュレータで再現して直した**（v2.78）
+  （effectがまだ送っていない間）に再開すると、送らないままでは`setQueue()`が前の区間で1曲目を組む。
+  同じ値ならネイティブは何もしない（Androidは等値で戻る、iOSは代入だけ）ので、常に送って害はない。
+  **エミュレータで再現して直した**（v2.78。メドレーを戻さなくなっても、この送信は残す）
 - **開始時点の控えは、並びの保存（`saveOrdered`）より先に保存の列へ入れる**（`playFrom`・
   `resumeOrdered`）。`savePlaybackSettings`も`saveOrdered`も同じ列（`serialized`）に並ぶので、
   後ろに置くと、並びの保存を待つ間に`onRepeatModeChange`が書いた新しいリピートを、開始時点の
   古い値が上書きする。保存層の振る舞いは`npm run check:queue-settings`（`tools/check-queue-settings.ts`、
   8項目）で確かめる。`serialized`を外すと3と8が失敗する
-- **メドレーのON/OFF自体も保存する**（`StorageKeys.settings`の`rushOn`）。以前はJS側が毎回ONで
+- **メドレーのON/OFF自体は、全体で1つ保存する**（`StorageKeys.settings`の`rushOn`）。以前はJS側が毎回ONで
   始まり、ネイティブが引き継いだ区間（OFF）を、起動の350ms後にONで組み直していた（変更前の
   コードで、OFFで強制終了→再起動するとONに戻ることを実測）。保存は、ネイティブへ送る値と同じ
-  区間設定のeffectで行う（続きから再開で戻した値はトグル操作を通らないため）
+  区間設定のeffectで行う（トグル操作の時点だけで書くと、350msの間に終了したとき保存が漏れる）
 - 控えは、キューを消す・保存上限であふれると一緒に消える（`removeQueueFiles()`）
 - **iOSの差**：iOSはネイティブがリピートを保存しないので、コールドスタートのたびに全曲へ戻る
   （メドレーは、今回からAndroidと同じく起動をまたいで残る）。続きから再開では、控えから戻る
@@ -2621,3 +2626,4 @@ Play Consoleの最適化率・縮小率が`-`で、その意味と要件への�
 | v2.108 | 2026-10-30 | **`fix/medley-off-next-track`（v2.105〜v2.107。メドレーOFFの切断、ボタンの文言と「最初から」のOFF時表示、「通しで再生」の控えの不具合）を`main`へ`--ff-only`でマージし、`origin/main`へpushした**（利用者の指示「マージとプッシュお願いします」。マージ時に`main`が先へ進んでいた：`a424b80`〔紹介ページ・READMEのemダッシュの置換。利用者の別の作業。変更ファイルは本ブランチと重ならない〕。fast-forwardできなかったので、いったん報告して指示を待ち、「推奨で進めて」との指示で、ブランチ（ローカルのみで未push）を`main`の上へrebaseした〔競合なし。4コミット〕。rebase後に`npx tsc --noEmit`（exit 0）、`check:i18n`（ja・en各193キー）・`check:queue-settings`（8項目）・`check:keep-playing`（13項目）・`check:recent-groups`（13項目）が通ることを確認してから、`--ff-only`でマージした〔`a424b80..b387afe`〕。Androidのreleaseビルドは、rebase前の同じ内容で成功を確認済み〔`main`側の変更はREADME・紹介ページだけなので、ビルドのやり直しはしていない〕。実機確認はエミュレータまで〔Pixel 11は未確認〕。ブランチはローカルのみで、`git branch -d`で削除した〔リモートには上げていなかったので、リモート側の削除は無い〕。この履歴の行と`development-history.md`の「未マージ」表記の修正は、`main`への続きのコミットで、同じpushに含めた。**未リリース**：1.3.2として出すかは未定。出す場合は、ネイティブを変えたので、購入と復元を内部テストトラックで再確認する〔規則〕。iOSは変更なし・未確認、ウィジェットの二度押しは未確認 |
 | v2.109 | 2026-10-30 | **1.3.2（Android versionCode 11・iOS ビルド24）のリリース準備を行い、AABを作り、IPAを App Store Connect へアップロードした**（`chore/release-1.3.2`、`main`へ未マージ。**Play Consoleへの提出と、iOSのTestFlight確認・審査提出はしていない**。利用者の方針：「両OSともテストしてから昇格させる」）。**前提**：利用者の報告で、1.3.1は両OSとも公開された（公開日は両ストアの管理画面で未確認）。1.3.2に載せるのは、`main`へ入れた v2.105〜v2.108（メドレーOFFで鳴っている曲がフェードなしで切れる不具合の修正、「この曲を最初から」のOFF時表示とボタンの文言、「通しで再生」の控えの不具合の修正）。**版**：`app.json`を`version` 1.3.1→1.3.2・`android.versionCode` 10→11（修正と軽微なUI調整なのでパッチ版）。git管理外の`android/app/build.gradle`も手で合わせた（`expo prebuild`はしていない。13.5）。**掲載文**：`docs/google-play-listing.md`・`docs/ios-app-store-listing.md`に1.3.2のリリースノートを日英で追加した（Android 日222字・英440字、上限500）。1.3.0の2項目を残し（更新を遅らせている利用者向け）、1.3.1の修正は「軽微な不具合」にまとめた。**iOSの文面には、メドレーOFFの切断の修正を書かない**：iOSには無かったはず（コードを読んだ限り、`activeSegment`が曲ごとに決まる。実行して確かめていない）。足すのは「最初から」がOFFでも使える、の1行だけ。**ビルド前の検査**：`npx tsc --noEmit`（exit 0）、`check:i18n`（ja・en各193キー）、`check:queue-settings`（8項目）、`check:keep-playing`（13項目）、`check:recent-groups`（13項目）。**Android（AAB）**：`./gradlew bundleRelease`（JDK 17、全アーキテクチャ、`nice -n 10`、3分8秒、`expo prebuild`なし）→`build-output/retracks-1.3.2-vc11.aab`（82,584,936バイト、git管理外）。出荷物そのものを測った：署名の証明書SHA-256が`release.jks`と一致し、1.3.xと同じ`52:F3:1B:98:…:3B:D6:3A`、manifestが`versionCode 11`・`versionName 1.3.2`、debuggableでない、権限15個、ABIは4つ、JSバンドル（SHA-256 `cd8940a7…`）に新しい文言とコード（`oneShotHintActiveOff`・`Normal playback`・`canKeepActiveShuffle`ほか）があり、古い文言（`Play the whole track`・`Reverts from the next track`）は無い。**`mapping.txt`は公開済みのversionCode 10と違う**（`cmp`で差。Kotlinの`SegmentController`・`PlaybackService`・`RetracksPlayerModule`・`RetracksWidgetProvider`を変えたため）。**R8の結果が変わったので、購入と復元の再確認は規則上必須**（13.8）。`docs/private/mapping/1.3.2-vc11/`へ保管した（APKのビルドで上書きされる前に）。**releaseの動作確認**（エミュレータ`Filto_API_36`〔API 36、arm64〕を私が起動して使い、終わったら止めた）：arm64のみ・debug署名のrelease APK（13.7。49秒）を新規インストール。**このAPKのJSバンドルは、AABのJSバンドルとSHA-256が一致した**（`cd8940a7…`）。曲は150秒の正弦波3曲。(1) 起動し、3曲を読み込み、versionCode 11／1.3.2。新しい文言（「Play only the set segment, then skip ahead」「Normal playback」「Play this track normally」）が出る。(2) メドレーOFFでも「最初から」ボタンが出る。(3) 区間付きの曲の途中でOFF→区間の終わりの約2秒前から0 dB→無音にフェードアウトし（音量は`dumpsys media.audio_flinger`の`L dB`列を端末上で約100Hz採取。7.4.2）、次の曲は全曲再生（`buffered position`が70000超）。(4) OFFで「最初から」を押す→位置0・区間なし。(5) 降順に並べた曲リストの先頭から新しいキューを始めて「次の曲」→bが鳴る（古い不具合なら、前のキューの控えの曲が書き戻される）。(6) logcatに`FATAL EXCEPTION`・`has been rejected`・`NullPointerException`・`ReferenceError`・`Invariant Violation`は0件（RevenueCatの`Billing is not available`は、エミュレータにPlayの課金が無いため。既知）。**iOS**：`main`から切った`chore/release-1.3.2`（`1ded219`）から、`DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`で`npx --no-install eas-cli@25.3.0 build --local --platform ios --profile production --non-interactive --output …`（Xcode 27、`nice -n 10`）。ビルド番号は23→24（`appVersionSource: remote`）。ログに`expo-doctor`の「パッケージ10件が最新でない」の助言が出たが、ビルドは成功（今回の範囲外）。**IPAの確認**：`CFBundleShortVersionString 1.3.2`・`CFBundleVersion 24`、ウィジェット拡張（ExpoWidgetsTarget）も同じ1.3.2／24、最低iOS 16.4、`UIApplicationSceneManifest`あり、署名は`iPhone Distribution: Masashi Yasaka (3L2FPFG722)`・プロファイルはApp Store用（`*[expo] com.yskms.retracks AppStore`、有効期限2027-04-12、`get-task-allow` false、端末限定なし）、JSバンドル（`main.jsbundle`）に新しい文言とコードがあり、古い文言は無い。**アップロード**：`eas submit -p ios --path build-output/retracks-1.3.2.ipa --profile production --non-interactive`（提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`）。CLIが「successfully uploaded to App Store Connect」と出した。**Appleの処理（5〜10分）が済んだか、TestFlightに現れたかは未確認**（処理完了のメールは私には見えない）。**未確認**：Pixel 11・iPhone 8の実機、購入と復元（エミュレータでは不可。内部テストトラックで）、iOSでの実行（iOSのJSの変更は文言と、ボタンを常時出すことだけ）、Androidウィジェットの二度押し・OFFでの見た目、音量の戻し（約0.15秒）が耳で気にならないか。**後片付け**：アップロード済みのIPAを削除した（再生成するとビルド番号は25になる）。エミュレータから`retracks`をアンインストールし、仕込んだ曲を消して再スキャンした（MediaStoreは0件）。私が起動したエミュレータを止め、検証用のAPKを削除した（AABは、利用者がアップロードするまで`build-output/`に残す）。Metroは起動していない。**次**（利用者）：(Android) AABをPlay Consoleの内部テストへアップロードして確認（購入と復元を含む。versionCode 11はアップロードすると再利用できない）→本番へ昇格。「管理対象の公開」はオフなので、**審査を通ると自動で公開される。段階的公開の割合は提出時に決める**。(iOS) TestFlightに現れたら、iPhone 8で確認→App Store Connectで1.3.2のバージョンページを作り、ビルド24と「新機能」（`docs/ios-app-store-listing.md`の1.3.2）を設定して審査へ。リリース方法は手動。 |
 | v2.110 | 2026-12-10 | **アーティスト／アルバムのシャッフルボタンなどで、別のキューから切り替えて保存済みの1巡を再開するとき、曲を頭から鳴らすようにした**（`fix/shuffle-start-from-head`、`main`へ未マージ。JSのみ）。利用者の依頼：「違うキューが再生されている時に再開となったときは、曲の頭から再生してほしい。特にメドレーOFFで、アーティストタブからシャッフルボタンで再開になった時に、曲の途中から始まるのが違和感がある。メドレーONでは違和感なかった」。**決めたこと**：曲（カーソル）は戻し、位置だけ戻さない。対象はメドレーのON/OFFによらず全部（ONでは区間の頭から鳴る）。保存位置から鳴らすのは、全曲のFAB（`restorePosition`）と、同じキューの始め直し（一時停止中に押した、など）だけ。**キュータブの行も頭から**（初版では行も保存位置から鳴らしていたが、利用者の指示で変えた。順番再生〔`seq:`〕の行も同じ）。**実装**：`startShuffleQueue()`と`resumeOrdered()`が切り替え前のキー（`queueKeyRef`）を控え、`shouldSeekToSavedPosition()`（`src/shuffleRestart.ts`、依存なしの純粋な関数）が偽なら`seekWhenLoaded()`を呼ばない。保存位置は、`setQueue()`が出す`onTrackChange`が0に書き戻す（既存の挙動）ので、書き直しは足していない。**検査**：`npm run check:keep-playing`（13→18項目）、`check:queue-settings`（8項目）、`npx tsc --noEmit`が通った。**未確認**：実機・エミュレータでの動作（この版では動かしていない。`node_modules`が無かったので`npm ci`した）。同じキューの一時停止中の分岐（保存位置から）と、全曲のFABが保存位置から鳴ることも、判定の関数の検査だけで、画面は未確認。 |
+| v2.111 | 2026-12-10 | **「続きから」の入口（キュータブの行・全曲のFAB）で、メドレーのON/OFFを戻さないようにした**（`fix/shuffle-start-from-head`、`main`へ未マージ。JSのみ）。利用者の依頼：「メドレーOFFで聴いているとき、FABや続きからタブから再生すると、メドレーONに勝手に戻されることがあるか（逆も）」→あると答え→「いま聴いているメドレー設定のまま再生したい。変えましょう」。**直したこと**：`restorePlaybackSettings()`はリピートだけを戻し、メドレーの値は`rushOnRef`のまま（`setSegment()`は、350ms以内のトグルのずれのため残す）。`setRushOn`は控えへ書かず、`applyRush`そのもの。`currentPlaybackSettings()`はリピートだけ返す。保存層（`queueStore.ts`）は変えていない（`rushOn`は旧版の控えを通すために型に残し、再生側は読まない・書かない。`check:queue-settings`の8項目は、そのまま通る）。**リピートは戻したまま**（利用者へ「同じ仕組みで、行・FABで戻る」と説明し、変えるかは未決）。**ストア掲載文**：現行の掲載文（`docs/google-play-listing.md`の主な機能・`docs/ios-app-store-listing.md`の説明文）に「リピートとメドレーのON/OFFも元に戻ります」とあり、この変更が出荷されると実際と合わなくなる。リピートの扱いが決まってから、次のリリース前に直す（1.3.0のリリースノートは当時の事実なので直さない）。**検査**：`npx tsc --noEmit`、`check:queue-settings`（8項目）、`check:keep-playing`（19項目）が通った。**未確認**：実機・エミュレータ（OFFで聴きながら行・FABを押してOFFのままか、ONで聴きながら押してONのままか）。 |

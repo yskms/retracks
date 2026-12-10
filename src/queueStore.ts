@@ -148,14 +148,17 @@ export async function loadQueueMeta(queueKey: string): Promise<QueueMeta | null>
 // ---- キューごとの再生設定 ------------------------------------------------
 
 /**
- * キューごとに控える再生設定。項目ごとに有無が違う（旧データには無い。リピートだけ、
- * メドレーだけが書かれることもある）ので、どちらも省略できる。無い項目は、再開しても
- * いまの設定に触らない。
+ * キューごとに控える再生設定。項目ごとに有無が違う（旧データには無い）ので、どちらも省略できる。
+ * 無い項目は、再開してもいまの設定に触らない。
+ *
+ * **いま書くのはリピートだけ**。メドレーのON/OFFは、キューごとには控えない（全体で1つ。
+ * 2026-12-10、利用者の判断）。`rushOn`は、1.3.0・1.3.1が書いた控えを読み捨てずに通すために
+ * 型に残してあるだけで、再生側（src/playback.tsx）は読まない・書かない。
  */
 export type QueuePlaybackSettings = {
   /** Player.REPEAT_MODE_* と同じ値（RepeatMode）。 */
   repeat?: number;
-  /** メドレー（RUSH）のON/OFF。 */
+  /** メドレー（RUSH）のON/OFF。旧版が書いたもの。いまは使わない（上の説明）。 */
   rushOn?: boolean;
 };
 
@@ -171,7 +174,7 @@ export async function loadPlaybackSettings(
 }
 
 /**
- * 渡した項目だけを書き換える（リピートの変更でメドレーの保存値を消さない）。
+ * 渡した項目だけを書き換える（ほかの項目を消さない）。
  * 読んで書き戻すので、ほかの保存と同じ列に並べる（serialized）。
  */
 export function savePlaybackSettings(
