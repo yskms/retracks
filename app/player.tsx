@@ -3,7 +3,7 @@
  * 再生操作、RUSH の区間設定、再生キューをここに集約する。
  */
 
-import { memo, useCallback, useRef, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import {
   Alert,
   FlatList,
@@ -219,6 +219,18 @@ export default function PlayerScreen() {
     },
     [removeFromQueue, t]
   );
+  // 行のkeyは「曲ID + 同じ曲が何番目に現れるか」にする。添字を入れてはいけない：1曲外すと、
+  // それ以降の全行のkeyが変わり、描画範囲の数十行（スワイプ枠と画像つき）が作り直される
+  // （Pixel 3・900曲のキューで、外してから画面が変わるまで約2秒かかった）。
+  // 同じ曲が2回入るキューもあるので、IDだけにもしない。
+  const queueKeys = useMemo(() => {
+    const seen = new Map<string, number>();
+    return queue.map((track) => {
+      const nth = seen.get(track.id) ?? 0;
+      seen.set(track.id, nth + 1);
+      return `${track.id}:${nth}`;
+    });
+  }, [queue]);
   // 鳴っている曲の行と、最後の1曲は外せない（外すと音が切れる。スワイプも出さない）
   const canSwipeRemove = queue.length > 1;
   const renderQueueItem = useCallback(
@@ -252,7 +264,7 @@ export default function PlayerScreen() {
       <FlatList
         ref={listRef}
         data={queue}
-        keyExtractor={(item, index) => `${item.id}:${index}`}
+        keyExtractor={(item, index) => queueKeys[index] ?? `${item.id}:${index}`}
         contentContainerStyle={styles.listContent}
         initialNumToRender={15}
         windowSize={11}
