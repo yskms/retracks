@@ -69,7 +69,7 @@ Non-Stop Medley of Your Music
 上限170文字以内。
 
 ```text
-Medley playback: choose where each song starts and how long it plays, then the next follows, like a DJ set. Rediscover forgotten tracks you own. No streaming.
+Choose where each song starts and how long it plays. RE:TR4CKS moves on automatically, like a DJ set. Rediscover forgotten favorites in your music library. No streaming.
 ```
 
 ### What's New in This Version
@@ -275,7 +275,7 @@ offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,son
 ```text
 クラブでDJがプレイするように、ライブラリの曲をメドレーで次々に。
 
-RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次の曲へ自動で進む「メドレー」機能を備えた音楽プレイヤーです。ストリーミングは使わず、端末のメディアライブラリの曲をオフラインで再生します。つないで聴いていくと、忘れていた曲で、その日のミックスが生まれます。
+RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次の曲へ自動で進む「メドレー」機能を備えた音楽プレイヤーです。ストリーミングは使わず、端末のメディアライブラリの曲をオフラインで再生します。次々と曲をつないでいくことで、忘れていた曲にも出会える、その日のミックスが生まれます。
 
 昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
 
@@ -334,7 +334,7 @@ UTF-8で93バイト。上限100バイト以内。
 ### メモ
 
 ```text
-RE:TR4CKS is an offline music player designed around a specific listening experience: rediscovering music already available in the user’s media library.
+RE:TR4CKS is a music player designed around a specific listening experience: rediscovering music already available in the user’s media library. It plays that music offline and does not stream.
 
 Users with large personal music libraries often return to the same familiar tracks while older album tracks and forgotten music remain untouched. RE:TR4CKS is designed to bring those tracks back into rotation.
 
@@ -360,7 +360,7 @@ Because RE:TR4CKS plays music from the device media library and does not include
 
 A screen recording demonstrating the primary experience is attached.
 
-The app does not include streaming, analytics, tracking, cloud synchronization, or accounts. The free tier shows a non-personalized banner ad (Google AdMob); a Pro monthly auto-renewable subscription (RevenueCat) removes it. The Pro screen is reachable from Settings. To test the subscription without a real charge, please use a Sandbox Apple ID (Settings > App Store > Sandbox Account on the review device, or App Store Connect > Users and Access > Sandbox Testers).
+The app does not include streaming, cloud synchronization, or accounts, and it has no analytics or tracking code of its own. Data is collected only by the third-party SDKs declared in App Privacy: the Google Mobile Ads SDK (non-personalized ads only; the app does not use ATT or the IDFA) and RevenueCat (purchases). The free tier shows a non-personalized banner ad (Google AdMob); a Pro monthly auto-renewable subscription (RevenueCat) removes it. The Pro screen is reachable from Settings. To test the subscription without a real charge, please use a Sandbox Apple ID (Settings > App Store > Sandbox Account on the review device, or App Store Connect > Users and Access > Sandbox Testers).
 
 Photo Library APIs are referenced by an included image-processing library. RE:TR4CKS does not provide a photo picker and does not upload photos or music.
 ```
