@@ -116,12 +116,19 @@ class PlaybackService : MediaSessionService() {
     }
   }
 
-  /** 次回サービス単体で復元できるよう、いまの位置を控える。 */
-  fun saveState() {
+  /**
+   * 次回サービス単体で復元できるよう、いまの位置を控える。
+   *
+   * [currentIndex] を渡すと、鳴っている曲の添字をプレイヤーから読まず、その値を控える。
+   * コントローラ（RetracksPlayerModule）経由でキューを変えた直後は、コントローラ側の値が先に更新され、
+   * ここで読むサービス側のプレイヤーには、少し遅れて届く（実測：鳴っている曲より前の1曲を外した直後、
+   * コントローラは 2、サービス側は 3 のまま）。直後に読むと、新しい並びに古い添字を控えてしまう。
+   */
+  fun saveState(currentIndex: Int? = null) {
     val player = mediaSession?.player ?: return
     QueueStore.saveState(
       this,
-      player.currentMediaItemIndex,
+      currentIndex ?: player.currentMediaItemIndex,
       player.currentPosition,
       segmentController?.segment,
       player.repeatMode
@@ -280,8 +287,10 @@ class PlaybackService : MediaSessionService() {
    * （詰めないと、離れるときの [restoreClippedItem] が別の項目を消して、控えの曲を差し込む）。
    * 外した添字がちょうど控えの添字なら、その曲はもう無いので控えを捨てる。
    * 次回サービス単体で復元できるよう、位置も控え直す（添字が変わっているため）。
+   * [newCurrentIndex] は、外したあとの鳴っている曲の添字（コントローラが返す値）。サービス側の
+   * プレイヤーは、この時点ではまだ外す前の添字を返すので、読まずに渡してもらう（[saveState]）。
    */
-  fun onQueueItemRemoved(index: Int) {
+  fun onQueueItemRemoved(index: Int, newCurrentIndex: Int) {
     val fullIndex = fullPlaybackIndex
     if (fullIndex != null) {
       when {
@@ -292,7 +301,7 @@ class PlaybackService : MediaSessionService() {
         }
       }
     }
-    saveState()
+    saveState(newCurrentIndex)
   }
 
   /** 「通しで再生」している曲の添字。していなければ null。 */

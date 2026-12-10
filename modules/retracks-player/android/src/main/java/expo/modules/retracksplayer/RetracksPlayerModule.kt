@@ -980,7 +980,7 @@ class RetracksPlayerModule : Module() {
         tracks = list
         // ウィジェットから復元できるよう、ネイティブ側の控えも同じ並びにする
         appContext.reactContext?.let { QueueStore.saveTracks(it, list, QueueStore.loadKey(it)) }
-        PlaybackService.instance?.onQueueItemRemoved(index)
+        PlaybackService.instance?.onQueueItemRemoved(index, c.currentMediaItemIndex)
         refreshSnapshot()
         promise.resolve(c.currentMediaItemIndex)
       }
