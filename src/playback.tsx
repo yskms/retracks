@@ -75,7 +75,7 @@ import {
   startNextCycle,
   type ShuffleState,
 } from './shuffle';
-import { canKeepActiveShuffle } from './shuffleRestart';
+import { canKeepActiveShuffle, shouldSeekToSavedPosition } from './shuffleRestart';
 import { clearAll, readJson, StorageKeys, writeJson } from './storage';
 
 type PlaybackValue = {
@@ -1043,6 +1043,9 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       meta: QueueMeta | null,
       options?: ResumeOptions
     ) => {
+      // 切り替える前に鳴っていたキュー。下で queueKeyRef を書き換える前に控える
+      // （保存位置から鳴らすかの判定に使う。→ shouldSeekToSavedPosition）
+      const activeKeyBefore = queueKeyRef.current;
       // 保存してある再生位置は、キューを切り替える前に読む。setQueue() が出す
       // onTrackChange のハンドラが「曲が変わった」として位置を 0 に書き戻すため、
       // setQueue() のあとに読むと 0 になり、保存した位置まで戻れなかった
@@ -1091,7 +1094,17 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
 
       await RetracksPlayer.setQueue(ordered, state.cursor, key);
 
-      if (resumed) {
+      // 続きから再開の入口と、同じキューの始め直しだけ、曲の途中から鳴らす。シャッフルボタンなどで
+      // 別のキューから切り替えたときは、曲（カーソル）だけ戻して頭から鳴らす。位置は、この
+      // setQueue() が出す onTrackChange が 0 に書き戻すので、保存し直す必要は無い
+      if (
+        shouldSeekToSavedPosition({
+          resumed,
+          isResumeEntry: options?.restoreSettings === true,
+          activeKey: activeKeyBefore,
+          key,
+        })
+      ) {
         if (typeof savedPosition === 'number' && savedPosition > 1000) {
           await seekWhenLoaded(savedPosition, ordered.length, state.cursor);
         }

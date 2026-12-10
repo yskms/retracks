@@ -1,6 +1,6 @@
 /**
- * 鳴っているシャッフルのキューを、もう一度始める操作を、積み直さずに済ませてよいかの判定
- * （src/shuffleRestart.ts）を確かめる。
+ * 鳴っているシャッフルのキューを、もう一度始める操作を、積み直さずに済ませてよいかの判定と、
+ * 再開した曲を保存位置から鳴らすかの判定（どちらも src/shuffleRestart.ts）を確かめる。
  * 判定を呼ぶ側（src/playback.tsx の playTracks）と、実際に巻き戻らないことは、ここでは確かめない。
  * そちらはエミュレータで、修正の前後を同じ操作で比べる（docs/requirements.md 13.9）。
  *
@@ -9,7 +9,13 @@
 // このプロジェクトは @types/node を入れていないので、型なしで読む
 const assert = require('assert');
 
-import { canKeepActiveShuffle, sameIdSet, type KeepActiveShuffleInput } from '../src/shuffleRestart';
+import {
+  canKeepActiveShuffle,
+  sameIdSet,
+  shouldSeekToSavedPosition,
+  type KeepActiveShuffleInput,
+  type SeekToSavedPositionInput,
+} from '../src/shuffleRestart';
 
 let passed = 0;
 function check(name: string, fn: () => void) {
@@ -75,6 +81,38 @@ check('全曲（キー all）でも同じ判定', () => {
   const all = { ...base, activeKey: 'all', key: 'all' };
   assert.strictEqual(canKeepActiveShuffle(all), true);
   assert.strictEqual(canKeepActiveShuffle({ ...all, sourceIds: ['a', 'b', 'c', 'd'] }), false);
+});
+
+// ---- shouldSeekToSavedPosition ----------------------------------------
+
+const seekBase: SeekToSavedPositionInput = {
+  resumed: true,
+  isResumeEntry: false,
+  activeKey: 'artist:1',
+  key: 'artist:2',
+};
+
+check('シャッフルボタンで別のキューから切り替えるなら false（曲の頭から）', () => {
+  assert.strictEqual(shouldSeekToSavedPosition(seekBase), false);
+});
+check('続きから再開の入口なら、別のキューからでも true（保存位置から）', () => {
+  assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, isResumeEntry: true }), true);
+});
+check('シャッフルボタンでも、同じキューの始め直し（一時停止中など）なら true', () => {
+  assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, activeKey: 'artist:2' }), true);
+});
+check('新しい順列（resumed が false）なら、入口によらず false', () => {
+  assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, resumed: false }), false);
+  assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, resumed: false, isResumeEntry: true }), false);
+  assert.strictEqual(
+    shouldSeekToSavedPosition({ ...seekBase, resumed: false, activeKey: seekBase.key }),
+    false
+  );
+});
+check('全曲のキーでも同じ判定（別のキューからのシャッフルボタンは頭から、続きからの入口は保存位置から）', () => {
+  const all = { ...seekBase, key: 'all' };
+  assert.strictEqual(shouldSeekToSavedPosition(all), false);
+  assert.strictEqual(shouldSeekToSavedPosition({ ...all, isResumeEntry: true }), true);
 });
 
 console.log(`${passed} checks passed`);

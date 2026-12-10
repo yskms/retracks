@@ -13,6 +13,33 @@
  * 順列がまだ前の巡のものだが、集合は同じ）。
  */
 
+export type SeekToSavedPositionInput = {
+  /** 保存済みの順列を続きから再開できたか（prepareShuffle の resumed）。 */
+  resumed: boolean;
+  /** 続きから再開の入口（キュータブの行、全曲のボタン）から始めたか（restoreSettings）。 */
+  isResumeEntry: boolean;
+  /** 始める前に鳴っていた（積まれていた）キューのキー（playback.tsx の queueKeyRef）。 */
+  activeKey: string;
+  /** これから始めるキューのキー。 */
+  key: string;
+};
+
+/**
+ * 再開した曲を、保存してある位置から鳴らすか（false なら曲の頭から）。
+ *
+ * - 続きから再開の入口：保存位置から。「続きから」の意味そのものなので、常に戻す。
+ * - それ以外（アーティスト／アルバムのシャッフルボタンなど）で、別のキューから切り替えるとき：
+ *   曲の頭から。カーソル（どの曲か）は戻すが、曲の途中から鳴り出すと、メドレーOFFでは違和感がある
+ *   （2026-12-10、利用者の判断）。
+ * - それ以外で、同じキューを始め直すとき（一時停止中など）：保存位置から。曲の途中で止めた続きを
+ *   頭に戻さない。
+ */
+export function shouldSeekToSavedPosition(input: SeekToSavedPositionInput): boolean {
+  if (!input.resumed) return false;
+  if (input.isResumeEntry) return true;
+  return input.activeKey === input.key;
+}
+
 /** 2つの曲IDの集合が同じか（順序は問わない）。 */
 export function sameIdSet(a: readonly string[], b: readonly string[]): boolean {
   const left = new Set(a);
