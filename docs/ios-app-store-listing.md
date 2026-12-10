@@ -69,7 +69,7 @@ Non-Stop Medley of Your Music
 上限170文字以内。
 
 ```text
-Turn your library into a jukebox that plays like a DJ set. Pick where each song starts and how long it plays, then the next follows. No streaming, just your own music.
+Medley playback: choose where each song starts and how long it plays, then the next follows, like a DJ set. Rediscover forgotten tracks you own. No streaming.
 ```
 
 ### What's New in This Version
@@ -145,15 +145,15 @@ Added a banner ad in the free tier. A new Pro monthly subscription removes ads.
 ```text
 Play your own music like a DJ set.
 
-RE:TR4CKS is a music player that plays your tracks one after another, each from a start point you set for a length of time you set, the way a DJ moves through a set. There is no streaming: it plays the music available in your device's media library, offline.
+RE:TR4CKS is a music player built around Medley playback. It moves from one track to the next on its own, playing each from a start point and for a duration you choose. There is no streaming: it plays the music available in your device's media library, offline.
 
-Your whole library becomes a jukebox of forgotten favorites, and each run through it makes a different mix.
+Chain songs together and forgotten favorites come back into rotation. Each shuffle makes a different mix.
 
 Old favorites. Deep cuts from albums you used to love. Tracks you forgot were even in your library. Even with a large music collection, it's easy to end up listening to the same familiar songs again and again.
 
 With Medley mode, you choose where playback starts and how long each track plays. RE:TR4CKS then moves through your shuffled music automatically, letting you revisit more of your collection in less time.
 
-There are no DJ tools such as beat matching. RE:TR4CKS is a music player made for listening to your library non-stop.
+There are no DJ tools such as beat matching. RE:TR4CKS is a jukebox-style music player made for listening to your library non-stop.
 
 When something catches your attention, switch to normal playback and enjoy the full song.
 
@@ -174,9 +174,9 @@ Key features
 • Home-screen widget showing the currently playing track
 • Japanese and English interface
 
-Everything stays on your device
+Your music stays on your device
 
-Your music and listening activity are never sent off your device. RE:TR4CKS has no account registration, analytics, tracking, or cloud synchronization. Everything runs locally on your device.
+Your music library and listening activity are not uploaded or synced to any server, and no account is needed. To show ads (Google AdMob) and process Pro subscriptions (RevenueCat), device and purchase information is sent to those companies. Only non-personalized ads are requested. See the Privacy Policy for details.
 
 The App is free to use, with a banner ad shown in the free tier. Pro (monthly subscription) removes ads.
 
@@ -211,7 +211,7 @@ offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,son
 上限170文字以内。
 
 ```text
-ライブラリ全体が、自分だけのジュークボックスに。クラブでDJがプレイするように、曲を次々に。好きな位置から好きな秒数だけ再生するメドレーで、忘れていた曲に出会えるミックスが生まれます。
+好きな位置から好きな秒数だけ再生する「メドレー」で、クラブでDJがプレイするように曲を次々に。忘れていた曲に出会えるミックスが生まれます。
 ```
 
 ### このバージョンの新機能
@@ -273,17 +273,15 @@ offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,son
 ### 概要
 
 ```text
-クラブでDJがプレイするように、ライブラリの曲を次々に。
+クラブでDJがプレイするように、ライブラリの曲をメドレーで次々に。
 
-RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再生する「メドレー」機能で、忘れていた曲との再会を楽しむ音楽プレイヤーです。ストリーミングは使わず、端末のメディアライブラリの曲をオフラインで再生します。
-
-ライブラリ全体が、自分だけのジュークボックスに。つないで聴いていくと、その日のミックスが生まれます。
+RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次の曲へ自動で進む「メドレー」機能を備えた音楽プレイヤーです。ストリーミングは使わず、端末のメディアライブラリの曲をオフラインで再生します。つないで聴いていくと、忘れていた曲で、その日のミックスが生まれます。
 
 昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
 
 メドレーでは、「20秒から60秒間」のように再生する位置と長さを指定し、シャッフルした曲をテンポよく聴いていけます。曲の聴きどころをフェードでつなぎながら、DJがフロアで曲を送り出していくように、次の曲へ進んでいきます。
 
-ビート合わせなどのDJ機能はありません。ライブラリの曲を、止まらずに聴き進めるための音楽プレイヤーです。
+ビート合わせなどのDJ機能はありません。ライブラリの曲を、止まらずに聴き進める、ジュークボックスのような音楽プレイヤーです。
 
 主な機能
 
@@ -300,9 +298,9 @@ RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再�
 ・現在再生中の曲を表示するホーム画面ウィジェット
 ・日本語／英語表示
 
-すべて端末内で完結
+音楽と再生状況は端末内に
 
-音楽や再生状況を端末の外部へ送信することはありません。アカウント登録、アクセス解析、トラッキング、クラウド同期はなく、すべて端末内で動作します。
+音楽ライブラリや再生状況をサーバーへアップロードしたり、クラウド同期したりすることはありません。アカウント登録も不要です。広告の表示（Google AdMob）とPro購読の処理（RevenueCat）のために、端末情報や購入情報などがそれぞれの会社へ送信されます。広告は非パーソナライズ広告のみです。詳しくはプライバシーポリシーをご覧ください。
 
 本アプリは無料でご利用いただけます（バナー広告表示）。Pro（月額購読）で広告を非表示にできます。
 
@@ -313,10 +311,10 @@ RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再�
 
 ### キーワード
 
-UTF-8で96バイト。上限100バイト以内。
+UTF-8で93バイト。上限100バイト以内。
 
 ```text
-音楽,オフライン,ミックス,ジュークボックス,シャッフル,連続再生,楽曲
+音楽,オフライン,ミックス,シャッフル,連続再生,アルバム,プレイヤー
 ```
 
 ### スクリーンショット
