@@ -8,23 +8,25 @@ RE:TR4CKS Local Music Player
 
 ### 簡単な説明
 
-DJのように曲を次々に。好きな位置から好きな秒数だけ再生するメドレーで、忘れていた曲に出会えるオフライン音楽プレイヤー。
+DJのように曲を次々に。好きな位置・秒数のメドレーで、忘れていた曲に出会う。端末内の曲をオフライン再生。
 
 ### 詳細な説明
 
-クラブでDJがプレイするように、手持ちの曲を次々に。
+クラブでDJがプレイするように、ライブラリの曲を次々に。
 
-RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再生する「メドレー」機能で、忘れていた音楽との再会を楽しむオフライン音楽プレイヤーです。つないで聴いていくと、あなたの手持ちの音楽だけで、その日のミックスが生まれます。
+RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再生する「メドレー」機能で、忘れていた曲との再会を楽しむ音楽プレイヤーです。ストリーミングは使わず、端末内の曲をオフラインで再生します。
+
+ライブラリ全体が、自分だけのジュークボックスに。つないで聴いていくと、その日のミックスが生まれます。
 
 昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
 
 メドレーでは、「20秒から60秒間」のように再生する位置と長さを指定し、シャッフルした曲をテンポよく聴いていけます。曲の聴きどころをフェードでつなぎながら、DJがフロアで曲を送り出していくように、次の曲へ進んでいきます。
 
-ビート合わせなどのDJ機能はありません。手持ちの音楽を、止まらずに聴き進めるための音楽プレイヤーです。
+ビート合わせなどのDJ機能はありません。ライブラリの曲を、止まらずに聴き進めるための音楽プレイヤーです。
 
 主な機能
 
-・端末内の音楽をオフライン再生
+・端末内の音楽をオフライン再生（ストリーミングは使いません）
 ・曲の開始位置、再生時間、フェードイン／フェードアウトを指定できるメドレー再生
 ・全曲を聴き終えるまで同じ曲を繰り返さないシャッフル
 ・シャッフルの進行状況を保持し、途中で別の曲を聴いても続きから再開
@@ -139,7 +141,9 @@ Play your library like a DJ set: each song from a point you set, then the next.
 
 Play your own music like a DJ set.
 
-RE:TR4CKS is an offline music player that plays your tracks one after another, each from a start point you set for a length of time you set, the way a DJ moves through a set. The result is a mix of forgotten favorites, built entirely from the music already in your library.
+RE:TR4CKS is a music player that plays your tracks one after another, each from a start point you set for a length of time you set, the way a DJ moves through a set. There is no streaming: it plays the music stored on your device, offline.
+
+Your whole library becomes a jukebox of forgotten favorites, and each run through it makes a different mix.
 
 Old favorites. Deep cuts from albums you used to love. Tracks you forgot were even in your library. Even with a large music collection, it's easy to end up listening to the same familiar songs again and again.
 
@@ -153,7 +157,7 @@ RE:TR4CKS isn't about finding new music. It's about rediscovering the music you 
 
 Key features
 
-• Offline playback of music stored on your device
+• Offline playback of music stored on your device (no streaming)
 • Medley playback with adjustable start position, playback duration, fade-in, and fade-out
 • Non-repeating shuffle that plays every track before starting another pass
 • Shuffle progress is preserved, so you can listen to something else and return where you left off

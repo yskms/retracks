@@ -69,7 +69,7 @@ Non-Stop Medley of Your Music
 上限170文字以内。
 
 ```text
-Play your music like a DJ set. Each song starts where you choose and plays as long as you choose, then the next follows. Meet the forgotten tracks in your own library.
+Turn your library into a jukebox that plays like a DJ set. Pick where each song starts and how long it plays, then the next follows. No streaming, just your own music.
 ```
 
 ### What's New in This Version
@@ -145,7 +145,9 @@ Added a banner ad in the free tier. A new Pro monthly subscription removes ads.
 ```text
 Play your own music like a DJ set.
 
-RE:TR4CKS is an offline music player that plays your tracks one after another, each from a start point you set for a length of time you set, the way a DJ moves through a set. The result is a mix of forgotten favorites, built entirely from the music already in your library.
+RE:TR4CKS is a music player that plays your tracks one after another, each from a start point you set for a length of time you set, the way a DJ moves through a set. There is no streaming: it plays the music available in your device's media library, offline.
+
+Your whole library becomes a jukebox of forgotten favorites, and each run through it makes a different mix.
 
 Old favorites. Deep cuts from albums you used to love. Tracks you forgot were even in your library. Even with a large music collection, it's easy to end up listening to the same familiar songs again and again.
 
@@ -159,7 +161,7 @@ RE:TR4CKS isn't about finding new music. It's about rediscovering the music you 
 
 Key features
 
-• Offline playback of music available in your device’s media library
+• Offline playback of music available in your device’s media library (no streaming)
 • Medley playback with adjustable start position, playback duration, fade-in, and fade-out
 • Non-repeating shuffle that plays every track before starting another pass
 • Shuffle progress is preserved, so you can listen to something else and return where you left off
@@ -188,7 +190,7 @@ Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/st
 86バイト。上限100バイト以内。
 
 ```text
-offline,shuffle,mix,library,album,artist,background,rediscover,audio,songs,tracks
+offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,songs,tracks
 ```
 
 ### Screenshots
@@ -209,7 +211,7 @@ offline,shuffle,mix,library,album,artist,background,rediscover,audio,songs,track
 上限170文字以内。
 
 ```text
-クラブでDJがプレイするように、手持ちの曲を次々に。好きな位置から好きな秒数だけ再生するメドレーで、忘れていた曲に出会えるミックスが生まれます。
+ライブラリ全体が、自分だけのジュークボックスに。クラブでDJがプレイするように、曲を次々に。好きな位置から好きな秒数だけ再生するメドレーで、忘れていた曲に出会えるミックスが生まれます。
 ```
 
 ### このバージョンの新機能
@@ -271,19 +273,21 @@ offline,shuffle,mix,library,album,artist,background,rediscover,audio,songs,track
 ### 概要
 
 ```text
-クラブでDJがプレイするように、手持ちの曲を次々に。
+クラブでDJがプレイするように、ライブラリの曲を次々に。
 
-RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再生する「メドレー」機能で、忘れていた音楽との再会を楽しむオフライン音楽プレイヤーです。つないで聴いていくと、あなたの手持ちの音楽だけで、その日のミックスが生まれます。
+RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再生する「メドレー」機能で、忘れていた曲との再会を楽しむ音楽プレイヤーです。ストリーミングは使わず、端末のメディアライブラリの曲をオフラインで再生します。
+
+ライブラリ全体が、自分だけのジュークボックスに。つないで聴いていくと、その日のミックスが生まれます。
 
 昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
 
 メドレーでは、「20秒から60秒間」のように再生する位置と長さを指定し、シャッフルした曲をテンポよく聴いていけます。曲の聴きどころをフェードでつなぎながら、DJがフロアで曲を送り出していくように、次の曲へ進んでいきます。
 
-ビート合わせなどのDJ機能はありません。手持ちの音楽を、止まらずに聴き進めるための音楽プレイヤーです。
+ビート合わせなどのDJ機能はありません。ライブラリの曲を、止まらずに聴き進めるための音楽プレイヤーです。
 
 主な機能
 
-・端末のメディアライブラリで利用できる音楽をオフライン再生
+・端末のメディアライブラリで利用できる音楽をオフライン再生（ストリーミングは使いません）
 ・曲の開始位置、再生時間、フェードイン／フェードアウトを指定できるメドレー再生
 ・全曲を聴き終えるまで同じ曲を繰り返さないシャッフル
 ・シャッフルの進行状況を保持し、途中で別の曲を聴いても続きから再開
@@ -309,10 +313,10 @@ RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再�
 
 ### キーワード
 
-UTF-8で93バイト。上限100バイト以内。
+UTF-8で96バイト。上限100バイト以内。
 
 ```text
-音楽,オフライン,ミックス,シャッフル,連続再生,アルバム,プレイヤー
+音楽,オフライン,ミックス,ジュークボックス,シャッフル,連続再生,楽曲
 ```
 
 ### スクリーンショット
