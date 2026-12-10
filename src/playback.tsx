@@ -55,16 +55,14 @@ import {
 } from './queueKeys';
 import {
   loadOrdered,
-  loadPlaybackSettings,
   loadQueueMeta,
   loadQueueSnapshots,
+  purgeLegacyPlaybackSettings,
   purgeLegacySelectionPositions,
   removeQueue as removeStoredQueue,
   saveOrdered,
   saveOrderedCursor,
-  savePlaybackSettings,
   saveQueueMeta,
-  type QueuePlaybackSettings,
   type QueueSnapshot,
 } from './queueStore';
 import {
@@ -159,7 +157,7 @@ type PlaybackValue = {
   ) => Promise<void>;
   /**
    * ライブラリ全曲を再生する（続きがあれば続きから）。
-   * 「続きから」「シャッフル再開」の入口は restoreSettings を渡す。
+   * 全曲のFAB（「シャッフル再開」）は restorePosition を渡す（保存位置の曲の途中から鳴らす）。
    */
   playAll: (options?: ResumeOptions) => Promise<void>;
   /**
@@ -219,15 +217,12 @@ type PlaybackValue = {
 const RESCAN_AFTER_MS = 5 * 60 * 1000;
 
 /**
- * 保存してあるキューを続きから再生する入口（キュータブ、全曲の「シャッフル再開」）が渡す。
+ * 続きから再開する入口が渡す。
  *
- * restoreSettings が真のとき、続きから再開できたキューに限り、そのキューを最後に鳴らして
- * いたときのリピートへ戻す（要件 5.3）。**メドレーのON/OFFは戻さない**（全体で1つ。2026-12-10、
- * 利用者の判断）。渡さない開始（アーティスト詳細のシャッフルなど）は、いまの設定のまま始め、
- * そのキューの控えもいまの設定で上書きする。
+ * **リピート・メドレーは、キューごとに控えず、再開でも戻さない**（どの入口から始めても、いま聴いている
+ * 設定のまま。2026-12-10、利用者の判断。1.3.0・1.3.1 は、続きから再開でキューごとに戻していた）。
  */
 export type ResumeOptions = {
-  restoreSettings?: boolean;
   /**
    * 再開した曲を、保存してある位置（曲の途中）から鳴らす。全曲のFAB（「シャッフル再開 N/M」）だけが渡す。
    * 渡さない開始は、別のキューから切り替えるとき曲の頭から鳴らす（キュータブの行も）。
@@ -466,75 +461,9 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     setRawTracks(next);
   }, []);
 
-  // メドレーのON/OFFと区間設定の最新値。再生を始める処理（useCallback）が、
-  // state を依存に入れずに読むための ref（入れると、トグルのたびに playAll などの
-  // 参照が変わり、usePlayback() の購読者が再レンダーされる）。
-  const rushOnRef = useRef(true);
-  const settingRef = useRef<SegmentSetting>(DEFAULT_SEGMENT);
-  useEffect(() => {
-    settingRef.current = setting;
-  }, [setting]);
-
-  const applyRush = useCallback((on: boolean) => {
-    rushOnRef.current = on;
-    setRushOnState(on);
-  }, []);
-
-  /**
-   * いま鳴っているキューのうち、再生設定（リピート）を控える対象のキー。
-   * 位置・カーソルと同じ条件で、シャッフル状態があるか、保存中の順番再生のときだけ。
-   * どちらでもないキュー（保存しない再生）は queueKeyRef が 'all' のままなので、
-   * 書くと全曲キューの控えを別のキューの設定で上書きしてしまう。
-   */
-  const persistedQueueKey = useCallback(
-    () => (shuffleRef.current || orderedLiveRef.current ? queueKeyRef.current : null),
-    []
-  );
-
-  /**
-   * 画面のメドレーのトグル。メドレーのON/OFFは、キューごとには控えない（全体で1つ。
-   * 続きから再開でも戻さない。2026-12-10、利用者の判断。→ restorePlaybackSettings）。
-   */
-  const setRushOn = applyRush;
-
-  const currentPlaybackSettings = useCallback(
-    (): Required<Pick<QueuePlaybackSettings, 'repeat'>> => ({
-      repeat: RetracksPlayer.getStatus().repeatMode ?? RepeatMode.All,
-    }),
-    []
-  );
-
-  /**
-   * キューに控えてあったリピートへ戻し、いま有効な設定を返す（キューの控えに書く値）。
-   * 控えに無ければ、いまの設定のまま。
-   *
-   * **メドレーのON/OFFは戻さない**（2026-12-10、利用者の判断。「いま聴いているメドレー設定のまま
-   * 再生したい」。当初〔2026-10-27〕は戻していた）。控えにメドレーが書いてあっても（旧版が書いた
-   * もの）読まない。復元でトグルを動かす処理を足し戻さない。
-   *
-   * 次の順序を守ること。
-   * - queueKeyRef を新しいキューへ切り替えた**後**に呼ぶ。リピートの変更は
-   *   onRepeatModeChange で届き、そのとき queueKeyRef のキューの控えに書かれる。
-   *   切り替え前に呼ぶと、戻した値が前のキューの控えに入る
-   * - **setQueue() の前**に呼ぶ（下の setSegment のため）
-   */
-  const restorePlaybackSettings = useCallback(
-    (saved: QueuePlaybackSettings): Required<Pick<QueuePlaybackSettings, 'repeat'>> => {
-      const current = currentPlaybackSettings();
-      const next = { repeat: saved.repeat ?? current.repeat };
-      if (next.repeat !== current.repeat) RetracksPlayer.setRepeatMode(next.repeat);
-      // いまのメドレーの区間を、ネイティブへ必ず送る。区間は MediaItem に焼き込まれ、
-      // setSegment() は鳴っている曲を組み直さない（requirements 7.4.1）ので、setQueue() の後だと
-      // 1曲目だけ前の区間のまま鳴る。比べて送るかを決めない：JS の ref は、ネイティブに届いた値では
-      // ない。トグルの直後（350ms以内）は、区間設定の effect がまだ送っておらず、ネイティブは
-      // 前の区間のまま。そこで「変更なし」として送らずに setQueue() すると、1曲目だけ前の区間で
-      // 組まれる。同じ値ならネイティブは何もしない（Android は等値で戻る。iOS は代入するだけ）ので、
-      // 常に送って害はない
-      RetracksPlayer.setSegment(toSegmentInput(rushOnRef.current, settingRef.current));
-      return next;
-    },
-    [currentPlaybackSettings]
-  );
+  // メドレーのON/OFFは、全体で1つ。キューごとに控えず、続きから再開でも戻さない
+  // （2026-12-10、利用者の判断。→ docs/requirements.md 10.4）。
+  const setRushOn = setRushOnState;
 
   const addLog = useCallback((line: string) => {
     const stamp = new Date().toISOString().slice(14, 23);
@@ -683,11 +612,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
           lastIndexRef.current = -1;
           orderedLiveRef.current = live;
           setActiveQueueKey(live ? key : null);
-          // ウィジェットは、アプリが動いていない間にもリピートを変えられる。その分は
-          // イベントで届かないので、合流したときに鳴っているキューの控えへ写す
-          if (live) {
-            void savePlaybackSettings(key, { repeat: current.repeatMode }).catch(() => {});
-          }
         } else {
           // 1巡の進捗は、保存してある順列がいま鳴っているキューと
           // 完全に同じ並びのときだけ引き継ぐ。長さだけを見ると、曲数が
@@ -705,10 +629,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
           orderedLiveRef.current = false;
           if (matches && !saved.key) queueKeyRef.current = ALL_KEY;
           setActiveQueueKey(matches ? key : null);
-          // 理由は上の順番再生と同じ
-          if (matches) {
-            void savePlaybackSettings(key, { repeat: current.repeatMode }).catch(() => {});
-          }
         }
       }
       addLog(`再生中のセッションに接続（${current.index + 1}/${current.queueSize}）`);
@@ -746,6 +666,8 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       try {
         // 旧版が溜めた、保存しないキューの再生位置を掃除する（失敗しても支障なし）
         void purgeLegacySelectionPositions().catch(() => {});
+        // 1.3.0・1.3.1が書いた、キューごとのリピート・メドレーの控え（いまは使わない）も掃除する
+        void purgeLegacyPlaybackSettings().catch(() => {});
 
         // 区間設定は接続前に読む。既定値のまま送ると native 側が「設定が変わった」と
         // 判定し、再生中のキューを組み直してしまう。
@@ -756,7 +678,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         if (savedSetting && !cancelled) {
           const { rushOn: savedRushOn, ...savedSegment } = savedSetting;
           setSettingState({ ...DEFAULT_SEGMENT, ...savedSegment });
-          if (typeof savedRushOn === 'boolean') applyRush(savedRushOn);
+          if (typeof savedRushOn === 'boolean') setRushOnState(savedRushOn);
         }
         if (!cancelled) setSettingsLoaded(true);
 
@@ -791,7 +713,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [addLog, applyRush, loadLibraryAndSession]);
+  }, [addLog, loadLibraryAndSession]);
 
   // ---- 再生イベント ----------------------------------------------------
   useEffect(() => {
@@ -899,12 +821,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     const onRepeatModeChange = RetracksPlayer.addListener(
       'onRepeatModeChange',
       (event) => {
-        // 利用者の操作でも、ウィジェットからの変更でも、いま鳴っているキューの控えに書く。
-        // 続きから再開で戻したときも届くが、同じ値が同じキューに書かれるだけ
-        // （restorePlaybackSettings() は queueKeyRef を切り替えた後に呼ぶ）
-        const key = persistedQueueKey();
-        if (key) void savePlaybackSettings(key, { repeat: event.repeatMode }).catch(() => {});
-
         setStatus((prev) => {
           if (!prev || prev.repeatMode === event.repeatMode) return prev;
           return { ...prev, repeatMode: event.repeatMode };
@@ -968,7 +884,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       clearInterval(timer);
       clearInterval(saver);
     };
-  }, [addLog, applyShuffle, applyQueue, persistedQueueKey]);
+  }, [addLog, applyShuffle, applyQueue]);
 
   // ---- バックグラウンドでの振る舞い -------------------------------------
   useEffect(() => {
@@ -1028,9 +944,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
    * キーでは、保存したときのキーと食い違うことがある（曲が増減した、等）ため。
    *
    * meta が null なら、保存済みのメタデータには触れない（全曲、または続きから）。
-   *
-   * options.restoreSettings が真で、保存済みの1巡を続きから再開できたときに限り、
-   * リピートをそのキューの控えへ戻す（→ ResumeOptions。メドレーは戻さない）。
    */
   const startShuffleQueue = useCallback(
     async (
@@ -1050,9 +963,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       // onTrackChange の1ms後の読み出しが 0）。切り替え前に読めば、旧キューの
       // 遅れて届くイベントが新しいキューの位置を書き潰すこともない。
       const savedPosition = await readJson<number>(StorageKeys.playbackPosition(key));
-      // 再生設定の控えも同じ理由で切り替え前に読む。始める側の保存（下）が先に走ると、
-      // 戻すはずの値をいまの設定で潰す
-      const savedSettings = options?.restoreSettings ? await loadPlaybackSettings(key) : null;
 
       queueKeyRef.current = key;
       orderedLiveRef.current = false;
@@ -1079,15 +989,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         .filter((t): t is Track => t != null);
       applyQueue(ordered);
 
-      // 続きから再開するときだけ戻し、それ以外はいまの設定で始める。どちらも、
-      // 有効になった設定をこのキューの控えに書く（始め直したキューは上書きされる）。
-      // setQueue() の前に呼ぶ理由は restorePlaybackSettings() のコメント
-      const effective =
-        resumed && savedSettings
-          ? restorePlaybackSettings(savedSettings)
-          : currentPlaybackSettings();
-      void savePlaybackSettings(key, effective).catch(() => {});
-
       await RetracksPlayer.setQueue(ordered, state.cursor, key);
 
       // 全曲のFABと、同じキューの始め直しだけ、曲の途中から鳴らす。キュータブの行・シャッフル
@@ -1112,14 +1013,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       addLog(resumed ? `続きから再開 ${played}/${total}` : `新しい順列 ${total}曲`);
       refreshQueueSnapshots();
     },
-    [
-      addLog,
-      applyShuffle,
-      applyQueue,
-      refreshQueueSnapshots,
-      restorePlaybackSettings,
-      currentPlaybackSettings,
-    ]
+    [addLog, applyShuffle, applyQueue, refreshQueueSnapshots]
   );
 
   const playTracks = useCallback(
@@ -1188,12 +1082,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         orderedLiveRef.current = true;
         setActiveQueueKey(key);
 
-        // 始め直しなので、リピートの控えは、いまの設定で上書きする
-        // （戻すのは「続きから」の入口だけ。→ ResumeOptions）。
-        // 並び（saveOrdered）より先に列へ入れる。後ろに置くと、並びの保存を待つ間に
-        // onRepeatModeChange が書いた新しいリピートを、開始時点の古い値で上書きする
-        // （保存は同じ列に並ぶので、先に入れた方が先に書かれる）
-        void savePlaybackSettings(key, currentPlaybackSettings()).catch(() => {});
         const persisted = saveOrdered(
           key,
           ids,
@@ -1221,7 +1109,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       }
       addLog(`一覧から再生 ${index + 1}/${source.length}`);
     },
-    [ready, addLog, applyShuffle, applyQueue, refreshQueueSnapshots, currentPlaybackSettings]
+    [ready, addLog, applyShuffle, applyQueue, refreshQueueSnapshots]
   );
 
   /**
@@ -1239,7 +1127,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       if (!stored) return false;
       // 切り替え前に読む理由は startShuffleQueue() と同じ
       const savedPosition = await readJson<number>(StorageKeys.playbackPosition(key));
-      const savedSettings = await loadPlaybackSettings(key);
 
       const byId = new Map(tracksRef.current.map((t) => [t.id, t]));
       const list: Track[] = [];
@@ -1263,16 +1150,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       orderedLiveRef.current = true;
       setActiveQueueKey(key);
 
-      // queueKeyRef を切り替えた後、setQueue() の前（理由は restorePlaybackSettings()）。
-      // resumeOrdered() はキュータブからの再開（resumeQueue）でしか呼ばれないので、
-      // 控えがあれば常に戻す
-      const effective = savedSettings
-        ? restorePlaybackSettings(savedSettings)
-        : currentPlaybackSettings();
-
-      // 並びの保存（saveOrdered）より先に列へ入れる。待ってから書くと、その間に
-      // onRepeatModeChange が書いた新しいリピートを、古い値で上書きする（→ playFrom）
-      void savePlaybackSettings(key, effective).catch(() => {});
       await saveOrdered(
         key,
         list.map((t) => t.id),
@@ -1302,14 +1179,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       refreshQueueSnapshots();
       return true;
     },
-    [
-      addLog,
-      applyShuffle,
-      applyQueue,
-      refreshQueueSnapshots,
-      restorePlaybackSettings,
-      currentPlaybackSettings,
-    ]
+    [addLog, applyShuffle, applyQueue, refreshQueueSnapshots]
   );
 
   const resumeQueue = useCallback(
@@ -1320,7 +1190,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
 
       if (kind === 'all') {
         if (library.length === 0) return false;
-        await playAll({ restoreSettings: true });
+        await playAll();
         return true;
       }
       if (kind === 'seq') return resumeOrdered(key);
@@ -1346,7 +1216,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       }
       if (source.length === 0) return false;
 
-      await startShuffleQueue(key, source, meta, { restoreSettings: true });
+      await startShuffleQueue(key, source, meta);
       return true;
     },
     [ready, playAll, resumeOrdered, startShuffleQueue]

@@ -197,7 +197,7 @@
   （`shouldSeekToSavedPosition()`。`startShuffleQueue()`・`resumeOrdered()`が使う）。シャッフルボタンや**キュータブの行**で
   別のキューから切り替えたときは、曲（カーソル）だけ戻して頭から鳴らす（利用者の判断。メドレーOFFで曲の途中から鳴り出すと
   違和感がある）。「保存した位置があるのに使っていない」と見えても、`seekWhenLoaded()`を常に呼ぶ形へ戻さない。
-  `restoreSettings`（リピートを戻す入口）とは別の条件で、行は前者だけ、FABは両方を渡す
+  FABだけが`restorePosition`を渡す（`playAll({ restorePosition: true })`）。行は何も渡さない
 - **`playback.tsx`の1巡完了の処理（`onTrackChange`）は、`await startNextCycle()`の直後で、キーと`queueRef`の配列の
   両方を控えと比べ、違えば戻る。キーだけの比較に「簡略化」しない。** 保存しない再生（`playFrom`の`remember: false`）は
   キーが`all`のまま同期的にキューを入れ替えるので、全曲シャッフルの1巡完了と重なるとキーだけでは素通りして、
@@ -205,25 +205,14 @@
   戻る分岐の`writeJson(position, 0)`と全曲の`setAllProgress()`も外さない（続きの`setQueue()`が出す`onTrackChange(0)`が
   やっていた片付けで、戻ると走らない。外すと、あとで「続きから」を押したとき新しい巡の1曲目が前の巡の位置までシークされ、
   FABが前の巡のN/Nのままになる）。`applyQueue`は、キューを替えるときにしか呼ばない（このガードの前提）。
-- **メドレーのON/OFFは、キューごとに控えず、「続きから」の入口でも戻さない**（全体で1つ。利用者の判断、2026-12-10：
-  「いま聴いているメドレー設定のまま再生したい」）。当初は戻していたが、OFFで聴いているときにキュータブの行・全曲のFABで
-  ONへ勝手に切り替わると指摘された。`restorePlaybackSettings()`にメドレーを戻す処理、`setRushOn`に控えへの書き込みを
-  足し戻さない（`queueStore.ts`の`rushOn`は、旧版が書いた控えを通すためだけに型に残してあり、再生側は読まない・書かない）。
-  リピートは、いまのところ戻したまま（下）
-- **キューごとのリピートの控え**（`playback-settings:v1:<キー>`、詳細は`docs/requirements.md` 10.4）。
-  - **戻すのは続きから再開の入口（キュータブの行・全曲のFAB。`restoreSettings`）だけ**。それ以外の開始は
-    いまの設定のまま始め、控えを上書きする。要件5.3の「JSはリピートを上書きしない」の唯一の例外で、
-    ほかの開始にも広げない（再生のたびに利用者の設定が戻る）
-  - **戻す順序は、`queueKeyRef`の切り替え後・`setQueue()`の前**（リピートの変更は、切り替え前だと前のキューの控えに
-    書かれる。`setQueue()`の前なのは、下の`setSegment()`のため）。控えは切り替える**前**に読む。書くのは、位置・
-    カーソルと同じ条件（シャッフル状態があるか`orderedLiveRef`）のときだけ
-  - **`restorePlaybackSettings()`は、`setSegment()`（いまのメドレーの区間）を必ず送る**。メドレーは戻さなくなったが、
-    比較相手の`rushOnRef`はJSの値で、トグルの350ms以内はネイティブがまだ前の区間なので、比べて省くと1曲目だけ前の
-    区間で鳴る（同じ値ならネイティブは何もしないので、送って害はない）。「無駄な呼び出し」に見えるが外さない
-  - **開始時点の控えは、`saveOrdered`より先に保存の列へ入れる**（`playFrom`・`resumeOrdered`）。後ろに置くと、
-    並びの保存を待つ間に届いたリピートの変更を古い値で上書きする。保存層は`npm run check:queue-settings`
-  - **`rushOn`は`StorageKeys.settings`に保存する**（区間設定のeffectで書く）。`useState(true)`だけに戻さない。
-    ネイティブは区間を引き継ぐので、JSが毎回ONで始まると、OFFの区間を起動の350ms後にONで組み直す
+- **リピートもメドレーのON/OFFも、キューごとに控えず、「続きから」の入口（キュータブの行・全曲のFAB）でも戻さない**
+  （どの入口から始めても、いまの設定のまま。利用者の判断、2026-12-10：「いま聴いている設定のまま再生したい」。
+  1.3.0・1.3.1は戻していたが、メドレーOFFで聴いていると、行やFABでONへ勝手に切り替わると指摘された。リピートだけ戻す形は、
+  同じ行・同じFABで片方だけ変わって分かりにくいので採らなかった）。控えの保存・復元・`ResumeOptions.restoreSettings`・
+  保存層・`check:queue-settings`は消した。**足し戻さない**。`playback-settings:v1:*`は、起動時に`purgeLegacyPlaybackSettings()`が
+  掃除する（`StorageKeys.playbackSettings`は、その接頭辞のためだけに残してある）
+- **`rushOn`（メドレーのON/OFF）は、全体で1つ`StorageKeys.settings`に保存する**（区間設定のeffectで書く）。`useState(true)`だけに
+  戻さない。ネイティブは区間を引き継ぐので、JSが毎回ONで始まると、OFFの区間を起動の350ms後にONで組み直す
 
 ## 最近追加タブ（詳細は`docs/requirements.md` 10.4・13.9）
 

@@ -34,9 +34,9 @@ export const StorageKeys = {
    */
   settings: `${PREFIX}:settings:v1`,
   /**
-   * キューごとの再生設定（リピート）。「続きから」で再開するときに戻す。メドレーのON/OFFは
-   * 控えない（全体で1つ。2026-12-10、利用者の判断）。旧版が書いた rushOn は読まない。
-   * 再生位置（playbackPosition）と同じく、キューを消すときに一緒に消える。→ queueStore.ts
+   * 【廃止】1.3.0・1.3.1 が書いていた、キューごとのリピート・メドレーの控え。いまは読み書きしない
+   * （2026-12-10、利用者の判断）。残っている分を掃除する接頭辞として、キー名だけ残してある。
+   * → queueStore.ts の purgeLegacyPlaybackSettings
    */
   playbackSettings: (queueKey: string) => `${PREFIX}:playback-settings:v1:${queueKey}`,
   /** アーティスト／アルバムタブの表示形式（一覧かグリッドか）。 */

@@ -69,7 +69,6 @@ async function removeQueueFiles(queueKey: string): Promise<void> {
   await remove(StorageKeys.playbackPosition(queueKey));
   await remove(StorageKeys.ordered(queueKey));
   await remove(StorageKeys.orderedCursor(queueKey));
-  await remove(StorageKeys.playbackSettings(queueKey));
 }
 
 /** キューを使い始めたことを記録し、あふれた古いものを捨てる。 */
@@ -143,48 +142,6 @@ export function saveQueueMeta(queueKey: string, meta: QueueMeta): Promise<void> 
 
 export async function loadQueueMeta(queueKey: string): Promise<QueueMeta | null> {
   return (await readMeta())[queueKey] ?? null;
-}
-
-// ---- キューごとの再生設定 ------------------------------------------------
-
-/**
- * キューごとに控える再生設定。項目ごとに有無が違う（旧データには無い）ので、どちらも省略できる。
- * 無い項目は、再開してもいまの設定に触らない。
- *
- * **いま書くのはリピートだけ**。メドレーのON/OFFは、キューごとには控えない（全体で1つ。
- * 2026-12-10、利用者の判断）。`rushOn`は、1.3.0・1.3.1が書いた控えを読み捨てずに通すために
- * 型に残してあるだけで、再生側（src/playback.tsx）は読まない・書かない。
- */
-export type QueuePlaybackSettings = {
-  /** Player.REPEAT_MODE_* と同じ値（RepeatMode）。 */
-  repeat?: number;
-  /** メドレー（RUSH）のON/OFF。旧版が書いたもの。いまは使わない（上の説明）。 */
-  rushOn?: boolean;
-};
-
-export async function loadPlaybackSettings(
-  queueKey: string
-): Promise<QueuePlaybackSettings | null> {
-  const stored = await readJson<QueuePlaybackSettings>(StorageKeys.playbackSettings(queueKey));
-  if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return null;
-  return {
-    ...(typeof stored.repeat === 'number' ? { repeat: stored.repeat } : {}),
-    ...(typeof stored.rushOn === 'boolean' ? { rushOn: stored.rushOn } : {}),
-  };
-}
-
-/**
- * 渡した項目だけを書き換える（ほかの項目を消さない）。
- * 読んで書き戻すので、ほかの保存と同じ列に並べる（serialized）。
- */
-export function savePlaybackSettings(
-  queueKey: string,
-  patch: QueuePlaybackSettings
-): Promise<void> {
-  return serialized(async () => {
-    const current = (await loadPlaybackSettings(queueKey)) ?? {};
-    await writeJson(StorageKeys.playbackSettings(queueKey), { ...current, ...patch });
-  });
 }
 
 // ---- 順番再生（seq:）------------------------------------------------------
@@ -283,4 +240,13 @@ export async function loadQueueSnapshots(): Promise<QueueSnapshot[]> {
  */
 export async function purgeLegacySelectionPositions(): Promise<void> {
   await removeByPrefix(StorageKeys.playbackPosition('selection:'));
+}
+
+/**
+ * 1.3.0・1.3.1 が書いた、キューごとのリピート・メドレーの控えを掃除する。
+ * 続きから再開でリピート・メドレーを戻す機能は外した（2026-12-10、利用者の判断。→ docs/requirements.md
+ * 10.4）ので、もう読まない。キューの一覧に載らない分も、キーの接頭辞で消す。
+ */
+export async function purgeLegacyPlaybackSettings(): Promise<void> {
+  await removeByPrefix(StorageKeys.playbackSettings(''));
 }
