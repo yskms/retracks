@@ -942,6 +942,50 @@ class RetracksPlayerModule : Module() {
     Function("previous") { onMain { controller?.seekToPreviousMediaItem() } }
     Function("skipTo") { index: Int -> onMain { controller?.seekTo(index, 0L) } }
 
+    /**
+     * 再生キューから1曲だけ外す。曲は端末から削除しない。
+     *
+     * 戻り値は、外したあとの「いま鳴っている曲」の添字。外さなかったときは -1。
+     * 外さないのは、鳴っている曲（外すと音が切れる）、最後の1曲、添字が範囲外、添字の曲が
+     * [trackId] と違う（JS の画面とずれている）、曲の一覧とキューの長さが合わないとき。
+     *
+     * 鳴っている曲以外を外すだけなので、再生は途切れない。鳴っている曲より前を外すと、
+     * Media3 が現在位置の添字を詰める（曲の切り替えのイベントは出ない。JS 側で添字を詰める）。
+     * 区間の組み直し（[applySegmentToQueue]）が曲の一覧と添字で対応を取るので、
+     * [tracks] も同じ添字を外して揃える。
+     */
+    AsyncFunction("removeFromQueue") { index: Int, trackId: String, promise: Promise ->
+      onMain {
+        val c = controller
+        if (c == null) {
+          promise.resolve(-1)
+          return@onMain
+        }
+        val count = c.mediaItemCount
+        val current = c.currentMediaItemIndex
+        if (count <= 1 || index < 0 || index >= count || index == current ||
+          c.getMediaItemAt(index).mediaId != trackId
+        ) {
+          promise.resolve(-1)
+          return@onMain
+        }
+        val list = tracksForSegment().toMutableList()
+        if (list.size != count || list[index].id != trackId) {
+          promise.resolve(-1)
+          return@onMain
+        }
+
+        c.removeMediaItem(index)
+        list.removeAt(index)
+        tracks = list
+        // ウィジェットから復元できるよう、ネイティブ側の控えも同じ並びにする
+        appContext.reactContext?.let { QueueStore.saveTracks(it, list, QueueStore.loadKey(it)) }
+        PlaybackService.instance?.onQueueItemRemoved(index)
+        refreshSnapshot()
+        promise.resolve(c.currentMediaItemIndex)
+      }
+    }
+
     AsyncFunction("seekTo") { positionMs: Double, promise: Promise ->
       onMain {
         controller?.seekTo(positionMs.toLong())

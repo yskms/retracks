@@ -273,6 +273,28 @@ class PlaybackService : MediaSessionService() {
     clippedItemBeforeFullPlayback = null
   }
 
+  /**
+   * 再生キューから [index] の曲が外されたとき、添字に頼っている状態をそろえる。
+   *
+   * 「通しで再生」の曲は鳴っている曲なので、外されるのはそれより前か後ろ。前なら添字を詰める
+   * （詰めないと、離れるときの [restoreClippedItem] が別の項目を消して、控えの曲を差し込む）。
+   * 外した添字がちょうど控えの添字なら、その曲はもう無いので控えを捨てる。
+   * 次回サービス単体で復元できるよう、位置も控え直す（添字が変わっているため）。
+   */
+  fun onQueueItemRemoved(index: Int) {
+    val fullIndex = fullPlaybackIndex
+    if (fullIndex != null) {
+      when {
+        index < fullIndex -> fullPlaybackIndex = fullIndex - 1
+        index == fullIndex -> {
+          fullPlaybackIndex = null
+          clippedItemBeforeFullPlayback = null
+        }
+      }
+    }
+    saveState()
+  }
+
   /** 「通しで再生」している曲の添字。していなければ null。 */
   fun fullPlaybackIndexOrNull(): Int? = fullPlaybackIndex
 

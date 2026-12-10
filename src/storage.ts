@@ -22,6 +22,11 @@ export const StorageKeys = {
   /** 順列とは別に保存する。曲が変わるたびに書くため、順列本体を書き直さずに済む。 */
   shuffleCursor: (queueKey: string) => `${PREFIX}:shuffle-cursor:v1:${queueKey}`,
   /**
+   * この巡の途中で、利用者が再生キューから外した曲のID（順列には無い）。無いときはキーごと書かない。
+   * 順列と別にするのは、順列本体より小さく、無いのが普通だから。次の巡では戻る。→ shuffle.ts
+   */
+  shuffleSkipped: (queueKey: string) => `${PREFIX}:shuffle-skipped:v1:${queueKey}`,
+  /**
    * 曲の途中まで再生した位置。アプリを終了して再開したときに続きから鳴らすため。
    * 区間再生時は区間の先頭を 0 とした値。
    */

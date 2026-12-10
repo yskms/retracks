@@ -70,9 +70,11 @@ import {
   prepareShuffle,
   progressOf,
   saveCursor,
+  saveShuffle,
   startNextCycle,
   type ShuffleState,
 } from './shuffle';
+import { canRemoveFromQueue, idsInPass, removeFromOrder, removeFromOrdered } from './queueRemoval';
 import { canKeepActiveShuffle, shouldSeekToSavedPosition } from './shuffleRestart';
 import { clearAll, readJson, StorageKeys, writeJson } from './storage';
 
@@ -143,6 +145,15 @@ type PlaybackValue = {
    * なる）。いま鳴っているキューは消せない（何もしない）。
    */
   removeQueue: (key: string) => Promise<void>;
+  /**
+   * 再生キューの index 番目の曲を、キューから外す（スワイプ。曲は端末から削除しない）。
+   * trackId は、画面で選んだ曲のID。確認ダイアログを開いている間にキューが替わっても、
+   * 別の曲を外さないよう、いまの index の曲と一致するときだけ外す。外せたら true。鳴っている曲・最後の1曲は外せない（false）。再生は途切れない。
+   *
+   * シャッフルでは、この巡のあいだだけ外れる（次の巡で戻る）。順番再生（seq:）は、保存した
+   * 並びから外れる。どちらも、アプリを終了して続きから再開しても外れたまま。
+   */
+  removeFromQueue: (index: number, trackId: string) => Promise<boolean>;
 
   /**
    * 指定した曲でキューを作って再生する。順列は生成条件ごとに永続化される。
@@ -410,6 +421,17 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
 
   const queueKeyRef = useRef<string>(buildQueueKey('all'));
   const queueRef = useRef<Track[]>([]);
+  /**
+   * キューの世代。applyQueue() のたびに増える。1巡完了の処理が、await の間に別のキューが始まったかを
+   * これで見分ける。再生キューから1曲外す操作（removeFromQueue）は、同じキューの中身が減るだけなので、
+   * 世代を進めない（進めると、外した直後の1巡完了が黙って止まる）。
+   */
+  const queueEpochRef = useRef(0);
+  /**
+   * この巡の途中で、再生キューから外した曲（順列には無い）。1巡完了で次の巡を作るとき、キューの
+   * 曲に足して戻す（外すのは、その巡のあいだだけ）。applyQueue() で空に戻る。
+   */
+  const skippedTracksRef = useRef<Track[]>([]);
   /** 走査そのままの生データ。再走査時の追加/削除の差分計算に使う。 */
   const rawTracksRef = useRef<Track[]>([]);
   /** 設定適用後（短い曲の除外・並べ替え）。再生系の処理はこちらを見る。 */
@@ -448,11 +470,14 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // キューを替えるとき（始める・復元する・空にする）にだけ呼ぶこと。onTrackChange の
-  // 1巡完了の処理が、await の間に別のキューが始まったかを queueRef の配列の同一性で
+  // 1巡完了の処理が、await の間に別のキューが始まったかを queueEpochRef（この関数が増やす世代）で
   // 見分けている。同じキューの中身を差し替える目的（再走査後のメタデータの更新など）で
   // 呼ぶと、正常な1巡完了が黙って止まる（docs/requirements.md 13.9）。
+  // 再生キューから1曲外すときは、これを呼ばず、queueRef と state だけ更新する（removeFromQueue）。
   const applyQueue = useCallback((next: Track[]) => {
     queueRef.current = next;
+    queueEpochRef.current += 1;
+    skippedTracksRef.current = [];
     setQueue(next);
   }, []);
 
@@ -625,6 +650,12 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
             restored.order.every((id, i) => id === nativeIds[i]);
 
           applyShuffle(matches ? { ...restored!, cursor: Math.max(0, current.index) } : null);
+          // この巡で外した曲（保存してある）も、次の巡で戻せるよう持っておく
+          skippedTracksRef.current = matches
+            ? (restored!.skipped ?? [])
+                .map((id) => tracksById.get(id))
+                .filter((t): t is Track => t != null)
+            : [];
           lastIndexRef.current = matches ? Math.max(0, current.index) : -1;
           orderedLiveRef.current = false;
           if (matches && !saved.key) queueKeyRef.current = ALL_KEY;
@@ -751,11 +782,15 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         const lastPlayed = state.order[previous] ?? null;
         void (async () => {
           const queueKey = queueKeyRef.current;
-          const queueAtStart = queueRef.current;
+          const epochAtStart = queueEpochRef.current;
           // 全曲キューの2巡目は、その時点のライブラリを元に作り直す。
           // 1巡の途中で増えた曲も次の巡から出てくるようにするため。
-          // アーティストやアルバムのキューは対象が決まっているのでそのまま使う。
-          const source = queueKey === ALL_KEY ? tracksRef.current : queueAtStart;
+          // アーティストやアルバムのキューは対象が決まっているのでそのまま使う。ただし、この巡の
+          // 途中で再生キューから外した曲は、次の巡では戻す（外すのは、その巡のあいだだけ）。
+          const source =
+            queueKey === ALL_KEY
+              ? tracksRef.current
+              : [...queueRef.current, ...skippedTracksRef.current];
           const ids = source.map((t) => t.id);
           const nextState = await startNextCycle(queueKey, ids, lastPlayed);
           // この await（保存の読み書き）の間に別のキューが始まっていたら、何もしない。
@@ -764,10 +799,11 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
           // applyShuffle の前で戻ること。setQueue() の直前で止めるだけでは、
           // applyShuffle で戻した古い状態が残る（docs/requirements.md 13.9）。
           // キーだけでは足りない：保存しない再生（playFrom）は全曲のキーのまま
-          // 同期的にキューを入れ替えるので、配列の同一性でも見る
-          // （applyQueue は、キューを始める・復元する・空にするときにしか呼ばれない）。
+          // 同期的にキューを入れ替えるので、キューの世代でも見る
+          // （applyQueue は、キューを始める・復元する・空にするときにしか呼ばれず、そのたびに
+          // 世代が進む。再生キューから1曲外す操作は進めない）。
           // startNextCycle が古いキーに書いた次の巡は、そのキューの正しい続きなので残す。
-          if (queueKeyRef.current !== queueKey || queueRef.current !== queueAtStart) {
+          if (queueKeyRef.current !== queueKey || queueEpochRef.current !== epochAtStart) {
             // 古いキューの保存を、startNextCycle が保存した次の巡（cursor 0）にそろえる。
             // 通常は続きの setQueue() が出す onTrackChange(0) が、位置を 0 に戻し、全曲なら
             // FAB の進捗も更新する。戻る場合はそれが走らないので、ここで行う。でないと、
@@ -988,6 +1024,10 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         .map((id) => byId.get(id))
         .filter((t): t is Track => t != null);
       applyQueue(ordered);
+      // 前回、この巡で外した曲（保存してある）。次の巡で戻せるよう持っておく
+      skippedTracksRef.current = (state.skipped ?? [])
+        .map((id) => byId.get(id))
+        .filter((t): t is Track => t != null);
 
       await RetracksPlayer.setQueue(ordered, state.cursor, key);
 
@@ -1030,7 +1070,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         canKeepActiveShuffle({
           activeKey: queueKeyRef.current,
           key,
-          activeOrder: shuffleRef.current?.order ?? null,
+          activeOrder: shuffleRef.current ? idsInPass(shuffleRef.current) : null,
           sourceIds: source.map((t) => t.id),
           isPlaying: RetracksPlayer.getStatus().isPlaying,
         })
@@ -1237,6 +1277,59 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     [ALL_KEY, refreshQueueSnapshots]
   );
 
+  const removeFromQueue = useCallback(
+    async (index: number, trackId: string): Promise<boolean> => {
+      const list = queueRef.current;
+      const track = list[index];
+      const before = RetracksPlayer.getStatus();
+      if (!track || track.id !== trackId) return false;
+      if (!canRemoveFromQueue(list.length, before.index, index)) return false;
+
+      const epoch = queueEpochRef.current;
+      const key = queueKeyRef.current;
+      // 外せるかの最終判定はネイティブ。曲IDも渡して、画面とずれたまま別の曲を外さないようにする。
+      // 戻り値は、外したあとの「鳴っている曲」の添字（外さなかったときは -1）
+      const newCurrent = await RetracksPlayer.removeFromQueue(index, track.id);
+      if (newCurrent < 0) return false;
+      // await の間に別のキューが始まっていたら、画面の状態には触れない（新しいキューが自分の状態を持つ）
+      if (queueEpochRef.current !== epoch) return true;
+
+      // 同じキューの中身が減るだけなので、applyQueue() は呼ばない（世代を進めない。→ queueEpochRef）。
+      // 添字が詰まる分の status も、同じ描画でそろえる（次のポーリングまで、強調の行がずれる）
+      const next = list.filter((_, i) => i !== index);
+      queueRef.current = next;
+      setQueue(next);
+      const latest = RetracksPlayer.getStatus();
+      setStatus((prev) => (statusEquals(prev, latest) ? prev : latest));
+      // 1巡完了の判定（previous === 最後の添字）が、外した分だけずれないように
+      if (lastIndexRef.current > index) lastIndexRef.current -= 1;
+
+      const shuffleState = shuffleRef.current;
+      if (shuffleState && shuffleState.order[index] === track.id) {
+        const updated = removeFromOrder(shuffleState, index, newCurrent);
+        applyShuffle(updated);
+        // 外した曲は、次の巡で戻す。いまの巡の保存（skipped）は再開で入れ直されないためのもの
+        skippedTracksRef.current = [...skippedTracksRef.current, track];
+        if (key === ALL_KEY) setAllProgress(progressOf(updated));
+        void saveShuffle(key, updated)
+          .then(refreshQueueSnapshots)
+          .catch(() => {});
+      } else if (!shuffleState && orderedLiveRef.current) {
+        const ids = removeFromOrdered(
+          list.map((t) => t.id),
+          index
+        );
+        void saveOrdered(key, ids, newCurrent)
+          .then(refreshQueueSnapshots)
+          .catch(() => {});
+      }
+      // どちらでもない再生（保存しない再生）は、ネイティブと画面の状態だけ。保存するものが無い
+      addLog(`再生キューから外した ${index + 1}/${list.length}`);
+      return true;
+    },
+    [ALL_KEY, addLog, applyShuffle, refreshQueueSnapshots]
+  );
+
   /**
    * リピートの切り替え。OFF → 全曲 → 1曲 → OFF の順に巡る。
    *
@@ -1405,6 +1498,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       activeIndex,
       resumeQueue,
       removeQueue,
+      removeFromQueue,
       setting,
       rushOn,
       log,
@@ -1444,6 +1538,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       activeIndex,
       resumeQueue,
       removeQueue,
+      removeFromQueue,
       setting,
       rushOn,
       log,

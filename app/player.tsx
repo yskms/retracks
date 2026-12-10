@@ -5,6 +5,7 @@
 
 import { memo, useCallback, useRef, useState } from 'react';
 import {
+  Alert,
   FlatList,
   Image,
   Pressable,
@@ -18,6 +19,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { usePlayback, usePlaybackStatus } from '../src/playback';
 import { RepeatMode } from '../modules/retracks-player/src';
@@ -108,6 +110,7 @@ export default function PlayerScreen() {
     previous,
     seekTo,
     skipTo,
+    removeFromQueue,
     playCurrentFromStart,
     cycleRepeat,
   } = usePlayback();
@@ -193,16 +196,41 @@ export default function PlayerScreen() {
   // (index) => () => skipTo(index) のように行ごとに新しい関数を作ると、
   // QueueRow 側の React.memo が onPress の変化で毎回失敗してしまう。
   const handleQueuePress = useCallback((index: number) => skipTo(index), [skipTo]);
+  // 再生キューから外す（スワイプ）。曲は端末から削除しないので、そのことを確認で伝える。
+  // 取り消しは付けない。外した曲は、シャッフルなら次の巡で戻り、曲そのものは消えない。
+  const handleQueueRemove = useCallback(
+    (index: number, track: Track) => {
+      Alert.alert(
+        t('player.queueRemoveTitle'),
+        t('player.queueRemoveMessage', { title: track.title }),
+        [
+          { text: t('common.cancel'), style: 'cancel' },
+          {
+            text: t('player.queueRemoveConfirm'),
+            // 外すのは再生キューからだけで、削除ではないので 'destructive'（赤）にしない
+            onPress: () => {
+              void removeFromQueue(index, track.id);
+            },
+          },
+        ]
+      );
+    },
+    [removeFromQueue, t]
+  );
+  // 鳴っている曲の行と、最後の1曲は外せない（外すと音が切れる。スワイプも出さない）
+  const canSwipeRemove = queue.length > 1;
   const renderQueueItem = useCallback(
     ({ item, index }: { item: Track; index: number }) => (
       <QueueRow
         track={item}
         index={index}
         active={currentIndex === index}
+        removable={canSwipeRemove && currentIndex !== index}
         onPress={handleQueuePress}
+        onRemove={handleQueueRemove}
       />
     ),
-    [currentIndex, handleQueuePress]
+    [currentIndex, canSwipeRemove, handleQueuePress, handleQueueRemove]
   );
 
   return (
@@ -529,11 +557,17 @@ const QueueRow = memo(function QueueRow({
   track,
   index,
   active,
+  removable,
   onPress,
+  onRemove,
 }: {
   track: Track;
   index: number;
   active: boolean;
+  /** 左へスワイプして、再生キューから外せる行か（鳴っている曲・最後の1曲は外せない）。 */
+  removable: boolean;
+  /** 外すボタンを押した。確認と実行は親（安定した1つの useCallback）で行う。 */
+  onRemove: (index: number, track: Track) => void;
   // index を受け取って親（安定した1つの useCallback）へ渡す形にしている。
   // ここが onPress: () => void で「onPress={() => skipTo(index)}」のように
   // 行ごと・レンダーごとに新しい関数を親から渡されると、React.memo の浅い
@@ -542,9 +576,10 @@ const QueueRow = memo(function QueueRow({
   // 一つだった）。
   onPress: (index: number) => void;
 }) {
-  return (
+  const { t } = useTranslation();
+  const row = (
     <Pressable
-      style={[styles.queueRow, active && styles.queueRowActive]}
+      style={[styles.queueRow, active ? styles.queueRowActive : styles.queueRowIdle]}
       onPress={() => onPress(index)}
     >
       <Text style={[styles.queueIndex, active && styles.queueTextActive]}>
@@ -564,6 +599,33 @@ const QueueRow = memo(function QueueRow({
       </View>
       <Text style={styles.queueDuration}>{formatDuration(track.durationMs)}</Text>
     </Pressable>
+  );
+  if (!removable) return row;
+  return (
+    <ReanimatedSwipeable
+      // 誤ってなぞっただけで外れないよう、ボタンを出すだけにして、確認を挟む。
+      // 全開まで引ききって勝手に消える動き（overshoot）はさせない
+      friction={2}
+      rightThreshold={40}
+      overshootRight={false}
+      renderRightActions={(_progress, _translation, methods) => (
+        <Pressable
+          style={styles.queueRemoveAction}
+          accessibilityRole="button"
+          accessibilityLabel={t('player.queueRemoveA11y', { title: track.title })}
+          onPress={() => {
+            methods.close();
+            onRemove(index, track);
+          }}
+        >
+          {/* ゴミ箱にしない（ゴミ箱は端末からの削除や、続きから項目の削除に使っている） */}
+          <Ionicons name="remove-circle-outline" size={20} color={colors.text} />
+          <Text style={styles.queueRemoveText}>{t('player.queueRemoveAction')}</Text>
+        </Pressable>
+      )}
+    >
+      {row}
+    </ReanimatedSwipeable>
   );
 });
 
@@ -693,6 +755,17 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   queueRowActive: { backgroundColor: colors.surface },
+  // スワイプで行をずらすとき、下のボタンが透けないよう、背景を塗っておく
+  queueRowIdle: { backgroundColor: colors.background },
+  queueRemoveAction: {
+    width: 96,
+    height: QUEUE_ROW_HEIGHT,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 2,
+    backgroundColor: colors.surfaceHigh,
+  },
+  queueRemoveText: { color: colors.text, fontSize: 11, fontWeight: '600' },
   queueIndex: { color: colors.textDim, fontSize: 11, width: 34 },
   queueText: { flex: 1 },
   queueTitle: { color: colors.text, fontSize: 13 },

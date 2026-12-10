@@ -10,13 +10,20 @@
  */
 
 import { touchQueue } from './queueStore';
-import { readJson, StorageKeys, writeJson } from './storage';
+import { readJson, remove, StorageKeys, writeJson } from './storage';
 
 export type ShuffleState = {
   /** 曲IDの並び。1巡ぶんの順列。 */
   order: string[];
   /** いま再生している曲の order 内での位置。これより前は再生済み。 */
   cursor: number;
+  /**
+   * この巡の途中で、利用者が再生キューから外した曲のID（順列には入っていない）。無ければ省く。
+   * 再開（reconcile）で「追加された曲」として順列へ入れ直さないために持つ。次の巡の順列を
+   * 作るとき（startNextCycle、新しい順列）は持ち越さないので、外した曲は次の巡で戻る。
+   * 曲は端末から削除しない。→ src/queueRemoval.ts
+   */
+  skipped?: string[];
 };
 
 /**
@@ -74,7 +81,10 @@ export function reconcile(state: ShuffleState, currentIds: string[]): ReconcileR
   });
 
   const cursor = Math.max(0, state.cursor - removedBeforeCursor);
-  const added = currentIds.filter((id) => !known.has(id));
+  // 外した曲は、順列に無いが、新しく増えた曲ではない。入れ直さない（ライブラリから消えた曲は忘れる）
+  const skipped = (state.skipped ?? []).filter((id) => present.has(id));
+  const skippedSet = new Set(skipped);
+  const added = currentIds.filter((id) => !known.has(id) && !skippedSet.has(id));
 
   for (const id of added) {
     // 現在の曲は動かしたくないので cursor + 1 以降に入れる
@@ -84,7 +94,11 @@ export function reconcile(state: ShuffleState, currentIds: string[]): ReconcileR
   }
 
   return {
-    state: { order: kept, cursor: Math.min(cursor, Math.max(0, kept.length - 1)) },
+    state: {
+      order: kept,
+      cursor: Math.min(cursor, Math.max(0, kept.length - 1)),
+      ...(skipped.length > 0 ? { skipped } : {}),
+    },
     added,
     removed,
   };
@@ -111,16 +125,27 @@ export async function loadShuffle(queueKey: string): Promise<ShuffleState | null
 
   const stored = await readJson<number>(StorageKeys.shuffleCursor(queueKey));
   const cursor = typeof stored === 'number' ? stored : 0;
+  const rawSkipped = await readJson<string[]>(StorageKeys.shuffleSkipped(queueKey));
+  const skipped = Array.isArray(rawSkipped)
+    ? rawSkipped.filter((id): id is string => typeof id === 'string')
+    : [];
 
   return {
     order,
     cursor: Math.min(Math.max(0, cursor), order.length - 1),
+    ...(skipped.length > 0 ? { skipped } : {}),
   };
 }
 
 export async function saveShuffle(queueKey: string, state: ShuffleState): Promise<void> {
   await writeJson(StorageKeys.shuffle(queueKey), state.order);
   await writeJson(StorageKeys.shuffleCursor(queueKey), state.cursor);
+  // 外した曲が無いときは、キーごと消す（次の巡へ持ち越さない）
+  if (state.skipped && state.skipped.length > 0) {
+    await writeJson(StorageKeys.shuffleSkipped(queueKey), state.skipped);
+  } else {
+    await remove(StorageKeys.shuffleSkipped(queueKey));
+  }
   await touchQueue(queueKey);
 }
 

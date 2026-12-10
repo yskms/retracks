@@ -57,8 +57,9 @@ export type KeepActiveShuffleInput = {
   /** これから始めようとしているキューのキー。 */
   key: string;
   /**
-   * いま鳴っている順列（playback.tsx の shuffleRef.current?.order）。シャッフルしていない
-   * 再生（曲タブのタップなど。キーが全曲のまま、シャッフル状態が無い）は null。
+   * いま鳴っている順列と、この巡で再生キューから外した曲（playback.tsx の idsInPass(shuffleRef.current)）。
+   * 外した曲を含めて、キューの元の曲と比べる（含めないと、外したあとの押し直しが毎回積み直しになる）。
+   * シャッフルしていない再生（曲タブのタップなど。キーが全曲のまま、シャッフル状態が無い）は null。
    */
   activeOrder: readonly string[] | null;
   /** これから始めようとしているキューの曲ID。 */

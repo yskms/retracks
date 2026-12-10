@@ -103,6 +103,12 @@ export default {
     queueTitle_other: 'Queue · {{count}} tracks',
     jumpToTop: 'Top',
     jumpToCurrent: 'Now playing',
+    // Swipe a row of the play queue to remove it from the queue. The song is not deleted from the device.
+    queueRemoveAction: 'Remove',
+    queueRemoveA11y: 'Remove "{{title}}" from the play queue',
+    queueRemoveTitle: 'Remove from the play queue?',
+    queueRemoveMessage: '"{{title}}" will be removed from the play queue. The song is not deleted from this device.',
+    queueRemoveConfirm: 'Remove',
   },
   album: {
     fallbackTitle: 'Album',

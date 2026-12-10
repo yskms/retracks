@@ -112,6 +112,12 @@ export default {
     queueTitle_other: '再生キュー {{count}}曲',
     jumpToTop: '先頭へ',
     jumpToCurrent: '再生中へ',
+    // 再生キューの行を左へスワイプして、キューから外す。曲は端末から削除しない
+    queueRemoveAction: '外す',
+    queueRemoveA11y: '「{{title}}」を再生キューから外す',
+    queueRemoveTitle: '再生キューから外しますか？',
+    queueRemoveMessage: '「{{title}}」を再生キューから外します。曲は端末から削除されません。',
+    queueRemoveConfirm: '外す',
   },
   album: {
     fallbackTitle: 'アルバム',

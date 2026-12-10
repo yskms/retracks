@@ -78,6 +78,16 @@ declare class RetracksPlayerModule extends NativeModule<RetracksPlayerEvents> {
   next(): void;
   previous(): void;
   skipTo(index: number): void;
+  /**
+   * 再生キューから1曲だけ外す。曲は端末から削除しない。
+   *
+   * 戻り値は、外したあとの「いま鳴っている曲」の添字。外さなかったときは -1（鳴っている曲、
+   * 最後の1曲、添字が範囲外、添字の曲が trackId と違う、のとき。JS の画面とずれたまま
+   * 別の曲を外さないよう、trackId でも確かめる）。鳴っている曲以外を外すだけなので、
+   * 再生は途切れない。鳴っている曲より前を外すと、添字が1つ詰まるが、曲の切り替えの
+   * イベントは出ない（呼び出し側が、戻り値で添字をそろえる）。
+   */
+  removeFromQueue(index: number, trackId: string): Promise<number>;
   seekTo(positionMs: number): Promise<void>;
   /**
    * 現在の再生状態。ネイティブ側が保持しているスナップショットを返すだけで、

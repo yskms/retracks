@@ -209,6 +209,31 @@ public final class RetracksPlayerModule: Module {
         self.loadCurrent(autoplay: self.player.rate > 0)
       }
     }
+    /**
+     * 再生キューから1曲だけ外す。曲は端末から削除しない。Android の removeFromQueue と同じ契約。
+     *
+     * 戻り値は、外したあとの「いま鳴っている曲」の添字。外さなかったときは -1。外さないのは、
+     * 鳴っている曲（外すと音が切れる）、最後の1曲、添字が範囲外、添字の曲が trackId と違う
+     * （JS の画面とずれている）とき。鳴っている曲以外を外すだけなので、再生は途切れない。
+     * 鳴っている曲より前を外したら、添字を1つ詰める（曲の切り替えのイベントは出さない）。
+     */
+    AsyncFunction("removeFromQueue") { (removeIndex: Int, trackId: String, promise: Promise) in
+      DispatchQueue.main.async {
+        guard self.tracks.count > 1,
+              self.tracks.indices.contains(removeIndex),
+              removeIndex != self.index,
+              self.tracks[removeIndex].id == trackId else {
+          promise.resolve(-1)
+          return
+        }
+        self.tracks.remove(at: removeIndex)
+        if removeIndex < self.index { self.index -= 1 }
+        // ウィジェット・次回起動で復元できるよう、保存してある並びも同じにする（キーは変えない）
+        self.saveQueue(key: self.savedQueueKey())
+        self.refreshSnapshot()
+        promise.resolve(self.index)
+      }
+    }
     AsyncFunction("seekTo") { (positionMs: Double, promise: Promise) in
       DispatchQueue.main.async {
         self.seek(milliseconds: positionMs)
@@ -527,6 +552,13 @@ public final class RetracksPlayerModule: Module {
     info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = currentPositionMs / 1000
     info[MPNowPlayingInfoPropertyPlaybackRate] = player.rate
     MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+  }
+
+  /** 保存してあるキューの識別子。無ければ空文字。 */
+  private func savedQueueKey() -> String {
+    guard let data = UserDefaults.standard.data(forKey: defaultsKey),
+          let saved = try? JSONDecoder().decode(SavedQueue.self, from: data) else { return "" }
+    return saved.key
   }
 
   private func saveQueue(key: String) {

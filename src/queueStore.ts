@@ -66,6 +66,7 @@ async function readMeta(): Promise<MetaMap> {
 async function removeQueueFiles(queueKey: string): Promise<void> {
   await remove(StorageKeys.shuffle(queueKey));
   await remove(StorageKeys.shuffleCursor(queueKey));
+  await remove(StorageKeys.shuffleSkipped(queueKey));
   await remove(StorageKeys.playbackPosition(queueKey));
   await remove(StorageKeys.ordered(queueKey));
   await remove(StorageKeys.orderedCursor(queueKey));
