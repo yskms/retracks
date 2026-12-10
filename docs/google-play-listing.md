@@ -26,7 +26,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再�
 ・曲の開始位置、再生時間、フェードイン／フェードアウトを指定できるメドレー再生
 ・全曲を聴き終えるまで同じ曲を繰り返さないシャッフル
 ・シャッフルの進行状況を保持し、途中で別の曲を聴いても続きから再開
-・「続きから」タブに、再生したアーティスト、アルバム、複数選択などを残し、いつでも途中から再開（リピートとメドレーのON/OFFも元に戻ります）
+・「続きから」タブに、再生したアーティスト、アルバム、複数選択などを残し、いつでも途中から再開
 ・「最近追加」タブで、端末に最近追加した曲をアーティストごと・追加した日ごとに確認して再生
 ・通常再生とメドレー再生の切り替え
 ・楽曲、アーティスト、アルバムから検索・再生
@@ -112,6 +112,17 @@ versionCode 5（1.2.0）の公開から間もないので、更新前の利用�
 ・「この曲を最初から」ボタンを、メドレーOFFのときにも使えるようにしました
 ・再生に関する軽微な不具合を修正しました
 
+### 1.3.3 リリースノート
+
+1.3.2の公開状況に関わらず、更新を遅らせている利用者にも伝わるよう、1.3.0の「最近追加」と1.3.2の2項目（メドレーOFFの切断の修正、「最初から」のOFF時表示）を残す。1.3.0〜1.3.2の「続きから」でリピートとメドレーのON/OFFも戻る、は1.3.3で廃止した（どの入口でも、いまの設定のまま再生する。要件 v2.111・v2.112）ので載せず、廃止した事実を1行で書く（1.2.0以前の利用者にも、そのまま読める文にした）。足すのは再生キューのスワイプ削除（v2.114〜v2.117）。280文字、上限500。
+
+・「最近追加」タブを新設しました。端末に最近追加した曲が、アーティストごと・追加した日ごとに並びます
+・再生キューの曲を左へスワイプして、キューから外せるようになりました（曲は端末から削除されません）
+・「続きから」で再開しても、リピートとメドレーのON/OFFは変わらず、いまの設定のまま再生されるようにしました
+・メドレーをOFFにしたとき、再生中の曲がフェードなしで途中で切れてしまう不具合を修正しました（OFFは次の曲から効きます）
+・「この曲を最初から」ボタンを、メドレーOFFのときにも使えるようにしました
+・再生に関する軽微な不具合を修正しました
+
 ## English (default, en-US)
 
 ### App name
@@ -142,7 +153,7 @@ Key features
 • Medley playback with adjustable start position, playback duration, fade-in, and fade-out
 • Non-repeating shuffle that plays every track before starting another pass
 • Shuffle progress is preserved, so you can listen to something else and return where you left off
-• A "Resume" tab keeps the artists, albums and multi-selections you have played, so you can pick up where you left off at any time (repeat and Medley on/off are restored too)
+• A "Resume" tab keeps the artists, albums and multi-selections you have played, so you can pick up where you left off at any time
 • A "Recent" tab shows the songs you recently added to your device, grouped by artist and by the day they were added, ready to play
 • Switch between normal and Medley playback
 • Browse and search by song, artist, and album
@@ -221,4 +232,15 @@ Same reason as the Japanese notes: 1.3.0 has just been published, so keep its th
 • Resuming from the "Resume" tab now also restores that queue's repeat and Medley on/off settings
 • Fixed an issue where turning Medley off cut the current track short without a fade-out (it now takes effect from the next track)
 • "Play this track from the start" is now available with Medley off too
+• Fixed minor playback issues
+
+### 1.3.3 release notes
+
+Same approach as the Japanese notes: keep the 1.3.0 "Recent" tab and the two 1.3.2 items for users who have not updated yet, drop the "repeat and Medley on/off are restored" line (removed in 1.3.3; playback now always continues with the current settings) and say so in one line, and add the swipe-to-remove line (473 characters; the limit is 500).
+
+• New "Recent" tab: songs you recently added, by artist and by day
+• Swipe a song in the play queue to the left to remove it from the queue (it is not deleted from your device)
+• Resuming from the "Resume" tab no longer changes your repeat and Medley on/off settings
+• Fixed Medley off cutting the current track short without a fade-out (it now takes effect from the next track)
+• "Play this track from the start" now works with Medley off too
 • Fixed minor playback issues

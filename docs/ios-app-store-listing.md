@@ -74,6 +74,18 @@ Rediscover the music you already own. Move through forgotten tracks with adjusta
 
 ### What's New in This Version
 
+1.3.3。1.3.2の公開状況に関わらず、更新を遅らせている利用者にも伝わるよう、1.3.0の「最近追加」と1.3.2の「最初から」の1行を残す（Androidの1.3.3と同じ考え方）。「続きから」でリピートとメドレーのON/OFFも戻る、は1.3.3で廃止したので載せず、廃止した事実を1行で書く。**メドレーOFFの切断の修正は、iOSには無かったはずなので書かない**（1.3.2と同じ）。足すのは再生キューのスワイプ削除。**iOSでスワイプ削除が実際に動くことは、TestFlightで確かめてから審査へ出す**（Simulatorには音楽ライブラリが無く、未確認。要件 v2.119）。確かめられなければ、この行は消す。
+
+```text
+Added a new "Recent" tab. Songs you recently added to your device's media library are listed by artist and by the day they were added.
+You can now swipe a song in the play queue to the left to remove it from the queue. The song is not deleted from your device.
+Resuming from the "Resume" tab no longer changes your repeat and Medley on/off settings; playback continues with the current ones.
+"Play this track from the start" is now available with Medley off too.
+Fixed minor playback issues.
+```
+
+#### 1.3.2（ビルド24。公開状況は未確認）
+
 1.3.2。1.3.1も公開済みだが、更新を遅らせている利用者にも1.3.0の変更が伝わるよう、1.3.0の2項目を残し、1.3.1の巻き戻りの修正は「軽微な不具合」にまとめた。**iOSには、メドレーOFFで鳴っている曲が切れる不具合は無かったはず**（コードを読んだ限り：`activeSegment`が曲ごとに決まり、OFFにしても鳴っている曲は区間のままフェード付きで終わる。iOSで実行して確かめてはいない）なので書かない。足すのは「この曲を最初から」がOFFでも使える、の1行だけ。
 
 ```text
@@ -149,7 +161,7 @@ Key features
 • Medley playback with adjustable start position, playback duration, fade-in, and fade-out
 • Non-repeating shuffle that plays every track before starting another pass
 • Shuffle progress is preserved, so you can listen to something else and return where you left off
-• A "Resume" tab keeps the artists, albums and multi-selections you have played, so you can pick up where you left off at any time (repeat and Medley on/off are restored too)
+• A "Resume" tab keeps the artists, albums and multi-selections you have played, so you can pick up where you left off at any time
 • A "Recent" tab lists songs recently added to your device's media library, grouped by artist and by the day they were added, ready to play
 • Switch between normal and Medley playback
 • Browse and search by song, artist, and album
@@ -199,6 +211,18 @@ offline,medley,shuffle,local library,album,artist,background playback,rediscover
 ```
 
 ### このバージョンの新機能
+
+1.3.3（英語版と同じ考え方）。
+
+```text
+新しいタブ「最近追加」を追加しました。端末のメディアライブラリに最近追加した曲が、アーティストごと・追加した日ごとに並びます。
+再生キューの曲を左へスワイプして、キューから外せるようになりました。曲は端末から削除されません。
+「続きから」で再開しても、リピートとメドレーのON/OFFは変わらず、いまの設定のまま再生されるようにしました。
+「この曲を最初から」ボタンを、メドレーOFFのときにも使えるようにしました。
+再生に関する軽微な不具合を修正しました。
+```
+
+#### 1.3.2（ビルド24。公開状況は未確認）
 
 1.3.2（英語版と同じ考え方）。
 
@@ -259,7 +283,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再�
 ・曲の開始位置、再生時間、フェードイン／フェードアウトを指定できるメドレー再生
 ・全曲を聴き終えるまで同じ曲を繰り返さないシャッフル
 ・シャッフルの進行状況を保持し、途中で別の曲を聴いても続きから再開
-・「続きから」タブに、再生したアーティスト、アルバム、複数選択などを残し、いつでも途中から再開（リピートとメドレーのON/OFFも元に戻ります）
+・「続きから」タブに、再生したアーティスト、アルバム、複数選択などを残し、いつでも途中から再開
 ・「最近追加」タブで、端末のメディアライブラリに最近追加した曲をアーティストごと・追加した日ごとに確認して再生
 ・通常再生とメドレー再生の切り替え
 ・楽曲、アーティスト、アルバムから検索・再生
