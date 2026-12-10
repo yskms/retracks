@@ -1277,13 +1277,28 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     [ALL_KEY, refreshQueueSnapshots]
   );
 
-  const removeFromQueue = useCallback(
+  // 外す処理は、同時に2つ走らせない（removeFromQueue）。1つ目が await しているあいだに2つ目が
+  // 始まると、2つ目が await の前に読んだ古い並び（queueRef）から書き戻して、1つ目で外した曲が
+  // 画面に戻る（ネイティブとは食い違ったままになる）。ダイアログを挟むので人の操作では起きにくいが、
+  // 起きると、キューを始め直すまで直らない。
+  const removingRef = useRef(false);
+
+  const removeFromQueueOnce = useCallback(
     async (index: number, trackId: string): Promise<boolean> => {
       const list = queueRef.current;
       const track = list[index];
       const before = RetracksPlayer.getStatus();
       if (!track || track.id !== trackId) return false;
       if (!canRemoveFromQueue(list.length, before.index, index)) return false;
+
+      // 順列があるのに、その添字の曲が画面の曲と違うときは外さない。外すと、順列には曲が残った
+      // ままキューだけ1曲減り、以後ずっと順列の添字とキューの添字が合わなくなる（1巡完了の
+      // 判定も外れる）。いまのコードでは起きないはずだが、起きたときに黙って壊れ続けないようにする
+      const shuffleBefore = shuffleRef.current;
+      if (shuffleBefore && shuffleBefore.order[index] !== track.id) {
+        addLog(`順列と並びが合わないので、外さない ${index + 1}/${list.length}`);
+        return false;
+      }
 
       const epoch = queueEpochRef.current;
       const key = queueKeyRef.current;
@@ -1328,6 +1343,19 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       return true;
     },
     [ALL_KEY, addLog, applyShuffle, refreshQueueSnapshots]
+  );
+
+  const removeFromQueue = useCallback(
+    async (index: number, trackId: string): Promise<boolean> => {
+      if (removingRef.current) return false;
+      removingRef.current = true;
+      try {
+        return await removeFromQueueOnce(index, trackId);
+      } finally {
+        removingRef.current = false;
+      }
+    },
+    [removeFromQueueOnce]
   );
 
   /**
