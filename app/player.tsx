@@ -49,6 +49,8 @@ const SEGMENT_ROWS: {
 
 /** キューの行の高さ。scrollToIndex を正確に効かせるため固定する。 */
 const QUEUE_ROW_HEIGHT = 54;
+/** 行のタップとみなす、押してから離すまでの横ずれの上限（dp）。これを超えたらなぞった扱い。 */
+const QUEUE_TAP_SLOP = 12;
 
 /**
  * 再生位置のシークバー。250msごとの再生位置更新のたびに PlayerScreen 全体が
@@ -577,10 +579,21 @@ const QueueRow = memo(function QueueRow({
   onPress: (index: number) => void;
 }) {
   const { t } = useTranslation();
+  // 横になぞって指を離した行を、タップ扱いにしない。RN の Pressable は、指が行の中で
+  // 離れれば、どれだけ動いていても onPress を呼ぶ。外せない行（鳴っている曲・最後の1曲）は
+  // スワイプの枠が付かないので、なぞっただけで skipTo が走り、鳴っている曲が頭から鳴り直した
+  // （実測: 一時停止中の位置 11386ms が 0 に戻った）。外せる行はスワイプ側が指をキャンセルする。
+  const pressStartX = useRef(0);
   const row = (
     <Pressable
       style={[styles.queueRow, active ? styles.queueRowActive : styles.queueRowIdle]}
-      onPress={() => onPress(index)}
+      onPressIn={(e) => {
+        pressStartX.current = e.nativeEvent.pageX;
+      }}
+      onPress={(e) => {
+        if (Math.abs(e.nativeEvent.pageX - pressStartX.current) > QUEUE_TAP_SLOP) return;
+        onPress(index);
+      }}
     >
       <Text style={[styles.queueIndex, active && styles.queueTextActive]}>
         {index + 1}
