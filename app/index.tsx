@@ -624,7 +624,7 @@ export default function LibraryScreen() {
         <Pressable
           style={styles.fab}
           onPress={async () => {
-            await playAll({ restoreSettings: true });
+            await playAll({ restoreSettings: true, restorePosition: true });
             router.push('/player');
           }}
         >

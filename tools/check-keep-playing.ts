@@ -87,7 +87,7 @@ check('全曲（キー all）でも同じ判定', () => {
 
 const seekBase: SeekToSavedPositionInput = {
   resumed: true,
-  isResumeEntry: false,
+  restorePosition: false,
   activeKey: 'artist:1',
   key: 'artist:2',
 };
@@ -95,24 +95,29 @@ const seekBase: SeekToSavedPositionInput = {
 check('シャッフルボタンで別のキューから切り替えるなら false（曲の頭から）', () => {
   assert.strictEqual(shouldSeekToSavedPosition(seekBase), false);
 });
-check('続きから再開の入口なら、別のキューからでも true（保存位置から）', () => {
-  assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, isResumeEntry: true }), true);
+check('全曲のFAB（restorePosition）なら、別のキューからでも true（保存位置から）', () => {
+  assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, restorePosition: true }), true);
+});
+check('キュータブの行（restorePosition なし）は、別のキューからなら false（曲の頭から）', () => {
+  // 行は restoreSettings を渡すが、位置には関係しない。鳴っているキューの行は積み直さないので、
+  // 積み直す行は常に別のキューから
+  assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, restorePosition: false }), false);
 });
 check('シャッフルボタンでも、同じキューの始め直し（一時停止中など）なら true', () => {
   assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, activeKey: 'artist:2' }), true);
 });
 check('新しい順列（resumed が false）なら、入口によらず false', () => {
   assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, resumed: false }), false);
-  assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, resumed: false, isResumeEntry: true }), false);
+  assert.strictEqual(shouldSeekToSavedPosition({ ...seekBase, resumed: false, restorePosition: true }), false);
   assert.strictEqual(
     shouldSeekToSavedPosition({ ...seekBase, resumed: false, activeKey: seekBase.key }),
     false
   );
 });
-check('全曲のキーでも同じ判定（別のキューからのシャッフルボタンは頭から、続きからの入口は保存位置から）', () => {
+check('全曲のキーでも同じ判定（別のキューからのシャッフルボタンは頭から、全曲のFABは保存位置から）', () => {
   const all = { ...seekBase, key: 'all' };
   assert.strictEqual(shouldSeekToSavedPosition(all), false);
-  assert.strictEqual(shouldSeekToSavedPosition({ ...all, isResumeEntry: true }), true);
+  assert.strictEqual(shouldSeekToSavedPosition({ ...all, restorePosition: true }), true);
 });
 
 console.log(`${passed} checks passed`);

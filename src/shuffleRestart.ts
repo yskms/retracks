@@ -16,8 +16,8 @@
 export type SeekToSavedPositionInput = {
   /** 保存済みの順列を続きから再開できたか（prepareShuffle の resumed）。 */
   resumed: boolean;
-  /** 続きから再開の入口（キュータブの行、全曲のボタン）から始めたか（restoreSettings）。 */
-  isResumeEntry: boolean;
+  /** 保存位置から鳴らす入口（全曲のFAB）から始めたか（ResumeOptions の restorePosition）。 */
+  restorePosition: boolean;
   /** 始める前に鳴っていた（積まれていた）キューのキー（playback.tsx の queueKeyRef）。 */
   activeKey: string;
   /** これから始めるキューのキー。 */
@@ -27,16 +27,16 @@ export type SeekToSavedPositionInput = {
 /**
  * 再開した曲を、保存してある位置から鳴らすか（false なら曲の頭から）。
  *
- * - 続きから再開の入口：保存位置から。「続きから」の意味そのものなので、常に戻す。
- * - それ以外（アーティスト／アルバムのシャッフルボタンなど）で、別のキューから切り替えるとき：
- *   曲の頭から。カーソル（どの曲か）は戻すが、曲の途中から鳴り出すと、メドレーOFFでは違和感がある
- *   （2026-12-10、利用者の判断）。
+ * - 全曲のFAB（「シャッフル再開 N/M」）：保存位置から。
+ * - それ以外（キュータブの行、アーティスト／アルバムのシャッフルボタンなど）で、別のキューから
+ *   切り替えるとき：曲の頭から。カーソル（どの曲か）は戻すが、曲の途中から鳴り出すと、
+ *   メドレーOFFでは違和感がある（2026-12-10、利用者の判断。キュータブの行も頭から）。
  * - それ以外で、同じキューを始め直すとき（一時停止中など）：保存位置から。曲の途中で止めた続きを
  *   頭に戻さない。
  */
 export function shouldSeekToSavedPosition(input: SeekToSavedPositionInput): boolean {
   if (!input.resumed) return false;
-  if (input.isResumeEntry) return true;
+  if (input.restorePosition) return true;
   return input.activeKey === input.key;
 }
 

@@ -227,6 +227,12 @@ const RESCAN_AFTER_MS = 5 * 60 * 1000;
  */
 export type ResumeOptions = {
   restoreSettings?: boolean;
+  /**
+   * 再開した曲を、保存してある位置（曲の途中）から鳴らす。全曲のFAB（「シャッフル再開 N/M」）だけが渡す。
+   * 渡さない開始は、別のキューから切り替えるとき曲の頭から鳴らす（キュータブの行も）。
+   * → shouldSeekToSavedPosition()
+   */
+  restorePosition?: boolean;
 };
 
 /** StorageKeys.settings に保存する形。rushOn は、これを足す前の保存には無い。 */
@@ -1094,13 +1100,13 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
 
       await RetracksPlayer.setQueue(ordered, state.cursor, key);
 
-      // 続きから再開の入口と、同じキューの始め直しだけ、曲の途中から鳴らす。シャッフルボタンなどで
-      // 別のキューから切り替えたときは、曲（カーソル）だけ戻して頭から鳴らす。位置は、この
-      // setQueue() が出す onTrackChange が 0 に書き戻すので、保存し直す必要は無い
+      // 全曲のFABと、同じキューの始め直しだけ、曲の途中から鳴らす。キュータブの行・シャッフル
+      // ボタンなどで別のキューから切り替えたときは、曲（カーソル）だけ戻して頭から鳴らす。位置は、
+      // この setQueue() が出す onTrackChange が 0 に書き戻すので、保存し直す必要は無い
       if (
         shouldSeekToSavedPosition({
           resumed,
-          isResumeEntry: options?.restoreSettings === true,
+          restorePosition: options?.restorePosition === true,
           activeKey: activeKeyBefore,
           key,
         })
@@ -1237,6 +1243,8 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
    */
   const resumeOrdered = useCallback(
     async (key: string): Promise<boolean> => {
+      // 切り替える前に鳴っていたキュー（保存位置から鳴らすかの判定に使う）
+      const activeKeyBefore = queueKeyRef.current;
       const stored = await loadOrdered(key);
       if (!stored) return false;
       // 切り替え前に読む理由は startShuffleQueue() と同じ
@@ -1283,7 +1291,17 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       if (currentGone) await writeJson(StorageKeys.playbackPosition(key), 0);
       await RetracksPlayer.setQueue(list, index, key);
 
-      if (!currentGone) {
+      // 別のキューから切り替えるなら、途中だった曲を頭から鳴らす（startShuffleQueue() と同じ。
+      // 位置は、setQueue() が出す onTrackChange が 0 に書き戻す）
+      if (
+        !currentGone &&
+        shouldSeekToSavedPosition({
+          resumed: true,
+          restorePosition: false,
+          activeKey: activeKeyBefore,
+          key,
+        })
+      ) {
         if (typeof savedPosition === 'number' && savedPosition > 1000) {
           await seekWhenLoaded(savedPosition, list.length, index);
         }

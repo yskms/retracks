@@ -193,10 +193,11 @@
   （`src/shuffleRestart.ts`）が真なら何もしない。積み直すと、最大5秒前に保存した位置まで巻き戻る。**条件の「曲の集合が同じ」を外さない**：
   積み直し（`prepareShuffle()` → `reconcile()`）は、再生中に増減した曲を順列へ反映する役割も持つ（キーは出所で決まり、再スキャンでも変わらない）。
   `shuffleRef`も見る（曲タブのタップで始めた再生は、キーが全曲のまま`shuffleRef`がnull）。検査は`npm run check:keep-playing`（詳細は`docs/requirements.md` 13.9）
-- **シャッフルの再開で、曲の途中（保存位置）から鳴らすのは、続きから再開の入口（`restoreSettings`）と、同じキューの始め直しだけ**
-  （`shouldSeekToSavedPosition()`。`startShuffleQueue()`が使う）。シャッフルボタンなどで別のキューから切り替えたときは、
-  曲（カーソル）だけ戻して頭から鳴らす（利用者の判断。メドレーOFFで曲の途中から鳴り出すと違和感がある）。
-  「保存した位置があるのに使っていない」と見えても、`seekWhenLoaded()`を常に呼ぶ形へ戻さない
+- **再開で、曲の途中（保存位置）から鳴らすのは、全曲のFAB（`restorePosition`）と、同じキューの始め直しだけ**
+  （`shouldSeekToSavedPosition()`。`startShuffleQueue()`・`resumeOrdered()`が使う）。シャッフルボタンや**キュータブの行**で
+  別のキューから切り替えたときは、曲（カーソル）だけ戻して頭から鳴らす（利用者の判断。メドレーOFFで曲の途中から鳴り出すと
+  違和感がある）。「保存した位置があるのに使っていない」と見えても、`seekWhenLoaded()`を常に呼ぶ形へ戻さない。
+  `restoreSettings`（リピート・メドレーを戻す入口）とは別の条件で、行は前者だけ、FABは両方を渡す
 - **`playback.tsx`の1巡完了の処理（`onTrackChange`）は、`await startNextCycle()`の直後で、キーと`queueRef`の配列の
   両方を控えと比べ、違えば戻る。キーだけの比較に「簡略化」しない。** 保存しない再生（`playFrom`の`remember: false`）は
   キーが`all`のまま同期的にキューを入れ替えるので、全曲シャッフルの1巡完了と重なるとキーだけでは素通りして、
