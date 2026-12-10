@@ -97,7 +97,7 @@ npx expo run:ios
 | 用途 | 名前 |
 |---|---|
 | ブランド | RE:TR4CKS |
-| ストア名 | RE:TR4CKS Music Player |
+| ストア名 | RE:TR4CKS Local Music Player |
 | 体験コンセプト | メドレー |
 | リポジトリ / 内部識別子 | retracks |
 

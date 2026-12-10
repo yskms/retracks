@@ -4,21 +4,23 @@
 
 ### アプリ名
 
-RE:TR4CKS Music Player
+RE:TR4CKS Local Music Player
 
 ### 簡単な説明
 
-好きな位置から好きな秒数だけ、曲を次々に再生するメドレー機能。手持ちの音楽に再会できるオフライン音楽プレイヤー。
+DJのように曲を次々に。好きな位置から好きな秒数だけ再生するメドレーで、忘れていた曲に出会えるオフライン音楽プレイヤー。
 
 ### 詳細な説明
 
-手持ちの音楽を、メドレーでもう一度。
+クラブでDJがプレイするように、手持ちの曲を次々に。
 
-RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再生する「メドレー」機能で、忘れていた音楽との再会を楽しむオフライン音楽プレイヤーです。
+RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再生する「メドレー」機能で、忘れていた音楽との再会を楽しむオフライン音楽プレイヤーです。つないで聴いていくと、あなたの手持ちの音楽だけで、その日のミックスが生まれます。
 
 昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
 
-メドレーでは、「20秒から60秒間」のように再生する位置と長さを指定し、シャッフルした曲をテンポよく聴いていけます。
+メドレーでは、「20秒から60秒間」のように再生する位置と長さを指定し、シャッフルした曲をテンポよく聴いていけます。曲の聴きどころをフェードでつなぎながら、DJがフロアで曲を送り出していくように、次の曲へ進んでいきます。
+
+ビート合わせなどのDJ機能はありません。手持ちの音楽を、止まらずに聴き進めるための音楽プレイヤーです。
 
 主な機能
 
@@ -127,21 +129,23 @@ versionCode 5（1.2.0）の公開から間もないので、更新前の利用�
 
 ### App name
 
-RE:TR4CKS Music Player
+RE:TR4CKS Local Music Player
 
 ### Short description
 
-Play each song from any point for a time you set, then move on automatically.
+Play your library like a DJ set: each song from a point you set, then the next.
 
 ### Full description
 
-Rediscover your music with Medley playback.
+Play your own music like a DJ set.
 
-RE:TR4CKS is an offline music player that plays your tracks one after another, each from a start point you set for a length of time you set, helping you quickly rediscover forgotten music already in your library.
+RE:TR4CKS is an offline music player that plays your tracks one after another, each from a start point you set for a length of time you set, the way a DJ moves through a set. The result is a mix of forgotten favorites, built entirely from the music already in your library.
 
 Old favorites. Deep cuts from albums you used to love. Tracks you forgot were even in your library. Even with a large music collection, it's easy to end up listening to the same familiar songs again and again.
 
 With Medley mode, you choose where playback starts and how long each track plays. RE:TR4CKS then moves through your shuffled music automatically, letting you revisit more of your collection in less time.
+
+There are no DJ tools such as beat matching. RE:TR4CKS is a music player made for listening to your library non-stop.
 
 When something catches your attention, switch to normal playback and enjoy the full song.
 

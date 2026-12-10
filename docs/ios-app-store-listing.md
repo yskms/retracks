@@ -8,7 +8,7 @@ Android限定の機能のため、引き続き掲載文へ含めない。
 
 ## 共通設定
 
-- アプリ名: `RE:TR4CKS Music Player`
+- アプリ名: `RE:TR4CKS Local Music Player`
 - サポートURL: `https://yskms.github.io/retracks/`
 - マーケティングURL: `https://yskms.github.io/retracks/`
 - プライバシーポリシーURL（英語・日本語共通）: `https://yskms.github.io/retracks/privacy-policy.html`
@@ -61,7 +61,7 @@ Android限定の機能のため、引き続き掲載文へ含めない。
 ### Subtitle
 
 ```text
-Rediscover Your Music
+Non-Stop Medley of Your Music
 ```
 
 ### Promotional text
@@ -69,7 +69,7 @@ Rediscover Your Music
 上限170文字以内。
 
 ```text
-Rediscover the music you already own. Move through forgotten tracks with adjustable Medley playback and a non-repeating shuffle.
+Play your music like a DJ set. Each song starts where you choose and plays as long as you choose, then the next follows. Meet the forgotten tracks in your own library.
 ```
 
 ### What's New in This Version
@@ -143,13 +143,15 @@ Added a banner ad in the free tier. A new Pro monthly subscription removes ads.
 ### Description
 
 ```text
-Rediscover your music with Medley playback.
+Play your own music like a DJ set.
 
-RE:TR4CKS is an offline music player that plays your tracks one after another, each from a start point you set for a length of time you set, helping you quickly rediscover forgotten music already in your library.
+RE:TR4CKS is an offline music player that plays your tracks one after another, each from a start point you set for a length of time you set, the way a DJ moves through a set. The result is a mix of forgotten favorites, built entirely from the music already in your library.
 
 Old favorites. Deep cuts from albums you used to love. Tracks you forgot were even in your library. Even with a large music collection, it's easy to end up listening to the same familiar songs again and again.
 
 With Medley mode, you choose where playback starts and how long each track plays. RE:TR4CKS then moves through your shuffled music automatically, letting you revisit more of your collection in less time.
+
+There are no DJ tools such as beat matching. RE:TR4CKS is a music player made for listening to your library non-stop.
 
 When something catches your attention, switch to normal playback and enjoy the full song.
 
@@ -186,7 +188,7 @@ Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/st
 86バイト。上限100バイト以内。
 
 ```text
-offline,medley,shuffle,local library,album,artist,background playback,rediscover,audio
+offline,shuffle,mix,library,album,artist,background,rediscover,audio,songs,tracks
 ```
 
 ### Screenshots
@@ -199,7 +201,7 @@ offline,medley,shuffle,local library,album,artist,background playback,rediscover
 ### サブタイトル
 
 ```text
-手持ちの音楽を再発見
+忘れていた曲に出会うメドレー
 ```
 
 ### プロモーション用テキスト
@@ -207,7 +209,7 @@ offline,medley,shuffle,local library,album,artist,background playback,rediscover
 上限170文字以内。
 
 ```text
-手持ちの音楽を、もう一度。曲の一部分を次々と聴くメドレー再生と重複しないシャッフルで、忘れていた曲との再会を楽しめます。
+クラブでDJがプレイするように、手持ちの曲を次々に。好きな位置から好きな秒数だけ再生するメドレーで、忘れていた曲に出会えるミックスが生まれます。
 ```
 
 ### このバージョンの新機能
@@ -269,13 +271,15 @@ offline,medley,shuffle,local library,album,artist,background playback,rediscover
 ### 概要
 
 ```text
-手持ちの音楽を、メドレーでもう一度。
+クラブでDJがプレイするように、手持ちの曲を次々に。
 
-RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再生する「メドレー」機能で、忘れていた音楽との再会を楽しむオフライン音楽プレイヤーです。
+RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再生する「メドレー」機能で、忘れていた音楽との再会を楽しむオフライン音楽プレイヤーです。つないで聴いていくと、あなたの手持ちの音楽だけで、その日のミックスが生まれます。
 
 昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
 
-メドレーでは、「20秒から60秒間」のように再生する位置と長さを指定し、シャッフルした曲をテンポよく聴いていけます。
+メドレーでは、「20秒から60秒間」のように再生する位置と長さを指定し、シャッフルした曲をテンポよく聴いていけます。曲の聴きどころをフェードでつなぎながら、DJがフロアで曲を送り出していくように、次の曲へ進んでいきます。
+
+ビート合わせなどのDJ機能はありません。手持ちの音楽を、止まらずに聴き進めるための音楽プレイヤーです。
 
 主な機能
 
@@ -305,10 +309,10 @@ RE:TR4CKSは、指定した位置から一定時間ずつ、曲を次々と再�
 
 ### キーワード
 
-UTF-8で78バイト。上限100バイト以内。
+UTF-8で93バイト。上限100バイト以内。
 
 ```text
-音楽,オフライン,メドレー,シャッフル,楽曲,アルバム,再生
+音楽,オフライン,ミックス,シャッフル,連続再生,アルバム,プレイヤー
 ```
 
 ### スクリーンショット

@@ -101,7 +101,7 @@ npx expo run:ios
 | Purpose | Name |
 |---|---|
 | Brand | RE:TR4CKS |
-| Store name | RE:TR4CKS Music Player |
+| Store name | RE:TR4CKS Local Music Player |
 | Experience concept | Medley |
 | Repository / internal identifier | retracks |
 
