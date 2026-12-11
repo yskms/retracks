@@ -2,7 +2,7 @@
 
 ![RE:TR4CKS](docs/google-play-assets/feature-graphic-1024x500.png)
 
-手持ちの音楽を、もう一度見つけるためのオフライン音楽プレイヤー。
+好きな位置から好きな秒数だけ再生する「メドレー」を軸にした音楽プレイヤー。
 
 > Remember. Replay. Rediscover. Revisit.
 

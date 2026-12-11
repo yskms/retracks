@@ -2,7 +2,7 @@
 
 ![RE:TR4CKS](docs/google-play-assets/feature-graphic-1024x500.png)
 
-Offline music player for rediscovering your local music.
+A music player built around Medley playback: choose where each song starts and how long it plays.
 
 > Remember. Replay. Rediscover. Revisit.
 

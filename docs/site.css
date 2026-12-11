@@ -118,6 +118,8 @@ p { margin: 0 0 16px; }
   background: rgb(25 26 33 / 85%);
 }
 
+.card a { color: var(--accent); }
+
 ul { margin: 0; padding-left: 1.25rem; }
 li + li { margin-top: 8px; }
 
