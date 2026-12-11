@@ -187,10 +187,10 @@ Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/st
 
 ### Keywords
 
-86バイト。上限100バイト以内。
+100文字（ASCIIなので100バイトでもある。上限ちょうど。App Store Connectが受け付けなければ、末尾の`random`から削る）。
 
 ```text
-offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,songs,tracks
+offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,songs,tracks,mp3,random
 ```
 
 ### Screenshots
@@ -311,10 +311,19 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次�
 
 ### キーワード
 
-UTF-8で93バイト。上限100バイト以内。
+優先度の高い順に並べてある。**上限が「100文字」か「100バイト」かは未確認**（文字とする解説〔2013年にバイトから文字へ変わったという記事、2026年の調査〕と、Appleの資料は100バイトと書いているという記事がある。日本語は1文字3バイトなので、2倍以上違う）。貼るときに、App Store Connectの残り文字数で確かめる。
+
+- 文字で数えるとき（94文字、244バイト）：次の全部を貼る
+- バイトで数えるとき：先頭の7語（99バイト）まで。入りきらなければ、後ろの語から削る
 
 ```text
-音楽,オフライン,ミックス,シャッフル,連続再生,アルバム,プレイヤー
+音楽,プレイヤー,オフライン,シャッフル,ミックス,ランダム再生,連続再生,アルバム,アーティスト,ミュージック,プレーヤー,楽曲,再発見,ウィジェット,ローカル,mp3,ジュークボックス
+```
+
+バイトで数える場合の先頭7語（99バイト）：
+
+```text
+音楽,プレイヤー,オフライン,シャッフル,ミックス,ランダム再生,連続再生
 ```
 
 ### スクリーンショット
