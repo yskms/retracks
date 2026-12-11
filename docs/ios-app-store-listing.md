@@ -279,7 +279,7 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 - 英語 6.9インチ: `docs/private/app-store-assets/en-US/`、6.5インチ: `docs/private/app-store-assets/en-US-6.5/`
 - 日本語 6.9インチ: `docs/private/app-store-assets/ja-JP/`、6.5インチ: `docs/private/app-store-assets/ja-JP-6.5/`
 - **新しい見出しの版（v2、2026-12-11）**: 合成は`docs/private/app-store-assets/build-assets-v2.sh`、出力は同フォルダの`v2/`（`en-US`・`ja-JP`・`en-US-6.5`・`ja-JP-6.5`）。
-  見出しはAndroidと共通（`docs/requirements.md` 13.10の表）。**iPhone 8での撮影は見送った**（2026-12-12、利用者の判断。手間に見合わないため）ので、`v2/`は作っておらず、スクリプトは使っていない。**iOSのストアは、上の4つの置き場の現行の画像（旧見出し・旧ジャケット）のまま**
+  見出しはAndroidと共通（`docs/requirements.md` 13.10の表）。**iPhone 8での新規撮影は見送った**（2026-12-12、利用者の判断）。代わりに、旧ジャケットの既存キャプチャへ新しい見出しを当てて`v2/`に作った（メドレー・シャッフル・ライブラリ・ロック画面・ウィジェットの5枚。続きから・最近追加は該当画面が無く未作成。作り方と代用の箇所は`docs/requirements.md` 13.10）。**App Store Connectへは未アップロード**で、上の4つの置き場が、公開中の旧見出しの版
 
 ### 過去の最新情報（英語）
 
