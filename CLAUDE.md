@@ -36,11 +36,16 @@
   Google側で更新されることがあるため、大きく変更する際は
   `https://developers.google.com/admob/ios/ios14`等の公式ガイドを都度確認すること
   （記憶や過去の値から書き起こさない）。
-- **ATT（App Tracking Transparency）・IDFAは意図的に使っていない。**
-  `AdBanner.tsx`は常に`requestNonPersonalizedAdsOnly: true`でリクエストする設計
-  （Android/iOS共通）。IDFAへ一切アクセスしないため、`NSUserTrackingUsageDescription`や
-  ATT許可ダイアログの実装は不要と判断している。AdMobの「IDFA説明メッセージ」機能も
-  意図的に未設定。この方針を変える（パーソナライズ広告を使う）場合のみATT対応が必要になる。
+- **広告はパーソナライズ可（1.3.3までは非パーソナライズ固定で、ATT・IDFAも使っていなかった。2026-12-12に利用者が変更を決めた。
+  詳細は`docs/requirements.md` v2.139）。** `AdBanner.tsx`に`requestNonPersonalizedAdsOnly`を足し戻さない（足すと、ATTを許可した
+  利用者にもパーソナライズされず、ストアの申告・プライバシーポリシーと食い違う）。Androidは`app.json`の`blockedPermissions`に
+  `AD_ID`を入れない（入れると広告IDがゼロ埋めになり、パーソナライズが効かない）。
+  - **iOSのATTは、`expo-tracking-transparency`などで自前では出さず、AdMobコンソールの「IDFA説明メッセージ」を、UMPが
+    `gatherConsent()`の中で出す**（このライブラリにATTを呼ぶAPIは無い）。説明文は`app.json`の`userTrackingUsageDescription`で、
+    日英は`ios-locales/`が上書きする（権限ダイアログの未翻訳でApp Storeに差し戻された前例があるので、足す文言は必ず日英とも）。
+    **これが実機で本当に出ることは、AdMobのメッセージを公開してから確かめる**（2026-12-12時点で未確認。出なければ、その時点で
+    方針を決め直す。結果は`docs/requirements.md` v2.139に追記する）。
+  - **Pro機能・無料機能をATTの許可と結びつけない**（審査で指摘される）。拒否しても、広告が出る以外は変わらない。
 - `src/purchasesConfig.ts`の`ENTITLEMENT_ID`（`pro`）は、Android（Play Console商品
   `pro`/`monthly` → RevenueCat `pro:monthly`）・iOS（App Store Connect製品
   `pro_monthly` → RevenueCat `pro_monthly`）の両方で同じEntitlementに紐付け済み

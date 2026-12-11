@@ -77,7 +77,7 @@ Key features
 
 Your music stays on your device
 
-Your music library and listening activity are not uploaded or synced to any server, and no account is needed. To show ads (Google AdMob) and process Pro subscriptions (RevenueCat), device and purchase information is sent to those companies. Only non-personalized ads are requested. See the Privacy Policy for details.
+Your music library and listening activity are not uploaded or synced to any server, and no account is needed. To show ads (Google AdMob) and process Pro subscriptions (RevenueCat), device and purchase information is sent to those companies. Ads may be personalized, depending on your consent and device settings. See the Privacy Policy for details.
 
 The app is free to use, with a banner ad shown in the free tier. Pro (monthly subscription) removes ads.
 
@@ -130,7 +130,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次�
 
 音楽と再生状況は端末内に
 
-音楽ライブラリや再生状況をサーバーへアップロードしたり、クラウド同期したりすることはありません。アカウント登録も不要です。広告の表示（Google AdMob）とPro購読の処理（RevenueCat）のために、端末情報や購入情報などがそれぞれの会社へ送信されます。広告は非パーソナライズ広告のみです。詳しくはプライバシーポリシーをご覧ください。
+音楽ライブラリや再生状況をサーバーへアップロードしたり、クラウド同期したりすることはありません。アカウント登録も不要です。広告の表示（Google AdMob）とPro購読の処理（RevenueCat）のために、端末情報や購入情報などがそれぞれの会社へ送信されます。広告は、同意や端末の設定に応じて、パーソナライズされる場合があります。詳しくはプライバシーポリシーをご覧ください。
 
 本アプリは無料でご利用いただけます（バナー広告表示）。Pro（月額購読）で広告を非表示にできます。
 

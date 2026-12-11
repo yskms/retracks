@@ -75,7 +75,7 @@ Key features
 
 Your music stays on your device
 
-Your music library and listening activity are not uploaded or synced to any server, and no account is needed. To show ads (Google AdMob) and process Pro subscriptions (RevenueCat), device and purchase information is sent to those companies. Only non-personalized ads are requested. See the Privacy Policy for details.
+Your music library and listening activity are not uploaded or synced to any server, and no account is needed. To show ads (Google AdMob) and process Pro subscriptions (RevenueCat), device and purchase information is sent to those companies. Ads may be personalized, depending on your consent and device settings. See the Privacy Policy for details.
 
 The App is free to use, with a banner ad shown in the free tier. Pro (monthly subscription) removes ads.
 
@@ -140,7 +140,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次�
 
 音楽と再生状況は端末内に
 
-音楽ライブラリや再生状況をサーバーへアップロードしたり、クラウド同期したりすることはありません。アカウント登録も不要です。広告の表示（Google AdMob）とPro購読の処理（RevenueCat）のために、端末情報や購入情報などがそれぞれの会社へ送信されます。広告は非パーソナライズ広告のみです。詳しくはプライバシーポリシーをご覧ください。
+音楽ライブラリや再生状況をサーバーへアップロードしたり、クラウド同期したりすることはありません。アカウント登録も不要です。広告の表示（Google AdMob）とPro購読の処理（RevenueCat）のために、端末情報や購入情報などがそれぞれの会社へ送信されます。広告は、同意や端末の設定に応じて、パーソナライズされる場合があります。詳しくはプライバシーポリシーをご覧ください。
 
 本アプリは無料でご利用いただけます（バナー広告表示）。Pro（月額購読）で広告を非表示にできます。
 
@@ -205,7 +205,7 @@ Because RE:TR4CKS plays music from the device media library and does not include
 
 A screen recording demonstrating the primary experience is attached.
 
-The app does not include streaming, cloud synchronization, or accounts, and it has no analytics or tracking code of its own. Data is collected only by the third-party SDKs declared in App Privacy: the Google Mobile Ads SDK (non-personalized ads only; the app does not use ATT or the IDFA) and RevenueCat (purchases). The free tier shows a non-personalized banner ad (Google AdMob); a Pro monthly auto-renewable subscription (RevenueCat) removes it. The Pro screen is reachable from Settings. To test the subscription without a real charge, please use a Sandbox Apple ID (Settings > App Store > Sandbox Account on the review device, or App Store Connect > Users and Access > Sandbox Testers).
+The app does not include streaming, cloud synchronization, or accounts, and it has no analytics or tracking code of its own. Data is collected only by the third-party SDKs declared in App Privacy: the Google Mobile Ads SDK (ads may be personalized; the app asks for App Tracking Transparency permission before using the IDFA, through the message configured in Google AdMob's consent tool, and nothing in the app depends on the answer) and RevenueCat (purchases). The free tier shows a banner ad (Google AdMob); a Pro monthly auto-renewable subscription (RevenueCat) removes it. The Pro screen is reachable from Settings. To test the subscription without a real charge, please use a Sandbox Apple ID (Settings > App Store > Sandbox Account on the review device, or App Store Connect > Users and Access > Sandbox Testers).
 
 Photo Library APIs are referenced by an included image-processing library. RE:TR4CKS does not provide a photo picker and does not upload photos or music.
 ```
@@ -254,7 +254,13 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
   | 診断 | パフォーマンスデータ | アプリの機能 |
 
   クラッシュデータ・パフォーマンスデータはアプリ自体ではなくGoogle Mobile Ads SDKが
-  収集するもの。いずれもトラッキングには使用しない（ATT/IDFA不使用）
+  収集するもの。上の表と「トラッキングには使用しない」は、1.3.3までの申告（ATT/IDFA不使用）。
+  - **パーソナライズ広告を出す版（`feat/personalized-ads`）の提出時に、App Store Connectで
+    見直す**（Appleの定義でトラッキングに当たるデータを「トラッキングに使用」にする。
+    少なくとも、IDFAを使うデバイスIDの「サードパーティ広告」）。GoogleのSDKの
+    データ開示のページは、データ種別の列挙のみで、「トラッキングに使用」の対応表は
+    無い（2026-12-12に確認）。どのデータを該当とするかは、提出時にAppleの定義で判断する。
+    変更しないと、ATTを出すのに申告が「トラッキングしない」のままになる。
 - ユーザプライバシー選択URL: なし
 - コンテンツ配信権: ユーザーのメディアライブラリにある第三者コンテンツへアクセスするため「はい」。必要な権利・許可があることを確認
 - 使用許諾契約: Appleの標準使用許諾契約

@@ -20,7 +20,7 @@ The App does not transmit local music files, music metadata, or usage activity t
 
 The App shows ads in the free tier using Google AdMob, and uses RevenueCat to handle the Pro subscription (on both Android and iOS). What each of these handles:
 
-- **Advertising (AdMob)**: For ad delivery and fraud prevention, an advertising-identifier-equivalent value, approximate region, and device information are sent to Google. Users in the EEA, UK, and Switzerland are shown a consent message and are not served ads without consent; consent can be changed at any time from the Settings screen. The App always requests non-personalized ads only and does not access the iOS advertising identifier (IDFA).
+- **Advertising (AdMob)**: For ad delivery and fraud prevention, an advertising-identifier-equivalent value, approximate region, and device information are sent to Google. Users in the EEA, UK, and Switzerland are shown a consent message and are not served ads without consent; consent can be changed at any time from the Settings screen. Ads may be personalized. On iOS, the App asks for your permission through the App Tracking Transparency prompt before using the advertising identifier (IDFA); if you decline, the IDFA is not used and the App works the same way. On Android, ads may use the Android advertising ID, which you can reset or delete in your device settings. In the EEA, UK, and Switzerland, personalization follows your consent choice. The advertising identifier is used only for ads and is not used to unlock or restrict any feature.
 - **Subscription (RevenueCat)**: To process purchases and restores, purchase history and an anonymous, app-only identifier are sent to RevenueCat. No information that directly identifies the purchaser, such as name or email address, is sent.
 
 ### Data stored on the device
@@ -61,7 +61,7 @@ iOS版に含まれる画像・ファイル処理ライブラリは写真ライ�
 
 無料版に広告を表示するため、AdMob（Google）と、定期購入（Pro版）を扱うためRevenueCatを利用しています（Android・iOS共通）。それぞれが取り扱うデータは次のとおりです。
 
-- **広告（AdMob）**: 広告の配信・不正防止のため、広告識別子相当の情報や大まかな地域、端末情報がGoogleへ送信されます。EEA（欧州経済領域）・英国・スイスのユーザーには、広告の同意状況に応じたメッセージを表示し、同意なしに広告を配信しません。設定画面からいつでも同意内容を変更できます。本アプリは常に非パーソナライズ広告のみをリクエストし、iOSの広告識別子（IDFA）へはアクセスしません。
+- **広告（AdMob）**: 広告の配信・不正防止のため、広告識別子相当の情報や大まかな地域、端末情報がGoogleへ送信されます。EEA（欧州経済領域）・英国・スイスのユーザーには、広告の同意状況に応じたメッセージを表示し、同意なしに広告を配信しません。設定画面からいつでも同意内容を変更できます。広告はパーソナライズされる場合があります。iOSでは、広告識別子（IDFA）を使う前に、App Tracking Transparency（ATT）の確認画面で許可をお願いします。許可しない場合、IDFAは使われず、アプリは同じように使えます。Androidでは、広告にAndroidの広告IDが使われることがあり、端末の設定からリセット・削除できます。EEA・英国・スイスでは、パーソナライズは同意の選択に従います。広告識別子は広告のためにだけ使い、機能の提供や制限には使いません。
 - **定期購入（RevenueCat）**: 購入・復元処理のため、購入履歴とアプリ内でのみ使われる匿名の識別子がRevenueCatへ送信されます。氏名やメールアドレスなど、購入者を直接特定する情報は送信しません。
 
 ### 端末内に保存するデータ
