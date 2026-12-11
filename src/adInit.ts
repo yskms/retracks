@@ -14,14 +14,20 @@ import MobileAds, {
  * **なぜ同意取得が必須か**: Googleの「EU ユーザーの同意ポリシー」により、EEA/UK/
  * スイスのユーザーには、Cookie・ローカルストレージ・個人データの広告利用について
  * 開示と同意取得が求められる（2024-01-16以降、認定CMPの利用が必須化）。
- * `requestNonPersonalizedAdsOnly: true` だけでは要件を満たさない。
+ * 非パーソナライズ指定だけでは要件を満たさない。
  *
- * `gatherConsent()` はEEA/UK圏外のユーザーには何も表示せず、そのまま
- * canRequestAds=true を返すので、日本など他地域のUXには影響しない。
+ * `gatherConsent()` はEEA/UK圏外のユーザーにはGDPRのフォームを表示せず、そのまま
+ * canRequestAds=true を返す。
  *
- * TODO: AdMobコンソールの「プライバシーとメッセージ」でGDPRメッセージを作成・公開する。
- * 未公開だと同意フォームが表示されず、EEA/UKユーザーには広告が出ない
- * （canRequestAds=false のまま）。
+ * **iOSのATTダイアログも、この`gatherConsent()`の中で出る**（このライブラリにATTを
+ * 呼ぶAPIは無い）。AdMobコンソールの「プライバシーとメッセージ」で公開した「IDFA説明
+ * メッセージ」を、UMPがフォームの流れの中で表示し、その直後にATTのシステムダイアログを
+ * 出す。説明文は`app.json`の`userTrackingUsageDescription`（日英は`ios-locales/`）。
+ * このメッセージが未公開だと、ATTは出ない（IDFAは使われず、広告は出るが非パーソナライズ
+ * 相当になる）。
+ *
+ * AdMobコンソールのメッセージ（GDPR・IDFA説明）が未公開だと、GDPRは同意フォームが出ず、
+ * EEA/UKユーザーには広告が出ない（canRequestAds=false のまま）。
  */
 
 /** 初期化中/初期化済みの結果（広告を表示してよいか）を共有する。失敗はキャッシュしない */

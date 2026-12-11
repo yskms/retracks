@@ -7,8 +7,14 @@ import { canShowAds, onAdsAllowedChange } from '../adInit';
 
 /**
  * 全画面共通の固定バナー広告（Android/iOS共通）。
- * Pro版では表示しない。常に非パーソナライズ広告のみをリクエストする。
+ * Pro版では表示しない。パーソナライズの可否はリクエスト側では指定せず、
+ * 同意と許可の結果にSDKが従う（`requestNonPersonalizedAdsOnly`は付けない）：
+ *   - EEA/UK/スイス：UMPの同意結果。拒否ならパーソナライズされない
+ *   - iOS：ATTの許可。拒否ならSDKはIDFAを送らない（広告自体は出る）
+ *   - Android：広告IDをユーザーが無効にしていれば、ゼロ埋めになる（広告自体は出る）
  * EEA/UKの同意状況は `canShowAds()` が見る（同意が無ければ広告を出さない）。
+ * **`requestNonPersonalizedAdsOnly: true`を足し戻さない**（足すと、ATTを許可した
+ * 利用者にもパーソナライズされず、ストアの申告・掲載文と食い違う）。
  * RootLayoutで常時マウントされる（画面遷移で再マウントされない）ため、
  * 判定は初回マウント時に一度行い、以降の変化は購読で追従する。
  */
@@ -57,7 +63,6 @@ export function AdBanner() {
       <BannerAd
         unitId={AD_UNIT_ID}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-        requestOptions={{ requestNonPersonalizedAdsOnly: true }}
       />
     </View>
   );

@@ -1,6 +1,7 @@
 {
   "ios": {
     "NSAppleMusicUsageDescription": "Used to access your media library to show and play music stored on your device.",
-    "NSPhotoLibraryUsageDescription": "Used to access your photo library to show artwork associated with your music."
+    "NSPhotoLibraryUsageDescription": "Used to access your photo library to show artwork associated with your music.",
+    "NSUserTrackingUsageDescription": "Your data will be used to show you ads that are more relevant to you. You can still use the app if you choose not to allow this."
   }
 }
