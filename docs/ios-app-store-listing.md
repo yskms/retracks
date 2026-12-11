@@ -203,7 +203,7 @@ offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,son
 ### サブタイトル
 
 ```text
-好きな位置から好きな秒数だけ再生する「メドレー」
+好きな位置から好きな秒数だけ再生する「メドレー」を楽しもう
 ```
 
 ### プロモーション用テキスト
