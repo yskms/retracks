@@ -203,7 +203,7 @@ offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,son
 ### サブタイトル
 
 ```text
-忘れていた曲に出会うメドレー
+好きな位置から好きな秒数だけ再生する「メドレー」
 ```
 
 ### プロモーション用テキスト
@@ -211,7 +211,7 @@ offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,son
 上限170文字以内。
 
 ```text
-好きな位置から好きな秒数だけ再生する「メドレー」で、クラブでDJがプレイするように曲を次々に。忘れていた曲に出会えるミックスが生まれます。
+クラブでDJがプレイするように、曲を次々に。次の曲へ自動で進むメドレーで、忘れていた曲に出会えるミックスが、ライブラリから生まれます。
 ```
 
 ### このバージョンの新機能
