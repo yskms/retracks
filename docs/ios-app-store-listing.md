@@ -1,12 +1,230 @@
-# App Store 掲載情報
+# App Store 掲載文（コピペ用）
 
-RE:TR4CKS iOS版のApp Store Connect入力用テキスト。
+App Store Connectへ貼る順に並べてある。各ブロックの中身だけを、そのまま貼る。見出しの括弧内は字数と上限（2026-12-11時点。直したら数え直す）。
+Androidだけの機能（通知操作、指定フォルダ除外）は、iOSの掲載文に入れない。
 
-1.1.0でホーム画面ウィジェット（表示専用）を追加。1.1.1でAdMobバナー広告と
-RevenueCatによるPro月額購読（広告非表示）を追加。通知操作、指定フォルダ除外は
-Android限定の機能のため、引き続き掲載文へ含めない。
+## 1. アプリ情報（App Store Connectの「アプリ情報」ページ）
 
-## 共通設定
+### アプリ名（28/30）
+
+英語・日本語とも同じ。
+
+```text
+RE:TR4CKS Local Music Player
+```
+
+### サブタイトル（上限30）
+
+英語（29）
+
+```text
+Non-Stop Medley of Your Music
+```
+
+日本語（29）
+
+```text
+好きな位置から好きな秒数だけ再生する「メドレー」を楽しもう
+```
+
+### カテゴリ
+
+ミュージック（セカンダリなし）。言語共通。
+
+## 2. 英語（U.S.）のバージョン情報
+
+### プロモーション用テキスト（169/170）
+
+```text
+Choose where each song starts and how long it plays. RE:TR4CKS moves on automatically, like a DJ set. Rediscover forgotten favorites in your music library. No streaming.
+```
+
+### 概要（2732/4000）
+
+```text
+Play your own music like a DJ set.
+
+RE:TR4CKS is a music player built around Medley playback. It moves from one track to the next on its own, playing each from a start point and for a duration you choose. There is no streaming: it plays the music available in your device's media library, offline.
+
+Chain songs together and forgotten favorites come back into rotation. Each shuffle makes a different mix.
+
+Old favorites. Deep cuts from albums you used to love. Tracks you forgot were even in your library. Even with a large music collection, it's easy to end up listening to the same familiar songs again and again.
+
+With Medley mode, you choose where playback starts and how long each track plays. RE:TR4CKS then moves through your shuffled music automatically, letting you revisit more of your collection in less time.
+
+There are no DJ tools such as beat matching. RE:TR4CKS is a jukebox-style music player made for listening to your library non-stop.
+
+When something catches your attention, switch to normal playback and enjoy the full song.
+
+RE:TR4CKS isn't about finding new music. It's about rediscovering the music you already have.
+
+Key features
+
+• Offline playback of music available in your device’s media library (no streaming)
+• Medley playback with adjustable start position, playback duration, fade-in, and fade-out
+• Non-repeating shuffle that plays every track before starting another pass
+• Shuffle progress is preserved, so you can listen to something else and return where you left off
+• A "Resume" tab keeps the artists, albums and multi-selections you have played, so you can pick up where you left off at any time
+• A "Recent" tab lists songs recently added to your device's media library, grouped by artist and by the day they were added, ready to play
+• Switch between normal and Medley playback
+• Browse and search by song, artist, and album
+• Sorting and filters for short tracks and non-music audio
+• Background playback and lock-screen controls
+• Home-screen widget showing the currently playing track
+• Japanese and English interface
+
+Your music stays on your device
+
+Your music library and listening activity are not uploaded or synced to any server, and no account is needed. To show ads (Google AdMob) and process Pro subscriptions (RevenueCat), device and purchase information is sent to those companies. Only non-personalized ads are requested. See the Privacy Policy for details.
+
+The App is free to use, with a banner ad shown in the free tier. Pro (monthly subscription) removes ads.
+
+Music is not included. You need compatible music available in your device’s media library that you have the right to play.
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+### このバージョンの最新情報（1.3.3。491/4000）
+
+```text
+Added a new "Recent" tab. Songs you recently added to your device's media library are listed by artist and by the day they were added.
+You can now swipe a song in the play queue to the left to remove it from the queue. The song is not deleted from your device.
+Resuming from the "Resume" tab no longer changes your repeat and Medley on/off settings; playback continues with the current ones.
+"Play this track from the start" is now available with Medley off too.
+Fixed minor playback issues.
+```
+
+### キーワード（100/100）
+
+ASCIIなので100文字＝100バイト。App Store Connectに入った（残り0。2026-12-11、利用者の報告）。
+
+```text
+offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,songs,tracks,mp3,random
+```
+
+## 3. 日本語のバージョン情報
+
+### プロモーション用テキスト（69/170）
+
+```text
+好きな位置から好きな秒数だけ再生する「メドレー」で、クラブでDJがプレイするように曲を次々に。忘れていた曲に出会えるミックスが生まれます。
+```
+
+### 概要（1200/4000）
+
+```text
+クラブでDJがプレイするように、ライブラリの曲をメドレーで次々に。
+
+RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次の曲へ自動で進む「メドレー」機能を備えた音楽プレイヤーです。ストリーミングは使わず、端末のメディアライブラリの曲をオフラインで再生します。次々と曲をつないでいくことで、忘れていた曲にも出会える、その日のミックスが生まれます。
+
+昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
+
+メドレーでは、「20秒から60秒間」のように再生する位置と長さを指定し、シャッフルした曲をテンポよく聴いていけます。曲の聴きどころをフェードでつなぎながら、DJがフロアで曲を送り出していくように、次の曲へ進んでいきます。
+
+ビート合わせなどのDJ機能はありません。ライブラリの曲を、止まらずに聴き進める、ジュークボックスのような音楽プレイヤーです。
+
+主な機能
+
+・端末のメディアライブラリで利用できる音楽をオフライン再生（ストリーミングは使いません）
+・曲の開始位置、再生時間、フェードイン／フェードアウトを指定できるメドレー再生
+・全曲を聴き終えるまで同じ曲を繰り返さないシャッフル
+・シャッフルの進行状況を保持し、途中で別の曲を聴いても続きから再開
+・「続きから」タブに、再生したアーティスト、アルバム、複数選択などを残し、いつでも途中から再開
+・「最近追加」タブで、端末のメディアライブラリに最近追加した曲をアーティストごと・追加した日ごとに確認して再生
+・通常再生とメドレー再生の切り替え
+・楽曲、アーティスト、アルバムから検索・再生
+・短い曲や音楽以外の音声を対象にした並べ替えとフィルター
+・バックグラウンド再生とロック画面操作
+・現在再生中の曲を表示するホーム画面ウィジェット
+・日本語／英語表示
+
+音楽と再生状況は端末内に
+
+音楽ライブラリや再生状況をサーバーへアップロードしたり、クラウド同期したりすることはありません。アカウント登録も不要です。広告の表示（Google AdMob）とPro購読の処理（RevenueCat）のために、端末情報や購入情報などがそれぞれの会社へ送信されます。広告は非パーソナライズ広告のみです。詳しくはプライバシーポリシーをご覧ください。
+
+本アプリは無料でご利用いただけます（バナー広告表示）。Pro（月額購読）で広告を非表示にできます。
+
+本アプリに音楽は含まれません。ユーザー自身が再生する権利を持ち、端末のメディアライブラリで利用できる対応楽曲が必要です。
+
+利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+### このバージョンの最新情報（1.3.3。229/4000）
+
+```text
+新しいタブ「最近追加」を追加しました。端末のメディアライブラリに最近追加した曲が、アーティストごと・追加した日ごとに並びます。
+再生キューの曲を左へスワイプして、キューから外せるようになりました。曲は端末から削除されません。
+「続きから」で再開しても、リピートとメドレーのON/OFFは変わらず、いまの設定のまま再生されるようにしました。
+「この曲を最初から」ボタンを、メドレーOFFのときにも使えるようにしました。
+再生に関する軽微な不具合を修正しました。
+```
+
+### キーワード（94/100）
+
+優先度の高い順（17語、94文字、244バイト）。上限は文字数で数える：全部がApp Store Connectに入った（2026-12-11、利用者の報告）。
+
+```text
+音楽,プレイヤー,オフライン,シャッフル,ミックス,ランダム再生,連続再生,アルバム,アーティスト,ミュージック,プレーヤー,楽曲,再発見,ウィジェット,ローカル,mp3,ジュークボックス
+```
+
+## 4. App Reviewに関する情報
+
+### 連絡先
+
+- 名: `masashi`
+- 姓: `yasaka`
+- 電話番号: App Store Connectに登録した国際形式の番号
+- メール: `masashi.yasaka@gmail.com`
+
+### メモ
+
+```text
+RE:TR4CKS is a music player designed around a specific listening experience: rediscovering music already available in the user’s media library. It plays that music offline and does not stream.
+
+Users with large personal music libraries often return to the same familiar tracks while older album tracks and forgotten music remain untouched. RE:TR4CKS is designed to bring those tracks back into rotation.
+
+Its primary differentiating feature is Medley mode. The user can choose a start position and playback duration—for example, starting 20 seconds into each track and playing for 60 seconds—together with fade-in and fade-out settings. The app plays the configured portion and then automatically advances to the next track, allowing more of a personal library to be revisited in a shorter time.
+
+The shuffle system supports this experience by avoiding repeats until the current pass is complete. Shuffle progress is preserved, so the user can temporarily play a specific song and later return to the previous shuffle session. Normal full-track playback remains available at any time.
+
+No account or sign-in is required. The app contains no music and provides no streaming service. It plays compatible music already available in the device’s media library.
+
+To test the primary experience:
+1. Launch RE:TR4CKS and allow access to the media library.
+2. Select a track from Songs, Artists, or Albums.
+3. Start shuffle playback.
+4. Open the player and enable Medley mode.
+5. Adjust the start position, playback duration, fade-in, and fade-out.
+6. Verify that playback automatically advances after the configured duration.
+7. Select another song manually, then return to the shuffle session to verify that its progress is preserved.
+8. Lock the device to verify background playback and lock-screen controls.
+9. Open Settings > Pro to view the subscription offer and (optionally, using a Sandbox Apple ID) complete a purchase to verify that the banner ad disappears.
+
+IMPORTANT FOR REVIEW:
+Because RE:TR4CKS plays music from the device media library and does not include or download music, a review device with no compatible music may show an empty library.
+
+A screen recording demonstrating the primary experience is attached.
+
+The app does not include streaming, cloud synchronization, or accounts, and it has no analytics or tracking code of its own. Data is collected only by the third-party SDKs declared in App Privacy: the Google Mobile Ads SDK (non-personalized ads only; the app does not use ATT or the IDFA) and RevenueCat (purchases). The free tier shows a non-personalized banner ad (Google AdMob); a Pro monthly auto-renewable subscription (RevenueCat) removes it. The Pro screen is reachable from Settings. To test the subscription without a real charge, please use a Sandbox Apple ID (Settings > App Store > Sandbox Account on the review device, or App Store Connect > Users and Access > Sandbox Testers).
+
+Photo Library APIs are referenced by an included image-processing library. RE:TR4CKS does not provide a photo picker and does not upload photos or music.
+```
+
+審査用の添付ファイルは、実機操作の画面収録 `RPReplay_Final1789391595.mp4`。
+
+---
+
+## 履歴・設定の記録
+
+RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画面ウィジェット（表示専用）を追加。1.1.1でAdMobバナー広告とRevenueCatによるPro月額購読（広告非表示）を追加。通知操作、指定フォルダ除外はAndroid限定の機能のため、引き続き掲載文へ含めない。
+
+### 最新情報の書き方の方針（1.3.3）
+
+英語：1.3.3。1.3.2の公開状況に関わらず、更新を遅らせている利用者にも伝わるよう、1.3.0の「最近追加」と1.3.2の「最初から」の1行を残す（Androidの1.3.3と同じ考え方）。「続きから」でリピートとメドレーのON/OFFも戻る、は1.3.3で廃止したので載せず、廃止した事実を1行で書く。**メドレーOFFの切断の修正は、iOSには無かったはずなので書かない**（1.3.2と同じ）。足すのは再生キューのスワイプ削除。**iOSでスワイプ削除が実際に動くことは、TestFlightで確かめてから審査へ出す**（Simulatorには音楽ライブラリが無く、未確認。要件 v2.119）。確かめられなければ、この行は消す。
+
+日本語：1.3.3（英語版と同じ考え方）。
+
+### 共通設定
 
 - アプリ名: `RE:TR4CKS Local Music Player`
 - サポートURL: `https://yskms.github.io/retracks/`
@@ -16,7 +234,7 @@ Android限定の機能のため、引き続き掲載文へ含めない。
 - 著作権: `2026 yskms`
 - ビルド: `25`（App Version `1.3.3`、2026-12-10に`eas build --local --profile production`で作成し、2026-12-11に`eas submit`でApp Store Connectへアップロード〔提出ID `0bd4ea92-c2f4-434e-8043-4d38701bd52c`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-12-11、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は24）。1.3.2はビルド24（公開済み。2026-12-11のApp Store Connectの表示が「配信準備完了」。App Version `1.3.2`、2026-10-30に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は23）。1.3.1はビルド23で公開済み（2026-10-30に利用者の報告で確認。ビルド23：App Version `1.3.1`、2026-10-29に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `34364134-8b47-45ae-9aed-140f68802931`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-29、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は22）。1.3.0はビルド22で公開済み（2026-10-29に確認、利用者の報告。ビルド22は2026-10-28に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `23d695ba-fb7b-4b59-9d57-050c333d42d6`。EAS側のキューで約20分待った〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-28、利用者の報告〕、公開された〔2026-10-29に確認、利用者の報告〕。`appVersionSource: remote`で自動採番、直前のリモート番号は21）。1.2.0はビルド21で公開済み（2026-10-18に作成・アップロード〔提出ID `50dfb682-10fb-458a-96a2-6de76ba6fb58`〕。TestFlightで確認済み、App Store審査へ提出済み、2026-10-20に公開済みを確認〔いずれも利用者の報告〕。直前のリモート番号は20）。1.1.1はビルド18で公開済み（ビルド17は2026-10-02に`eas build --local` → `eas submit`でTestFlightへアップロード）
 - サインインが必要: いいえ
-- リリース方法: 手動リリース
+- リリース方法: 自動リリース（1.3.3で確認、2026-12-11、利用者の報告。1.3.2以前の記録は「手動リリース」）
 - 価格: 無料（アプリ内課金あり: Pro月額購読）
 - 配信方法: 公開
 - 配信地域: 175か国または地域
@@ -56,33 +274,12 @@ Android限定の機能のため、引き続き掲載文へ含めない。
   欠番）で、広告・Pro購読を同時に含めるため審査提出せず1.1.1へまとめた
 - 前回申請（1.0.0・ビルド7）: 申請済み・承認済み（2026-09-15）
 
-## English (U.S.)
+### スクリーンショットの置き場
 
-### Subtitle
+- 英語 6.9インチ: `docs/private/app-store-assets/en-US/`、6.5インチ: `docs/private/app-store-assets/en-US-6.5/`
+- 日本語 6.9インチ: `docs/private/app-store-assets/ja-JP/`、6.5インチ: `docs/private/app-store-assets/ja-JP-6.5/`
 
-```text
-Non-Stop Medley of Your Music
-```
-
-### Promotional text
-
-上限170文字以内。
-
-```text
-Choose where each song starts and how long it plays. RE:TR4CKS moves on automatically, like a DJ set. Rediscover forgotten favorites in your music library. No streaming.
-```
-
-### What's New in This Version
-
-1.3.3。1.3.2の公開状況に関わらず、更新を遅らせている利用者にも伝わるよう、1.3.0の「最近追加」と1.3.2の「最初から」の1行を残す（Androidの1.3.3と同じ考え方）。「続きから」でリピートとメドレーのON/OFFも戻る、は1.3.3で廃止したので載せず、廃止した事実を1行で書く。**メドレーOFFの切断の修正は、iOSには無かったはずなので書かない**（1.3.2と同じ）。足すのは再生キューのスワイプ削除。**iOSでスワイプ削除が実際に動くことは、TestFlightで確かめてから審査へ出す**（Simulatorには音楽ライブラリが無く、未確認。要件 v2.119）。確かめられなければ、この行は消す。
-
-```text
-Added a new "Recent" tab. Songs you recently added to your device's media library are listed by artist and by the day they were added.
-You can now swipe a song in the play queue to the left to remove it from the queue. The song is not deleted from your device.
-Resuming from the "Resume" tab no longer changes your repeat and Medley on/off settings; playback continues with the current ones.
-"Play this track from the start" is now available with Medley off too.
-Fixed minor playback issues.
-```
+### 過去の最新情報（英語）
 
 #### 1.3.2（ビルド24。公開済み）
 
@@ -140,91 +337,7 @@ Added a home-screen widget that shows the currently playing track.
 Added a banner ad in the free tier. A new Pro monthly subscription removes ads.
 ```
 
-### Description
-
-```text
-Play your own music like a DJ set.
-
-RE:TR4CKS is a music player built around Medley playback. It moves from one track to the next on its own, playing each from a start point and for a duration you choose. There is no streaming: it plays the music available in your device's media library, offline.
-
-Chain songs together and forgotten favorites come back into rotation. Each shuffle makes a different mix.
-
-Old favorites. Deep cuts from albums you used to love. Tracks you forgot were even in your library. Even with a large music collection, it's easy to end up listening to the same familiar songs again and again.
-
-With Medley mode, you choose where playback starts and how long each track plays. RE:TR4CKS then moves through your shuffled music automatically, letting you revisit more of your collection in less time.
-
-There are no DJ tools such as beat matching. RE:TR4CKS is a jukebox-style music player made for listening to your library non-stop.
-
-When something catches your attention, switch to normal playback and enjoy the full song.
-
-RE:TR4CKS isn't about finding new music. It's about rediscovering the music you already have.
-
-Key features
-
-• Offline playback of music available in your device’s media library (no streaming)
-• Medley playback with adjustable start position, playback duration, fade-in, and fade-out
-• Non-repeating shuffle that plays every track before starting another pass
-• Shuffle progress is preserved, so you can listen to something else and return where you left off
-• A "Resume" tab keeps the artists, albums and multi-selections you have played, so you can pick up where you left off at any time
-• A "Recent" tab lists songs recently added to your device's media library, grouped by artist and by the day they were added, ready to play
-• Switch between normal and Medley playback
-• Browse and search by song, artist, and album
-• Sorting and filters for short tracks and non-music audio
-• Background playback and lock-screen controls
-• Home-screen widget showing the currently playing track
-• Japanese and English interface
-
-Your music stays on your device
-
-Your music library and listening activity are not uploaded or synced to any server, and no account is needed. To show ads (Google AdMob) and process Pro subscriptions (RevenueCat), device and purchase information is sent to those companies. Only non-personalized ads are requested. See the Privacy Policy for details.
-
-The App is free to use, with a banner ad shown in the free tier. Pro (monthly subscription) removes ads.
-
-Music is not included. You need compatible music available in your device’s media library that you have the right to play.
-
-Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-```
-
-### Keywords
-
-100文字（ASCIIなので100バイトでもある。上限ちょうど。App Store Connectが受け付けなければ、末尾の`random`から削る）。
-
-```text
-offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,songs,tracks,mp3,random
-```
-
-### Screenshots
-
-- 6.9インチ: `docs/private/app-store-assets/en-US/`
-- 6.5インチ: `docs/private/app-store-assets/en-US-6.5/`
-
-## 日本語
-
-### サブタイトル
-
-```text
-好きな位置から好きな秒数だけ再生する「メドレー」を楽しもう
-```
-
-### プロモーション用テキスト
-
-上限170文字以内。
-
-```text
-好きな位置から好きな秒数だけ再生する「メドレー」で、クラブでDJがプレイするように曲を次々に。忘れていた曲に出会えるミックスが生まれます。
-```
-
-### このバージョンの新機能
-
-1.3.3（英語版と同じ考え方）。
-
-```text
-新しいタブ「最近追加」を追加しました。端末のメディアライブラリに最近追加した曲が、アーティストごと・追加した日ごとに並びます。
-再生キューの曲を左へスワイプして、キューから外せるようになりました。曲は端末から削除されません。
-「続きから」で再開しても、リピートとメドレーのON/OFFは変わらず、いまの設定のまま再生されるようにしました。
-「この曲を最初から」ボタンを、メドレーOFFのときにも使えるようにしました。
-再生に関する軽微な不具合を修正しました。
-```
+### 過去の最新情報（日本語）
 
 #### 1.3.2（ビルド24。公開済み）
 
@@ -269,109 +382,3 @@ offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,son
 現在再生中の曲を表示するホーム画面ウィジェットを追加しました。
 無料版にバナー広告を追加しました。Pro（月額購読）で広告を非表示にできます。
 ```
-
-### 概要
-
-```text
-クラブでDJがプレイするように、ライブラリの曲をメドレーで次々に。
-
-RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次の曲へ自動で進む「メドレー」機能を備えた音楽プレイヤーです。ストリーミングは使わず、端末のメディアライブラリの曲をオフラインで再生します。次々と曲をつないでいくことで、忘れていた曲にも出会える、その日のミックスが生まれます。
-
-昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
-
-メドレーでは、「20秒から60秒間」のように再生する位置と長さを指定し、シャッフルした曲をテンポよく聴いていけます。曲の聴きどころをフェードでつなぎながら、DJがフロアで曲を送り出していくように、次の曲へ進んでいきます。
-
-ビート合わせなどのDJ機能はありません。ライブラリの曲を、止まらずに聴き進める、ジュークボックスのような音楽プレイヤーです。
-
-主な機能
-
-・端末のメディアライブラリで利用できる音楽をオフライン再生（ストリーミングは使いません）
-・曲の開始位置、再生時間、フェードイン／フェードアウトを指定できるメドレー再生
-・全曲を聴き終えるまで同じ曲を繰り返さないシャッフル
-・シャッフルの進行状況を保持し、途中で別の曲を聴いても続きから再開
-・「続きから」タブに、再生したアーティスト、アルバム、複数選択などを残し、いつでも途中から再開
-・「最近追加」タブで、端末のメディアライブラリに最近追加した曲をアーティストごと・追加した日ごとに確認して再生
-・通常再生とメドレー再生の切り替え
-・楽曲、アーティスト、アルバムから検索・再生
-・短い曲や音楽以外の音声を対象にした並べ替えとフィルター
-・バックグラウンド再生とロック画面操作
-・現在再生中の曲を表示するホーム画面ウィジェット
-・日本語／英語表示
-
-音楽と再生状況は端末内に
-
-音楽ライブラリや再生状況をサーバーへアップロードしたり、クラウド同期したりすることはありません。アカウント登録も不要です。広告の表示（Google AdMob）とPro購読の処理（RevenueCat）のために、端末情報や購入情報などがそれぞれの会社へ送信されます。広告は非パーソナライズ広告のみです。詳しくはプライバシーポリシーをご覧ください。
-
-本アプリは無料でご利用いただけます（バナー広告表示）。Pro（月額購読）で広告を非表示にできます。
-
-本アプリに音楽は含まれません。ユーザー自身が再生する権利を持ち、端末のメディアライブラリで利用できる対応楽曲が必要です。
-
-利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-```
-
-### キーワード
-
-優先度の高い順に並べてある。**上限が「100文字」か「100バイト」かは未確認**（文字とする解説〔2013年にバイトから文字へ変わったという記事、2026年の調査〕と、Appleの資料は100バイトと書いているという記事がある。日本語は1文字3バイトなので、2倍以上違う）。貼るときに、App Store Connectの残り文字数で確かめる。
-
-- 文字で数えるとき（94文字、244バイト）：次の全部を貼る
-- バイトで数えるとき：先頭の7語（99バイト）まで。入りきらなければ、後ろの語から削る
-
-```text
-音楽,プレイヤー,オフライン,シャッフル,ミックス,ランダム再生,連続再生,アルバム,アーティスト,ミュージック,プレーヤー,楽曲,再発見,ウィジェット,ローカル,mp3,ジュークボックス
-```
-
-バイトで数える場合の先頭7語（99バイト）：
-
-```text
-音楽,プレイヤー,オフライン,シャッフル,ミックス,ランダム再生,連続再生
-```
-
-### スクリーンショット
-
-- 6.9インチ: `docs/private/app-store-assets/ja-JP/`
-- 6.5インチ: `docs/private/app-store-assets/ja-JP-6.5/`
-
-## App Reviewに関する情報
-
-### 連絡先
-
-- 名: `masashi`
-- 姓: `yasaka`
-- 電話番号: App Store Connectに登録した国際形式の番号
-- メール: `masashi.yasaka@gmail.com`
-
-### メモ
-
-```text
-RE:TR4CKS is a music player designed around a specific listening experience: rediscovering music already available in the user’s media library. It plays that music offline and does not stream.
-
-Users with large personal music libraries often return to the same familiar tracks while older album tracks and forgotten music remain untouched. RE:TR4CKS is designed to bring those tracks back into rotation.
-
-Its primary differentiating feature is Medley mode. The user can choose a start position and playback duration—for example, starting 20 seconds into each track and playing for 60 seconds—together with fade-in and fade-out settings. The app plays the configured portion and then automatically advances to the next track, allowing more of a personal library to be revisited in a shorter time.
-
-The shuffle system supports this experience by avoiding repeats until the current pass is complete. Shuffle progress is preserved, so the user can temporarily play a specific song and later return to the previous shuffle session. Normal full-track playback remains available at any time.
-
-No account or sign-in is required. The app contains no music and provides no streaming service. It plays compatible music already available in the device’s media library.
-
-To test the primary experience:
-1. Launch RE:TR4CKS and allow access to the media library.
-2. Select a track from Songs, Artists, or Albums.
-3. Start shuffle playback.
-4. Open the player and enable Medley mode.
-5. Adjust the start position, playback duration, fade-in, and fade-out.
-6. Verify that playback automatically advances after the configured duration.
-7. Select another song manually, then return to the shuffle session to verify that its progress is preserved.
-8. Lock the device to verify background playback and lock-screen controls.
-9. Open Settings > Pro to view the subscription offer and (optionally, using a Sandbox Apple ID) complete a purchase to verify that the banner ad disappears.
-
-IMPORTANT FOR REVIEW:
-Because RE:TR4CKS plays music from the device media library and does not include or download music, a review device with no compatible music may show an empty library.
-
-A screen recording demonstrating the primary experience is attached.
-
-The app does not include streaming, cloud synchronization, or accounts, and it has no analytics or tracking code of its own. Data is collected only by the third-party SDKs declared in App Privacy: the Google Mobile Ads SDK (non-personalized ads only; the app does not use ATT or the IDFA) and RevenueCat (purchases). The free tier shows a non-personalized banner ad (Google AdMob); a Pro monthly auto-renewable subscription (RevenueCat) removes it. The Pro screen is reachable from Settings. To test the subscription without a real charge, please use a Sandbox Apple ID (Settings > App Store > Sandbox Account on the review device, or App Store Connect > Users and Access > Sandbox Testers).
-
-Photo Library APIs are referenced by an included image-processing library. RE:TR4CKS does not provide a photo picker and does not upload photos or music.
-```
-
-実機操作の画面収録 `RPReplay_Final1789391595.mp4` を審査用添付ファイルとして使用する。
