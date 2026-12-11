@@ -8,7 +8,7 @@ RE:TR4CKS Local Music Player
 
 ### 簡単な説明
 
-DJのように曲を次々に。好きな位置・秒数のメドレーで、忘れていた曲に出会う。端末内の曲をオフライン再生。
+好きな位置から好きな秒数だけ再生する「メドレー」で、DJのように曲を次々に。忘れていた曲に出会える。端末内の曲をオフライン再生。
 
 ### 詳細な説明
 
@@ -133,7 +133,7 @@ RE:TR4CKS Local Music Player
 
 ### Short description
 
-Play your library like a DJ set: each song from a point you set, then the next.
+Choose where each song starts and how long it plays. Like a DJ set, offline.
 
 ### Full description
 
