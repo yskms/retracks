@@ -14,7 +14,7 @@ Android限定の機能のため、引き続き掲載文へ含めない。
 - プライバシーポリシーURL（英語・日本語共通）: `https://yskms.github.io/retracks/privacy-policy.html`
 - バージョン: `1.3.3`
 - 著作権: `2026 yskms`
-- ビルド: `25`（App Version `1.3.3`、2026-12-10に`eas build --local --profile production`で作成し、2026-12-11に`eas submit`でApp Store Connectへアップロード〔提出ID `0bd4ea92-c2f4-434e-8043-4d38701bd52c`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は24）。1.3.2はビルド24（公開状況は未確認。App Version `1.3.2`、2026-10-30に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は23）。1.3.1はビルド23で公開済み（2026-10-30に利用者の報告で確認。ビルド23：App Version `1.3.1`、2026-10-29に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `34364134-8b47-45ae-9aed-140f68802931`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-29、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は22）。1.3.0はビルド22で公開済み（2026-10-29に確認、利用者の報告。ビルド22は2026-10-28に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `23d695ba-fb7b-4b59-9d57-050c333d42d6`。EAS側のキューで約20分待った〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-28、利用者の報告〕、公開された〔2026-10-29に確認、利用者の報告〕。`appVersionSource: remote`で自動採番、直前のリモート番号は21）。1.2.0はビルド21で公開済み（2026-10-18に作成・アップロード〔提出ID `50dfb682-10fb-458a-96a2-6de76ba6fb58`〕。TestFlightで確認済み、App Store審査へ提出済み、2026-10-20に公開済みを確認〔いずれも利用者の報告〕。直前のリモート番号は20）。1.1.1はビルド18で公開済み（ビルド17は2026-10-02に`eas build --local` → `eas submit`でTestFlightへアップロード）
+- ビルド: `25`（App Version `1.3.3`、2026-12-10に`eas build --local --profile production`で作成し、2026-12-11に`eas submit`でApp Store Connectへアップロード〔提出ID `0bd4ea92-c2f4-434e-8043-4d38701bd52c`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-12-11、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は24）。1.3.2はビルド24（公開済み。2026-12-11のApp Store Connectの表示が「配信準備完了」。App Version `1.3.2`、2026-10-30に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は23）。1.3.1はビルド23で公開済み（2026-10-30に利用者の報告で確認。ビルド23：App Version `1.3.1`、2026-10-29に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `34364134-8b47-45ae-9aed-140f68802931`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-29、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は22）。1.3.0はビルド22で公開済み（2026-10-29に確認、利用者の報告。ビルド22は2026-10-28に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `23d695ba-fb7b-4b59-9d57-050c333d42d6`。EAS側のキューで約20分待った〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-28、利用者の報告〕、公開された〔2026-10-29に確認、利用者の報告〕。`appVersionSource: remote`で自動採番、直前のリモート番号は21）。1.2.0はビルド21で公開済み（2026-10-18に作成・アップロード〔提出ID `50dfb682-10fb-458a-96a2-6de76ba6fb58`〕。TestFlightで確認済み、App Store審査へ提出済み、2026-10-20に公開済みを確認〔いずれも利用者の報告〕。直前のリモート番号は20）。1.1.1はビルド18で公開済み（ビルド17は2026-10-02に`eas build --local` → `eas submit`でTestFlightへアップロード）
 - サインインが必要: いいえ
 - リリース方法: 手動リリース
 - 価格: 無料（アプリ内課金あり: Pro月額購読）
@@ -84,7 +84,7 @@ Resuming from the "Resume" tab no longer changes your repeat and Medley on/off s
 Fixed minor playback issues.
 ```
 
-#### 1.3.2（ビルド24。公開状況は未確認）
+#### 1.3.2（ビルド24。公開済み）
 
 1.3.2。1.3.1も公開済みだが、更新を遅らせている利用者にも1.3.0の変更が伝わるよう、1.3.0の2項目を残し、1.3.1の巻き戻りの修正は「軽微な不具合」にまとめた。**iOSには、メドレーOFFで鳴っている曲が切れる不具合は無かったはず**（コードを読んだ限り：`activeSegment`が曲ごとに決まり、OFFにしても鳴っている曲は区間のままフェード付きで終わる。iOSで実行して確かめてはいない）なので書かない。足すのは「この曲を最初から」がOFFでも使える、の1行だけ。
 
@@ -226,7 +226,7 @@ offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,son
 再生に関する軽微な不具合を修正しました。
 ```
 
-#### 1.3.2（ビルド24。公開状況は未確認）
+#### 1.3.2（ビルド24。公開済み）
 
 1.3.2（英語版と同じ考え方）。
 
