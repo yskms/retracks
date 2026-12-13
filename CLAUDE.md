@@ -43,8 +43,8 @@
   - **iOSのATTは、`expo-tracking-transparency`などで自前では出さず、AdMobコンソールの「IDFA説明メッセージ」を、UMPが
     `gatherConsent()`の中で出す**（このライブラリにATTを呼ぶAPIは無い）。説明文は`app.json`の`userTrackingUsageDescription`で、
     日英は`ios-locales/`が上書きする（権限ダイアログの未翻訳でApp Storeに差し戻された前例があるので、足す文言は必ず日英とも）。
-    **これが実機で本当に出ることは、AdMobのメッセージを公開してから確かめる**（2026-12-12時点で未確認。出なければ、その時点で
-    方針を決め直す。結果は`docs/requirements.md` v2.139に追記する）。
+    **iOS Simulator（debugビルド）で、日本語の説明画面→ATTダイアログ（`InfoPlist.strings`の日本語の説明文）の順に出て、拒否しても
+    アプリは通常どおり動き広告バナーが出ることを確認済み**（2026-12-13、`docs/requirements.md` v2.140。実機・英語・「許可」側は未確認）。
   - **Pro機能・無料機能をATTの許可と結びつけない**（審査で指摘される）。拒否しても、広告が出る以外は変わらない。
 - `src/purchasesConfig.ts`の`ENTITLEMENT_ID`（`pro`）は、Android（Play Console商品
   `pro`/`monthly` → RevenueCat `pro:monthly`）・iOS（App Store Connect製品
