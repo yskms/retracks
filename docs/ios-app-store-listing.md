@@ -186,7 +186,7 @@ The shuffle system supports this experience by avoiding repeats until the curren
 No account or sign-in is required. The app contains no music and provides no streaming service. It plays compatible music already available in the device’s media library.
 
 To test the primary experience:
-1. Launch RE:TR4CKS and allow access to the media library.
+1. Launch RE:TR4CKS and allow access to the media library. In the free tier, an ad-consent screen from Google AdMob and then the App Tracking Transparency prompt may follow; the app works the same with either answer.
 2. Select a track from Songs, Artists, or Albums.
 3. Start shuffle playback.
 4. Open the player and enable Medley mode.
@@ -201,7 +201,7 @@ Because RE:TR4CKS plays music from the device media library and does not include
 
 A screen recording demonstrating the primary experience is attached.
 
-The app does not include streaming, cloud synchronization, or accounts, and it has no analytics or tracking code of its own. Data is collected only by the third-party SDKs declared in App Privacy: the Google Mobile Ads SDK (ads may be personalized; the app asks for App Tracking Transparency permission before using the IDFA, through the message configured in Google AdMob's consent tool, and nothing in the app depends on the answer) and RevenueCat (purchases). The free tier shows a banner ad (Google AdMob); a Pro monthly auto-renewable subscription (RevenueCat) removes it. The Pro screen is reachable from Settings. To test the subscription without a real charge, please use a Sandbox Apple ID (Settings > App Store > Sandbox Account on the review device, or App Store Connect > Users and Access > Sandbox Testers).
+The app does not include streaming, cloud synchronization, or accounts, and it has no analytics or tracking code of its own. Data is collected only by the third-party SDKs declared in App Privacy: the Google Mobile Ads SDK (ads may be personalized; in the free tier the app asks for App Tracking Transparency permission before using the IDFA, through the message configured in Google AdMob's consent tool, and nothing in the app depends on the answer; Pro subscribers see no ads and are not asked) and RevenueCat (purchases). The free tier shows a banner ad (Google AdMob); a Pro monthly auto-renewable subscription (RevenueCat) removes it. The Pro screen is reachable from Settings. To test the subscription without a real charge, please use a Sandbox Apple ID (Settings > App Store > Sandbox Account on the review device, or App Store Connect > Users and Access > Sandbox Testers).
 
 Photo Library APIs are referenced by an included image-processing library. RE:TR4CKS does not provide a photo picker and does not upload photos or music.
 ```
