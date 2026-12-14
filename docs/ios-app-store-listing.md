@@ -84,14 +84,12 @@ Music is not included. You need compatible music available in your device’s me
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.3.3。491/4000）
+### このバージョンの最新情報（1.4.0。574/4000）
 
 ```text
+Ads may now be personalized. After you open the app, it asks whether it may track your activity across other companies' apps and websites (App Tracking Transparency). This is used only to show you more relevant ads, and the app works the same whether you allow it or not. Pro users, who see no ads, are not asked.
 Added a new "Recent" tab. Songs you recently added to your device's media library are listed by artist and by the day they were added.
 You can now swipe a song in the play queue to the left to remove it from the queue. The song is not deleted from your device.
-Resuming from the "Resume" tab no longer changes your repeat and Medley on/off settings; playback continues with the current ones.
-"Play this track from the start" is now available with Medley off too.
-Fixed minor playback issues.
 ```
 
 ### キーワード（100/100）
@@ -149,14 +147,12 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次�
 利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.3.3。229/4000）
+### このバージョンの最新情報（1.4.0。292/4000）
 
 ```text
+広告が、パーソナライズされる場合があるようになりました。アプリを開くと、他社のアプリやWebサイトをまたいだトラッキングの許可を求める確認（App Tracking Transparency）が表示されます。お客様に合った広告を表示するためだけに使い、許可しなくても、アプリはこれまでどおり使えます。広告が出ないProの利用者には、この確認は表示されません。
 新しいタブ「最近追加」を追加しました。端末のメディアライブラリに最近追加した曲が、アーティストごと・追加した日ごとに並びます。
 再生キューの曲を左へスワイプして、キューから外せるようになりました。曲は端末から削除されません。
-「続きから」で再開しても、リピートとメドレーのON/OFFは変わらず、いまの設定のまま再生されるようにしました。
-「この曲を最初から」ボタンを、メドレーOFFのときにも使えるようにしました。
-再生に関する軽微な不具合を修正しました。
 ```
 
 ### キーワード（94/100）
@@ -218,11 +214,11 @@ Photo Library APIs are referenced by an included image-processing library. RE:TR
 
 RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画面ウィジェット（表示専用）を追加。1.1.1でAdMobバナー広告とRevenueCatによるPro月額購読（広告非表示）を追加。通知操作、指定フォルダ除外はAndroid限定の機能のため、引き続き掲載文へ含めない。
 
-### 最新情報の書き方の方針（1.3.3）
+### 最新情報の書き方の方針（1.4.0）
 
-英語：1.3.3。1.3.2の公開状況に関わらず、更新を遅らせている利用者にも伝わるよう、1.3.0の「最近追加」と1.3.2の「最初から」の1行を残す（Androidの1.3.3と同じ考え方）。「続きから」でリピートとメドレーのON/OFFも戻る、は1.3.3で廃止したので載せず、廃止した事実を1行で書く。**メドレーOFFの切断の修正は、iOSには無かったはずなので書かない**（1.3.2と同じ）。足すのは再生キューのスワイプ削除。**iOSでスワイプ削除が実際に動くことは、TestFlightで確かめてから審査へ出す**（Simulatorには音楽ライブラリが無く、未確認。要件 v2.119）。確かめられなければ、この行は消す。
+英語：新しい内容は、広告のパーソナライズ可と、ATTの確認が出ること（Proには出ない。要件 v2.139・v2.141）の1項目。**ATTの確認が出ることを、正直に書く**（審査でも、利用者にも、見て分かる変更のため）。1.3.3は公開から間もなく、更新していない利用者もいるので、1.3.3の目玉だった「最近追加」とキューのスワイプ削除は残し、残りの項目（「最初から」・軽微な不具合）は省いた。
 
-日本語：1.3.3（英語版と同じ考え方）。
+日本語：英語版と同じ考え方（292文字）。
 
 ### 共通設定
 
@@ -230,7 +226,7 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 - サポートURL: `https://yskms.github.io/retracks/`
 - マーケティングURL: `https://yskms.github.io/retracks/`
 - プライバシーポリシーURL（英語・日本語共通）: `https://yskms.github.io/retracks/privacy-policy.html`
-- バージョン: `1.3.3`
+- バージョン: `1.4.0`（未提出。`app.json`は1.4.0。1.3.3は公開済み）
 - 著作権: `2026 yskms`
 - ビルド: `25`（App Version `1.3.3`、2026-12-10に`eas build --local --profile production`で作成し、2026-12-11に`eas submit`でApp Store Connectへアップロード〔提出ID `0bd4ea92-c2f4-434e-8043-4d38701bd52c`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-12-11、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は24）。1.3.2はビルド24（公開済み。2026-12-11のApp Store Connectの表示が「配信準備完了」。App Version `1.3.2`、2026-10-30に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は23）。1.3.1はビルド23で公開済み（2026-10-30に利用者の報告で確認。ビルド23：App Version `1.3.1`、2026-10-29に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `34364134-8b47-45ae-9aed-140f68802931`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-29、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は22）。1.3.0はビルド22で公開済み（2026-10-29に確認、利用者の報告。ビルド22は2026-10-28に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `23d695ba-fb7b-4b59-9d57-050c333d42d6`。EAS側のキューで約20分待った〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-28、利用者の報告〕、公開された〔2026-10-29に確認、利用者の報告〕。`appVersionSource: remote`で自動採番、直前のリモート番号は21）。1.2.0はビルド21で公開済み（2026-10-18に作成・アップロード〔提出ID `50dfb682-10fb-458a-96a2-6de76ba6fb58`〕。TestFlightで確認済み、App Store審査へ提出済み、2026-10-20に公開済みを確認〔いずれも利用者の報告〕。直前のリモート番号は20）。1.1.1はビルド18で公開済み（ビルド17は2026-10-02に`eas build --local` → `eas submit`でTestFlightへアップロード）
 - サインインが必要: いいえ
@@ -255,12 +251,15 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 
   クラッシュデータ・パフォーマンスデータはアプリ自体ではなくGoogle Mobile Ads SDKが
   収集するもの。上の表と「トラッキングには使用しない」は、1.3.3までの申告（ATT/IDFA不使用）。
-  - **パーソナライズ広告を出す版（`feat/personalized-ads`）の提出時に、App Store Connectで
-    見直す**（Appleの定義でトラッキングに当たるデータを「トラッキングに使用」にする。
-    少なくとも、IDFAを使うデバイスIDの「サードパーティ広告」）。GoogleのSDKの
-    データ開示のページは、データ種別の列挙のみで、「トラッキングに使用」の対応表は
-    無い（2026-12-12に確認）。どのデータを該当とするかは、提出時にAppleの定義で判断する。
-    変更しないと、ATTを出すのに申告が「トラッキングしない」のままになる。
+  - **1.4.0（パーソナライズ広告を出す版）の申告は、2026-12-14に次のとおり決めた（提出時に入力する）**：
+    「トラッキングに使用」を、**デバイスID・製品の操作・広告データの3つ**に付ける（Appleの定義は「デバイスIDなどを、
+    ターゲティング広告や広告効果測定のために、第三者のデータと結びつけること」。IDFAを広告に使うため）。購入履歴・
+    クラッシュデータ・パフォーマンスデータには付けない。アプリの`PrivacyInfo.xcprivacy`も、`NSPrivacyTracking`を`true`に
+    した（`app.json`の`ios.privacyManifests`。`NSPrivacyTrackingDomains`は空のまま。載せると、ATTを拒否した利用者で、
+    広告のドメインへの通信が失敗し、広告が出なくなるおそれがある。要件 v2.142）。「ユーザに関連付ける」かは、デバイスIDは
+    IDFAそのものなので「関連付ける」が正確と考えるが、Appleの文書に明記が無く、入力時に画面の説明で判断する（1.3.3までは、
+    姉妹アプリの申告に倣って、全て「関連付けない」）。GoogleのSDKのデータ開示のページは、データ種別の列挙のみで、
+    「トラッキングに使用」の対応表は無い（2026-12-12に確認）。申告はApp Store Connectで、アプリの更新なしに変えられる。
 - ユーザプライバシー選択URL: なし
 - コンテンツ配信権: ユーザーのメディアライブラリにある第三者コンテンツへアクセスするため「はい」。必要な権利・許可があることを確認
 - 使用許諾契約: Appleの標準使用許諾契約
