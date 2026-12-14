@@ -116,7 +116,7 @@ export default {
     queueRemoveAction: '外す',
     queueRemoveA11y: '「{{title}}」を再生キューから外す',
     queueRemoveTitle: '再生キューから外しますか？',
-    queueRemoveMessage: '「{{title}}」を再生キューから外します。曲は端末から削除されません。',
+    queueRemoveMessage: '「{{title}}」をこの再生キューから外します。\n曲は端末からは削除されません。',
     queueRemoveConfirm: '外す',
   },
   album: {

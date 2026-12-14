@@ -107,7 +107,7 @@ export default {
     queueRemoveAction: 'Remove',
     queueRemoveA11y: 'Remove "{{title}}" from the play queue',
     queueRemoveTitle: 'Remove from the play queue?',
-    queueRemoveMessage: '"{{title}}" will be removed from the play queue. The song is not deleted from this device.',
+    queueRemoveMessage: '"{{title}}" will be removed from this play queue.\nThe song is not deleted from this device.',
     queueRemoveConfirm: 'Remove',
   },
   album: {
