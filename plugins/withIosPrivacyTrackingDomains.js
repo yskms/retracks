@@ -7,7 +7,7 @@ const path = require('path');
 
 // アプリ本体の`PrivacyInfo.xcprivacy`から、空の`NSPrivacyTrackingDomains`を取り除く。
 //
-// 背景（詳細は docs/requirements.md v2.150）:
+// 背景（詳細は docs/requirements.md v2.151）:
 // 1.4.0（ビルド26）は、`NSPrivacyTracking`をtrue、`NSPrivacyTrackingDomains`を空配列にして
 // 提出し、ITMS-91064（Invalid tracking information）でInvalid Binaryになった。
 // AppleのTN3181は、この組み合わせ（trueで空配列）を無効としている。有効なのは次の形。
@@ -86,7 +86,7 @@ const withIosPrivacyTrackingDomains = (config) =>
       if (problems.length > 0) {
         throw new Error(
           `${file} がAppleのTN3181に合わない（ITMS-91064）: ${problems.join(' / ')}。` +
-            ' docs/requirements.md v2.150 を参照。'
+            ' docs/requirements.md v2.151 を参照。'
         );
       }
       return cfg;

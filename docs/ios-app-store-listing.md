@@ -257,7 +257,7 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
     クラッシュデータ・パフォーマンスデータには付けない。アプリの`PrivacyInfo.xcprivacy`の`NSPrivacyTracking`は、`false`で、
     `NSPrivacyTrackingDomains`のキーも無い（`app.json`の`ios.privacyManifests`と`plugins/withIosPrivacyTrackingDomains.js`。
     trueにするとAppleの規則で広告のドメインを載せる必要があり、載せると、ATTを拒否した利用者で広告が出なくなるおそれがある。
-    ビルド26はtrueで`ITMS-91064`になった。要件 v2.150。ストア側の「トラッキングに使用」の申告は、マニフェストとは別）。「ユーザに関連付ける」かは、デバイスIDは
+    ビルド26はtrueで`ITMS-91064`になった。要件 v2.151。ストア側の「トラッキングに使用」の申告は、マニフェストとは別）。「ユーザに関連付ける」かは、デバイスIDは
     IDFAそのものなので「関連付ける」が正確と考えるが、Appleの文書に明記が無く、入力時に画面の説明で判断する（1.3.3までは、
     姉妹アプリの申告に倣って、全て「関連付けない」）。GoogleのSDKのデータ開示のページは、データ種別の列挙のみで、
     「トラッキングに使用」の対応表は無い（2026-12-12に確認）。申告はApp Store Connectで、アプリの更新なしに変えられる。

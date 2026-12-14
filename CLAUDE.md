@@ -57,7 +57,7 @@
     ATTの確認画面（UMP）とApp Store Connectの「トラッキングに使用」は、マニフェストとは別なので、`false`でも変わらない。**Expoの
     `withPrivacyInfo`は`NSPrivacyTrackingDomains`を空配列でも必ず出力するので、`plugins/withIosPrivacyTrackingDomains.js`がキーごと消す。
     外さない**（`true`に戻すと、このpluginがprebuildを止める）。**ビルド後は、`npm run check:privacy-manifests -- <.xcarchive か展開した
-    IPA>`で全マニフェストを見る**（出荷物の確認は、自分の想定でなくTN3181で行う。`docs/requirements.md` v2.150）。
+    IPA>`で全マニフェストを見る**（出荷物の確認は、自分の想定でなくTN3181で行う。`docs/requirements.md` v2.151）。
     **必須理由APIの4件（`NSPrivacyAccessedAPITypes`）も、同じ場所で
     明示している**：新しい`expo prebuild`（`eas build --local`と同じ生成）は、`privacyManifests`を設定しないとアプリ側の
     `PrivacyInfo.xcprivacy`を作らず、`NSPrivacyTracking`だけを設定するとAPI型が空になる。4件を外さない。手元の`ios/`の

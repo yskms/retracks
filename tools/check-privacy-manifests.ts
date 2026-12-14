@@ -2,7 +2,7 @@
  * iOSのプライバシーマニフェスト（PrivacyInfo.xcprivacy）が、AppleのTN3181のtrackingの規則に合うかを確かめる。
  * 1.4.0（ビルド26）は、`NSPrivacyTracking`がtrueで`NSPrivacyTrackingDomains`が空の組み合わせで
  * ITMS-91064（Invalid Binary）になった。出荷物の確認は、自分の想定ではなく、この規則で行う
- * （詳細は docs/requirements.md v2.150）。
+ * （詳細は docs/requirements.md v2.151）。
  *
  * 使い方（確認する対象のフォルダを渡す。省略すると`ios`）:
  *   npm run check:privacy-manifests                       新しく`expo prebuild`した`ios/`
