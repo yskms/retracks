@@ -120,6 +120,10 @@ p { margin: 0 0 16px; }
 
 .card a { color: var(--accent); }
 
+/* カード冒頭の一番の推し（メドレー）。本文に埋もれないよう、1文だけ独立した段落にして大きく・太くする */
+.card .lead { font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+.card .lead strong { color: var(--accent); }
+
 ul { margin: 0; padding-left: 1.25rem; }
 li + li { margin-top: 8px; }
 
