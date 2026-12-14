@@ -23,8 +23,11 @@ import MobileAds, {
  * 呼ぶAPIは無い）。AdMobコンソールの「プライバシーとメッセージ」で公開した「IDFA説明
  * メッセージ」を、UMPがフォームの流れの中で表示し、その直後にATTのシステムダイアログを
  * 出す。説明文は`app.json`の`userTrackingUsageDescription`（日英は`ios-locales/`）。
- * このメッセージが未公開だと、ATTは出ない（IDFAは使われず、広告は出るが非パーソナライズ
- * 相当になる）。
+ * このメッセージが未公開だと、ATTは出ない（IDFAを使ったパーソナライズはされない。
+ * 広告自体は出る）。
+ *
+ * 同意フォームもATTも広告のためのものなので、**Pro版の利用者に対しては`initAds()`・
+ * `canShowAds()`を呼ばない**（呼び出し側は`app/_layout.tsx`と`AdBanner.tsx`）。
  *
  * AdMobコンソールのメッセージ（GDPR・IDFA説明）が未公開だと、GDPRは同意フォームが出ず、
  * EEA/UKユーザーには広告が出ない（canRequestAds=false のまま）。
