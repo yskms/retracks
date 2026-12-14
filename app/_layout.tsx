@@ -14,20 +14,24 @@ import { SplashFade } from '../src/components/SplashFade';
 import { ErrorBoundary } from '../src/components/ErrorBoundary';
 import { colors } from '../src/theme';
 import { initAds } from '../src/adInit';
-import { initPurchases } from '../src/purchases';
+import { getIsPro, initPurchases } from '../src/purchases';
 
 export default function RootLayout() {
   const [showSplash, setShowSplash] = useState(true);
 
-  // 広告SDKの初期化。EEA/UKユーザーへの同意フォーム表示を含むため、なるべく早い
-  // タイミングで開始する（圏外のユーザーには何も表示されない）。内部で失敗を
-  // 握って false を返すので、ここでの reject はない。iOS版はadInit.ios.tsの
-  // no-opフォールバックが解決される
+  // 広告SDKの初期化。EEA/UKの同意フォームや、iOSのATT（AdMobのIDFA説明メッセージ
+  // 経由。圏外でも出る）の表示を含むため、なるべく早いタイミングで開始する。
+  // ただしPro版の利用者には広告を出さないので、これらも出さない（広告を見ない利用者に、
+  // 広告のための許可を求めない）。Pro状態が判明してから呼び、Proが失効して無料版に
+  // 戻ったときは、AdBanner側のcanShowAds()が始める。内部で失敗を握ってfalseを返すので、
+  // ここでのrejectはない
   useEffect(() => {
-    initAds();
+    getIsPro().then((pro) => {
+      if (!pro) initAds();
+    });
   }, []);
 
-  // 課金SDK(RevenueCat)の初期化。iOS版はpurchases.ios.tsのno-opフォールバックが解決される
+  // 課金SDK(RevenueCat)の初期化
   useEffect(() => {
     initPurchases();
   }, []);

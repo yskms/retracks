@@ -46,6 +46,10 @@
     **iOS Simulator（debugビルド）で、日本語の説明画面→ATTダイアログ（`InfoPlist.strings`の日本語の説明文）の順に出て、拒否しても
     アプリは通常どおり動き広告バナーが出ることを確認済み**（2026-12-13、`docs/requirements.md` v2.140。実機・英語・「許可」側は未確認）。
   - **Pro機能・無料機能をATTの許可と結びつけない**（審査で指摘される）。拒否しても、広告が出る以外は変わらない。
+  - **Pro版の利用者には、`initAds()`・`canShowAds()`を呼ばない**（同意フォームもATTも広告のためのもの。広告を見ない利用者に
+    許可を求めない）。`app/_layout.tsx`は`getIsPro()`が偽のときだけ呼び、`AdBanner`の広告可否のeffectは`isPro === false`のときだけ
+    `canShowAds()`を呼ぶ（依存に`isPro`。失効して無料版に戻ったときも走り直す）。「起動時に無条件で呼ぶ」形へ戻さない
+    （`docs/requirements.md` v2.141）。
 - `src/purchasesConfig.ts`の`ENTITLEMENT_ID`（`pro`）は、Android（Play Console商品
   `pro`/`monthly` → RevenueCat `pro:monthly`）・iOS（App Store Connect製品
   `pro_monthly` → RevenueCat `pro_monthly`）の両方で同じEntitlementに紐付け済み
