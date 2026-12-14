@@ -1,6 +1,6 @@
 # RE:TR4CKS Privacy Policy / プライバシーポリシー
 
-Effective date / 施行日: October 2, 2026 / 2026年10月2日
+Effective date / 施行日: December 14, 2026 / 2026年12月14日
 
 ## English
 
