@@ -50,9 +50,15 @@
     許可を求めない）。`app/_layout.tsx`は`getIsPro()`が偽のときだけ呼び、`AdBanner`の広告可否のeffectは`isPro === false`のときだけ
     `canShowAds()`を呼ぶ（依存に`isPro`。失効して無料版に戻ったときも走り直す）。「起動時に無条件で呼ぶ」形へ戻さない
     （`docs/requirements.md` v2.141）。
-  - **iOSのアプリ側マニフェストは、`app.json`の`ios.privacyManifests`で持つ。`NSPrivacyTracking`は`true`**（ATTを出してIDFAを広告に使う
-    ため。`false`へ戻さない）。**`NSPrivacyTrackingDomains`に広告のドメインを載せない**（`true`でATT未許可だと、リストのドメインへの
-    通信が失敗し、ATTを拒否した利用者に広告が出なくなるおそれがある）。**必須理由APIの4件（`NSPrivacyAccessedAPITypes`）も、同じ場所で
+  - **iOSのアプリ側マニフェストは、`app.json`の`ios.privacyManifests`で持つ。`NSPrivacyTracking`は`false`で、`NSPrivacyTrackingDomains`の
+    キーは出さない。`true`にしない**：AppleのTN3181は「`true`で`NSPrivacyTrackingDomains`が空」を無効とし、1.4.0のビルド26はそれで
+    `ITMS-91064`（Invalid Binary）になった（エラー文は「ドメインが空でないのに」と書くが、実際は逆。文言を信じず、TN3181で見る）。
+    `true`にするには広告のドメインを載せる必要があるが、載せると、ATT未許可の利用者でそのドメインへの通信が遮断され、広告が出なくなる。
+    ATTの確認画面（UMP）とApp Store Connectの「トラッキングに使用」は、マニフェストとは別なので、`false`でも変わらない。**Expoの
+    `withPrivacyInfo`は`NSPrivacyTrackingDomains`を空配列でも必ず出力するので、`plugins/withIosPrivacyTrackingDomains.js`がキーごと消す。
+    外さない**（`true`に戻すと、このpluginがprebuildを止める）。**ビルド後は、`npm run check:privacy-manifests -- <.xcarchive か展開した
+    IPA>`で全マニフェストを見る**（出荷物の確認は、自分の想定でなくTN3181で行う。`docs/requirements.md` v2.150）。
+    **必須理由APIの4件（`NSPrivacyAccessedAPITypes`）も、同じ場所で
     明示している**：新しい`expo prebuild`（`eas build --local`と同じ生成）は、`privacyManifests`を設定しないとアプリ側の
     `PrivacyInfo.xcprivacy`を作らず、`NSPrivacyTracking`だけを設定するとAPI型が空になる。4件を外さない。手元の`ios/`の
     ファイルは出荷物と同じとは限らないので、確かめるときは、リポジトリの一時コピーで新しく`expo prebuild`する（`docs/requirements.md` v2.142）。

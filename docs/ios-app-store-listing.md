@@ -254,9 +254,10 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
   - **1.4.0（パーソナライズ広告を出す版）の申告は、2026-12-14に次のとおり決めた**：
     「トラッキングに使用」を、**デバイスID・製品の操作・広告データの3つ**に付ける（Appleの定義は「デバイスIDなどを、
     ターゲティング広告や広告効果測定のために、第三者のデータと結びつけること」。IDFAを広告に使うため）。購入履歴・
-    クラッシュデータ・パフォーマンスデータには付けない。アプリの`PrivacyInfo.xcprivacy`も、`NSPrivacyTracking`を`true`に
-    した（`app.json`の`ios.privacyManifests`。`NSPrivacyTrackingDomains`は空のまま。載せると、ATTを拒否した利用者で、
-    広告のドメインへの通信が失敗し、広告が出なくなるおそれがある。要件 v2.142）。「ユーザに関連付ける」かは、デバイスIDは
+    クラッシュデータ・パフォーマンスデータには付けない。アプリの`PrivacyInfo.xcprivacy`の`NSPrivacyTracking`は、`false`で、
+    `NSPrivacyTrackingDomains`のキーも無い（`app.json`の`ios.privacyManifests`と`plugins/withIosPrivacyTrackingDomains.js`。
+    trueにするとAppleの規則で広告のドメインを載せる必要があり、載せると、ATTを拒否した利用者で広告が出なくなるおそれがある。
+    ビルド26はtrueで`ITMS-91064`になった。要件 v2.150。ストア側の「トラッキングに使用」の申告は、マニフェストとは別）。「ユーザに関連付ける」かは、デバイスIDは
     IDFAそのものなので「関連付ける」が正確と考えるが、Appleの文書に明記が無く、入力時に画面の説明で判断する（1.3.3までは、
     姉妹アプリの申告に倣って、全て「関連付けない」）。GoogleのSDKのデータ開示のページは、データ種別の列挙のみで、
     「トラッキングに使用」の対応表は無い（2026-12-12に確認）。申告はApp Store Connectで、アプリの更新なしに変えられる。
