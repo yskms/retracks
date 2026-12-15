@@ -84,12 +84,13 @@ Music is not included. You need compatible music available in your device’s me
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.4.0。574/4000）
+### このバージョンの最新情報（1.4.1。660/4000）
 
 ```text
 Ads may now be personalized. After you open the app, it asks whether it may track your activity across other companies' apps and websites (App Tracking Transparency). This is used only to show you more relevant ads, and the app works the same whether you allow it or not. Pro users, who see no ads, are not asked.
 Added a new "Recent" tab. Songs you recently added to your device's media library are listed by artist and by the day they were added.
 You can now swipe a song in the play queue to the left to remove it from the queue. The song is not deleted from your device.
+Made the confirmation message for removing a song from the play queue easier to read.
 ```
 
 ### キーワード（100/100）
@@ -147,12 +148,13 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次�
 利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.4.0。292/4000）
+### このバージョンの最新情報（1.4.1。324/4000）
 
 ```text
 広告が、パーソナライズされる場合があるようになりました。アプリを開くと、他社のアプリやWebサイトをまたいだトラッキングの許可を求める確認（App Tracking Transparency）が表示されます。お客様に合った広告を表示するためだけに使い、許可しなくても、アプリはこれまでどおり使えます。広告が出ないProの利用者には、この確認は表示されません。
 新しいタブ「最近追加」を追加しました。端末のメディアライブラリに最近追加した曲が、アーティストごと・追加した日ごとに並びます。
 再生キューの曲を左へスワイプして、キューから外せるようになりました。曲は端末から削除されません。
+再生キューから外すときの確認メッセージを、読みやすくしました。
 ```
 
 ### キーワード（94/100）
@@ -214,6 +216,10 @@ Photo Library APIs are referenced by an included image-processing library. RE:TR
 
 RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画面ウィジェット（表示専用）を追加。1.1.1でAdMobバナー広告とRevenueCatによるPro月額購読（広告非表示）を追加。通知操作、指定フォルダ除外はAndroid限定の機能のため、引き続き掲載文へ含めない。
 
+### 最新情報の書き方の方針（1.4.1）
+
+1.4.1の中身は、再生キューから外すときの確認メッセージの文言だけ。1.4.0は公開から間もなく、更新していない利用者もいるので、1.4.0の3項目（ATTの確認が出ること・「最近追加」・スワイプ削除）はそのまま残し、日英とも1行を足した。症状のある不具合ではないので「読みやすくしました」にとどめる。以下は、1.4.0で採った方針。
+
 ### 最新情報の書き方の方針（1.4.0）
 
 英語：新しい内容は、広告のパーソナライズ可と、ATTの確認が出ること（Proには出ない。要件 v2.139・v2.141）の1項目。**ATTの確認が出ることを、正直に書く**（審査でも、利用者にも、見て分かる変更のため）。1.3.3は公開から間もなく、更新していない利用者もいるので、1.3.3の目玉だった「最近追加」とキューのスワイプ削除は残し、残りの項目（「最初から」・軽微な不具合）は省いた。
@@ -226,9 +232,9 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 - サポートURL: `https://yskms.github.io/retracks/`
 - マーケティングURL: `https://yskms.github.io/retracks/`
 - プライバシーポリシーURL（英語・日本語共通）: `https://yskms.github.io/retracks/privacy-policy.html`
-- バージョン: `1.4.0`（2026-12-14にApp Store審査へ提出済み、利用者の報告。審査の結果は未確認。`app.json`は1.4.0。1.3.3は公開済み）
+- バージョン: `1.4.1`（準備中。`app.json`は1.4.1にした。未ビルド・未提出）。1.4.0は、ビルド27で審査を通過した（2026-12-15、利用者の報告と、Appleのメール。要件定義書 v2.155）
 - 著作権: `2026 yskms`
-- ビルド: `26`（App Version `1.4.0`、2026-12-14に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `66efe548-34fa-4426-85eb-e6a3df34e692`〕。TestFlightでの確認は行わず〔利用者の判断〕、App Store審査へ提出済み〔2026-12-14、利用者の報告。審査の結果は未確認〕。直前のリモート番号は25）。1.3.3はビルド25（App Version `1.3.3`、2026-12-10に`eas build --local --profile production`で作成し、2026-12-11に`eas submit`でApp Store Connectへアップロード〔提出ID `0bd4ea92-c2f4-434e-8043-4d38701bd52c`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-12-11、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は24）。1.3.2はビルド24（公開済み。2026-12-11のApp Store Connectの表示が「配信準備完了」。App Version `1.3.2`、2026-10-30に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は23）。1.3.1はビルド23で公開済み（2026-10-30に利用者の報告で確認。ビルド23：App Version `1.3.1`、2026-10-29に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `34364134-8b47-45ae-9aed-140f68802931`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-29、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は22）。1.3.0はビルド22で公開済み（2026-10-29に確認、利用者の報告。ビルド22は2026-10-28に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `23d695ba-fb7b-4b59-9d57-050c333d42d6`。EAS側のキューで約20分待った〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-28、利用者の報告〕、公開された〔2026-10-29に確認、利用者の報告〕。`appVersionSource: remote`で自動採番、直前のリモート番号は21）。1.2.0はビルド21で公開済み（2026-10-18に作成・アップロード〔提出ID `50dfb682-10fb-458a-96a2-6de76ba6fb58`〕。TestFlightで確認済み、App Store審査へ提出済み、2026-10-20に公開済みを確認〔いずれも利用者の報告〕。直前のリモート番号は20）。1.1.1はビルド18で公開済み（ビルド17は2026-10-02に`eas build --local` → `eas submit`でTestFlightへアップロード）
+- ビルド: 1.4.1は未作成（直前のリモート番号は27で、次は`28`の見込み）。1.4.0は、下のビルド`26`が`ITMS-91064`でInvalid Binaryになったため、ビルド`27`に差し替えて審査を通過した（2026-12-15、要件定義書 v2.151〜v2.155）。ビルド`26`（App Version `1.4.0`、2026-12-14に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `66efe548-34fa-4426-85eb-e6a3df34e692`〕。TestFlightでの確認は行わず〔利用者の判断〕、App Store審査へ提出済み〔2026-12-14、利用者の報告。審査の結果は未確認〕。直前のリモート番号は25）。1.3.3はビルド25（App Version `1.3.3`、2026-12-10に`eas build --local --profile production`で作成し、2026-12-11に`eas submit`でApp Store Connectへアップロード〔提出ID `0bd4ea92-c2f4-434e-8043-4d38701bd52c`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-12-11、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は24）。1.3.2はビルド24（公開済み。2026-12-11のApp Store Connectの表示が「配信準備完了」。App Version `1.3.2`、2026-10-30に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は23）。1.3.1はビルド23で公開済み（2026-10-30に利用者の報告で確認。ビルド23：App Version `1.3.1`、2026-10-29に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `34364134-8b47-45ae-9aed-140f68802931`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-29、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は22）。1.3.0はビルド22で公開済み（2026-10-29に確認、利用者の報告。ビルド22は2026-10-28に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `23d695ba-fb7b-4b59-9d57-050c333d42d6`。EAS側のキューで約20分待った〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-28、利用者の報告〕、公開された〔2026-10-29に確認、利用者の報告〕。`appVersionSource: remote`で自動採番、直前のリモート番号は21）。1.2.0はビルド21で公開済み（2026-10-18に作成・アップロード〔提出ID `50dfb682-10fb-458a-96a2-6de76ba6fb58`〕。TestFlightで確認済み、App Store審査へ提出済み、2026-10-20に公開済みを確認〔いずれも利用者の報告〕。直前のリモート番号は20）。1.1.1はビルド18で公開済み（ビルド17は2026-10-02に`eas build --local` → `eas submit`でTestFlightへアップロード）
 - サインインが必要: いいえ
 - リリース方法: 自動リリース（1.3.3で確認、2026-12-11、利用者の報告。1.3.2以前の記録は「手動リリース」）
 - 価格: 無料（アプリ内課金あり: Pro月額購読）

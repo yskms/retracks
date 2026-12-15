@@ -2,9 +2,9 @@
 
 Play Consoleへ貼る順に並べてある。各ブロックの中身だけを、そのまま貼る。括弧内は字数と上限（2026-12-11時点。直したら数え直す）。
 
-## 1. リリースノート（1.4.0、versionCode 13）
+## 1. リリースノート（1.4.1、versionCode 14）
 
-リリースの作成画面の「リリースノート」欄。英語・日本語の2言語を、この形（言語タグ付き）で1回に貼る。タグの中は、日本語205字・英語383字（各言語の上限は500）。
+リリースの作成画面の「リリースノート」欄。英語・日本語の2言語を、この形（言語タグ付き）で1回に貼る。タグの中は、日本語237字・英語470字（各言語の上限は500）。
 
 ```text
 <en-US>
@@ -12,12 +12,14 @@ Play Consoleへ貼る順に並べてある。各ブロックの中身だけを�
 • Pro users are no longer shown the ad consent form, since Pro shows no ads
 • New "Recent" tab: songs you recently added, by artist and by day
 • Swipe a song in the play queue to the left to remove it from the queue (it is not deleted from your device)
+• Made the confirmation message for removing a song from the play queue easier to read
 </en-US>
 <ja-JP>
 ・広告が、同意や端末の広告設定に応じて、パーソナライズされる場合があるようになりました。どちらを選んでも、アプリはこれまでどおり使えます
 ・Proの利用者には、広告に関する同意の確認を表示しないようにしました
 ・「最近追加」タブを新設しました。端末に最近追加した曲が、アーティストごと・追加した日ごとに並びます
 ・再生キューの曲を左へスワイプして、キューから外せるようになりました（曲は端末から削除されません）
+・再生キューから外すときの確認メッセージを、読みやすくしました
 </ja-JP>
 ```
 
@@ -139,6 +141,12 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次�
 
 公開済みの版の文面は、掲載し直すことはない。次のリリースノートを書くときの参考に、方針と過去の文面を残す（原文は`git log`でも追える）。
 
+### 方針（1.4.1で採ったもの）
+
+日本語：1.4.1の中身は、再生キューから外すときの確認メッセージの文言（2行にし、「この」「は」を足した）だけ。1.4.0は公開から間もなく、更新していない利用者もいるので、1.4.0の4項目はそのまま残し、1行を足す（237文字、上限500）。足す行は、症状のある不具合ではないので「読みやすくしました」にとどめる。
+
+英語：Same approach: keep the four 1.4.0 items and add one line for the reworded confirmation message (470 characters; the limit is 500).
+
 ### 方針（1.4.0で採ったもの）
 
 日本語：新しい内容は、広告のパーソナライズ可と、Proの利用者に広告の同意確認を出さないこと（要件 v2.139・v2.141）の2行。1.3.3は公開から間もなく、更新していない利用者もいるので、1.3.3の目玉だった「最近追加」とキューのスワイプ削除は残し、残りの項目（メドレーOFF・「最初から」・軽微な不具合）は省いた。広告の行は、利用者の選択（同意・端末の広告設定）で変わること、どちらでもアプリが同じように使えることを書く。205文字、上限500。
@@ -231,6 +239,13 @@ versionCode 5（1.2.0）の公開から間もないので、更新前の利用�
 ・「この曲を最初から」ボタンを、メドレーOFFのときにも使えるようにしました
 ・再生に関する軽微な不具合を修正しました
 
+#### 1.4.0 リリースノート
+
+・広告が、同意や端末の広告設定に応じて、パーソナライズされる場合があるようになりました。どちらを選んでも、アプリはこれまでどおり使えます
+・Proの利用者には、広告に関する同意の確認を表示しないようにしました
+・「最近追加」タブを新設しました。端末に最近追加した曲が、アーティストごと・追加した日ごとに並びます
+・再生キューの曲を左へスワイプして、キューから外せるようになりました（曲は端末から削除されません）
+
 ### English（過去）
 
 #### Initial release notes
@@ -305,3 +320,10 @@ Same reason as the Japanese notes: 1.3.0 has just been published, so keep its th
 • Fixed Medley off cutting the current track short without a fade-out (it now takes effect from the next track)
 • "Play this track from the start" now works with Medley off too
 • Fixed minor playback issues
+
+#### 1.4.0 release notes
+
+• Ads may now be personalized, depending on your consent and your device's advertising settings. The app works the same either way
+• Pro users are no longer shown the ad consent form, since Pro shows no ads
+• New "Recent" tab: songs you recently added, by artist and by day
+• Swipe a song in the play queue to the left to remove it from the queue (it is not deleted from your device)
