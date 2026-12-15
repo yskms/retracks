@@ -4,21 +4,13 @@ Play Consoleへ貼る順に並べてある。各ブロックの中身だけを�
 
 ## 1. リリースノート（1.4.1、versionCode 14）
 
-リリースの作成画面の「リリースノート」欄。英語・日本語の2言語を、この形（言語タグ付き）で1回に貼る。タグの中は、日本語237字・英語470字（各言語の上限は500）。
+リリースの作成画面の「リリースノート」欄。英語・日本語の2言語を、この形（言語タグ付き）で1回に貼る。タグの中は、日本語31字・英語86字（各言語の上限は500）。
 
 ```text
 <en-US>
-• Ads may now be personalized, depending on your consent and your device's advertising settings. The app works the same either way
-• Pro users are no longer shown the ad consent form, since Pro shows no ads
-• New "Recent" tab: songs you recently added, by artist and by day
-• Swipe a song in the play queue to the left to remove it from the queue (it is not deleted from your device)
 • Made the confirmation message for removing a song from the play queue easier to read
 </en-US>
 <ja-JP>
-・広告が、同意や端末の広告設定に応じて、パーソナライズされる場合があるようになりました。どちらを選んでも、アプリはこれまでどおり使えます
-・Proの利用者には、広告に関する同意の確認を表示しないようにしました
-・「最近追加」タブを新設しました。端末に最近追加した曲が、アーティストごと・追加した日ごとに並びます
-・再生キューの曲を左へスワイプして、キューから外せるようになりました（曲は端末から削除されません）
 ・再生キューから外すときの確認メッセージを、読みやすくしました
 </ja-JP>
 ```
@@ -143,9 +135,11 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次�
 
 ### 方針（1.4.1で採ったもの）
 
-日本語：1.4.1の中身は、再生キューから外すときの確認メッセージの文言（2行にし、「この」「は」を足した）だけ。1.4.0は公開から間もなく、更新していない利用者もいるので、1.4.0の4項目はそのまま残し、1行を足す（237文字、上限500）。足す行は、症状のある不具合ではないので「読みやすくしました」にとどめる。
+**今回の版の内容だけを書く**（利用者の指示、2026-12-15：「リリースノートは今回だけの内容にしたい」。広告のパーソナライズなどは、インストールすれば分かり、アプリ内の案内も出るので、前の版の項目を残さない）。1.3.3までは、更新していない利用者にも前の版の変更が伝わるよう、前の版の項目を残していたが、1.4.1からはやめた。
 
-英語：Same approach: keep the four 1.4.0 items and add one line for the reworded confirmation message (470 characters; the limit is 500).
+日本語：1.4.1の中身は、再生キューから外すときの確認メッセージの文言（2行にし、「この」「は」を足した）だけ。症状のある不具合ではないので「読みやすくしました」にとどめる（31文字、上限500）。
+
+英語：Only this release: the reworded confirmation message (86 characters; the limit is 500).
 
 ### 方針（1.4.0で採ったもの）
 

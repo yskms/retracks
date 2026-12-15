@@ -84,12 +84,9 @@ Music is not included. You need compatible music available in your device’s me
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.4.1。660/4000）
+### このバージョンの最新情報（1.4.1。85/4000）
 
 ```text
-Ads may now be personalized. After you open the app, it asks whether it may track your activity across other companies' apps and websites (App Tracking Transparency). This is used only to show you more relevant ads, and the app works the same whether you allow it or not. Pro users, who see no ads, are not asked.
-Added a new "Recent" tab. Songs you recently added to your device's media library are listed by artist and by the day they were added.
-You can now swipe a song in the play queue to the left to remove it from the queue. The song is not deleted from your device.
 Made the confirmation message for removing a song from the play queue easier to read.
 ```
 
@@ -148,12 +145,9 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次�
 利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.4.1。324/4000）
+### このバージョンの最新情報（1.4.1。31/4000）
 
 ```text
-広告が、パーソナライズされる場合があるようになりました。アプリを開くと、他社のアプリやWebサイトをまたいだトラッキングの許可を求める確認（App Tracking Transparency）が表示されます。お客様に合った広告を表示するためだけに使い、許可しなくても、アプリはこれまでどおり使えます。広告が出ないProの利用者には、この確認は表示されません。
-新しいタブ「最近追加」を追加しました。端末のメディアライブラリに最近追加した曲が、アーティストごと・追加した日ごとに並びます。
-再生キューの曲を左へスワイプして、キューから外せるようになりました。曲は端末から削除されません。
 再生キューから外すときの確認メッセージを、読みやすくしました。
 ```
 
@@ -218,7 +212,7 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 
 ### 最新情報の書き方の方針（1.4.1）
 
-1.4.1の中身は、再生キューから外すときの確認メッセージの文言だけ。1.4.0は公開から間もなく、更新していない利用者もいるので、1.4.0の3項目（ATTの確認が出ること・「最近追加」・スワイプ削除）はそのまま残し、日英とも1行を足した。症状のある不具合ではないので「読みやすくしました」にとどめる。以下は、1.4.0で採った方針。
+**今回の版の内容だけを書く**（利用者の指示、2026-12-15：「リリースノートは今回だけの内容にしたい」。広告のパーソナライズやATTの確認は、インストールすれば分かり、アプリ内の案内も出るので、前の版の項目を残さない）。1.4.1の中身は、再生キューから外すときの確認メッセージの文言だけなので、日英とも1行にした。症状のある不具合ではないので「読みやすくしました」にとどめる。以下は、1.4.0で採った方針（前の版の項目を残していた。1.4.1で、やめた）。
 
 ### 最新情報の書き方の方針（1.4.0）
 
