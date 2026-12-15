@@ -31,12 +31,12 @@ RE:TR4CKS Local Music Player
 Choose where each song starts and how long it plays. Like a DJ set, offline.
 ```
 
-### 詳しい説明（2638/4000）
+### 詳しい説明（2627/4000）
 
 ```text
 Play your own music like a DJ set.
 
-RE:TR4CKS is a music player built around Medley playback. It moves from one track to the next on its own, playing each from a start point and for a duration you choose. There is no streaming: it plays the music stored on your device, offline.
+RE:TR4CKS is a music player built around Medley playback, playing each track from a start point and for a duration you choose. There is no streaming: it plays the music stored on your device, offline.
 
 Chain songs together and forgotten favorites come back into rotation. Each shuffle makes a different mix.
 
@@ -90,12 +90,12 @@ RE:TR4CKS Local Music Player
 好きな位置から好きな秒数だけ再生する「メドレー」で、DJのように曲を次々に。忘れていた曲に出会える。端末内の曲をオフライン再生。
 ```
 
-### 詳しい説明（1098/4000）
+### 詳しい説明（1106/4000）
 
 ```text
 クラブでDJがプレイするように、ライブラリの曲をメドレーで次々に。
 
-RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次の曲へ自動で進む「メドレー」機能を備えた音楽プレイヤーです。ストリーミングは使わず、端末内の曲をオフラインで再生します。次々と曲をつないでいくことで、忘れていた曲にも出会える、その日のミックスが生まれます。
+RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「メドレー」機能を備えた音楽プレイヤーです。ストリーミングは使わず、端末内の曲をオフラインで再生します。次々と曲をつないでいくことで、忘れていた曲にも出会える、その日のミックスが生まれます。
 
 昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
 

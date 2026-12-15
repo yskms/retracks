@@ -33,18 +33,18 @@ Non-Stop Medley of Your Music
 
 ## 2. 英語（U.S.）のバージョン情報
 
-### プロモーション用テキスト（169/170）
+### プロモーション用テキスト（134/170）
 
 ```text
-Choose where each song starts and how long it plays. RE:TR4CKS moves on automatically, like a DJ set. Rediscover forgotten favorites in your music library. No streaming.
+Choose where each song starts and how long it plays. Play your library like a DJ set and rediscover forgotten favorites. No streaming.
 ```
 
-### 概要（2732/4000）
+### 概要（2721/4000）
 
 ```text
 Play your own music like a DJ set.
 
-RE:TR4CKS is a music player built around Medley playback. It moves from one track to the next on its own, playing each from a start point and for a duration you choose. There is no streaming: it plays the music available in your device's media library, offline.
+RE:TR4CKS is a music player built around Medley playback, playing each track from a start point and for a duration you choose. There is no streaming: it plays the music available in your device's media library, offline.
 
 Chain songs together and forgotten favorites come back into rotation. Each shuffle makes a different mix.
 
@@ -106,12 +106,12 @@ offline,shuffle,mix,jukebox,library,album,artist,background,rediscover,audio,son
 好きな位置から好きな秒数だけ再生する「メドレー」で、クラブでDJがプレイするように曲を次々に。忘れていた曲に出会えるミックスが生まれます。
 ```
 
-### 概要（1200/4000）
+### 概要（1208/4000）
 
 ```text
 クラブでDJがプレイするように、ライブラリの曲をメドレーで次々に。
 
-RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生し、次の曲へ自動で進む「メドレー」機能を備えた音楽プレイヤーです。ストリーミングは使わず、端末のメディアライブラリの曲をオフラインで再生します。次々と曲をつないでいくことで、忘れていた曲にも出会える、その日のミックスが生まれます。
+RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「メドレー」機能を備えた音楽プレイヤーです。ストリーミングは使わず、端末のメディアライブラリの曲をオフラインで再生します。次々と曲をつないでいくことで、忘れていた曲にも出会える、その日のミックスが生まれます。
 
 昔よく聴いたアルバムの一曲、好きだったアーティストの隠れた曲、存在すら忘れていた曲。たくさんの音楽を持っていても、いつの間にか聴く曲はいつも同じになりがちです。
 
