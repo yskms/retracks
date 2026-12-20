@@ -269,6 +269,20 @@
 - タブバーのラベルは`numberOfLines={1}`・`adjustsFontSizeToFit`。外すと、5タブの360dp幅で「アーティスト」が折り返す。
 - 動作確認で日をまたいだ追加日が要るときは、`content update`が`date_added`を無視するので、端末の時計を動かしてスキャンする（13.9）。
 
+## イコライザー（Androidのみ。詳細は`docs/requirements.md` 10.6）
+
+- **設定（選んだプリセット）の正本はネイティブ側（`EqualizerStore`）。JSに保存を持たせず、JSから起動のたびに渡す形にしない。**
+  `PlaybackService.onCreate`が自分で読んで適用する。ウィジェットでJSなしにサービスだけが起きることがあり、JS経由だとその場合に効かない
+  （`rushOn`と同じ型の事故）。
+- **プリセットは、バンド番号でなく周波数の曲線（60Hz・230Hz・910Hz・3.6kHz・14kHz）で持ち、端末のバンドの中心周波数で補間して読み出す。**
+  番号で持つと、バンド数の違う端末で同じプリセットが別の音になる。ブーストは+4dBまで（標準の`Equalizer`にプリアンプが無い）。
+- **フラットのときは`Equalizer`を作らない（0dBで付けない）。セッション0（出力全体）には付けない。** 前者は、選ばない利用者の音の経路を
+  変えないため。後者は、ほかのアプリの音まで変わるため。
+- プリセットIDは`src/equalizer.ts`と`EqualizerPresets.ALL`（Kotlin）の2か所にある。ずれると、選んでもオフのままになる。
+- **iOSには無い**（AVPlayerにEQが無い）。JSは`Platform.OS === 'android'`のときだけネイティブを呼ぶ（iOSのモジュールに関数が無く、呼ぶと例外）。
+  ストアの説明・リリースノートには「Androidのみ」と書く。
+- 計算の検査は`android/`で`./gradlew :retracks-player:testDebugUnitTest`。
+
 ## iOSウィジェット（`'widget'`ディレクティブの制約）
 
 - `expo-widgets`の`createWidget()`に渡す、関数本体先頭に`'widget';`と書く関数は、

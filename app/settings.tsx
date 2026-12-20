@@ -19,6 +19,7 @@ import { colors } from '../src/theme';
 import { PRIVACY_POLICY_URL } from '../src/legalUrls';
 import { isAdPrivacyOptionsRequired, showAdPrivacyOptions } from '../src/adInit';
 import { getIsPro, onProStatusChange } from '../src/purchases';
+import { EQUALIZER_LABEL_KEY, EQUALIZER_PRESET_IDS, useEqualizer } from '../src/equalizer';
 
 const LANGUAGE_LABEL_KEY = {
   auto: 'settings.languageAuto',
@@ -51,6 +52,9 @@ export default function SettingsScreen() {
   } = useSettings();
 
   const visibleTabCount = tabs.filter((tab) => tab.visible).length;
+
+  // Android のみ（iOS・標準のイコライザーが無い端末では available が false で、カードごと出さない）
+  const equalizer = useEqualizer();
 
   // 同意設定（撤回・変更）の導線は、EEA/UK/スイス等の対象地域のユーザーにのみ出す
   const [adPrivacyOptionsRequired, setAdPrivacyOptionsRequired] = useState(false);
@@ -185,6 +189,30 @@ export default function SettingsScreen() {
             <Text style={styles.rowHint}>{t('settings.languageWidgetHint')}</Text>
           )}
         </View>
+
+        {equalizer.available && (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>{t('settings.soundSectionTitle')}</Text>
+            {EQUALIZER_PRESET_IDS.map((id) => {
+              const selected = equalizer.preset === id;
+              return (
+                <Pressable
+                  key={id}
+                  style={styles.row}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected }}
+                  onPress={() => equalizer.setPreset(id)}
+                >
+                  <Text style={[styles.rowLabel, styles.rowText, selected && styles.rowLabelSelected]}>
+                    {t(EQUALIZER_LABEL_KEY[id])}
+                  </Text>
+                  {selected && <Ionicons name="checkmark" size={18} color={colors.accent} />}
+                </Pressable>
+              );
+            })}
+            <Text style={styles.rowHint}>{t('settings.equalizerHint')}</Text>
+          </View>
+        )}
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>{t('settings.filterSectionTitle')}</Text>
@@ -389,6 +417,7 @@ const styles = StyleSheet.create({
   chevron: { color: colors.textDim, fontSize: 20 },
   rowText: { flex: 1, gap: 2 },
   rowLabel: { color: colors.text, fontSize: 14 },
+  rowLabelSelected: { color: colors.accent, fontWeight: '600' },
   rowHint: { color: colors.textDim, fontSize: 12 },
   segmented: { flexDirection: 'row', gap: 8 },
   segment: {

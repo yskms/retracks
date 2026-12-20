@@ -333,6 +333,10 @@ class PlaybackService : MediaSessionService() {
   var segmentController: SegmentController? = null
     private set
 
+  /** イコライザー。選んだプリセットはここで自分で読む（JS が起きていなくても効かせる）。 */
+  var equalizer: EqualizerController? = null
+    private set
+
   override fun onCreate() {
     super.onCreate()
 
@@ -349,6 +353,11 @@ class PlaybackService : MediaSessionService() {
       .build()
 
     segmentController = SegmentController(player).apply { attach() }
+    // 曲を鳴らし始める前に決める（復元の再生より後だと、最初の曲だけ効かない）
+    equalizer = EqualizerController(player).apply {
+      attach()
+      apply(EqualizerStore.load(this@PlaybackService))
+    }
     player.addListener(widgetListener)
 
     // リピートは前回の設定を引き継ぐ。保存が無ければ全曲リピート。
@@ -459,6 +468,8 @@ class PlaybackService : MediaSessionService() {
     mediaSession?.player?.removeListener(skipUnplayableListener)
     segmentController?.detach()
     segmentController = null
+    equalizer?.detach()
+    equalizer = null
     mediaSession?.run {
       player.release()
       release()

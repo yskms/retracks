@@ -63,6 +63,16 @@ declare class RetracksPlayerModule extends NativeModule<RetracksPlayerEvents> {
   getExitReasons(): Promise<
     { timestamp: number; reason: string; description: string; importance: number }[]
   >;
+  /**
+   * イコライザーの設定（**Android のみ**。iOS には実装が無く、呼ぶと例外になる）。
+   *
+   * 設定の正本はネイティブ側（→ EqualizerController.kt）。サービスが起動時に自分で読むので、
+   * アプリを開いていないとき（ウィジェットから再生を始めたとき）も効く。JS は保存しない。
+   * preset はいま選んでいるプリセットのID。available は、この端末に標準の Equalizer があるか。
+   */
+  getEqualizer(): { preset: string; available: boolean };
+  /** プリセットを保存し、再生中なら今すぐ効かせる。戻り値は実際に保存したID（知らないIDは 'flat'）。 */
+  setEqualizerPreset(id: string): string;
   /** いまの曲を区間を外して最初から通しで再生する。次の曲からは元に戻る。 */
   playCurrentFromStart(): void;
   play(): void;

@@ -31,4 +31,7 @@ dependencies {
   implementation "androidx.media3:media3-exoplayer:$media3Version"
   implementation "androidx.media3:media3-session:$media3Version"
   implementation "androidx.media3:media3-common:$media3Version"
+
+  // イコライザーのプリセットの計算の単体テスト（src/test）。リリースビルドには入らない
+  testImplementation "junit:junit:4.13.2"
 }

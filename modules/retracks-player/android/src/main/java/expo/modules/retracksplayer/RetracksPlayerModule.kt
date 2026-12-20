@@ -643,6 +643,34 @@ class RetracksPlayerModule : Module() {
     }
 
     /**
+     * イコライザーの設定（Android のみ）。
+     *
+     * **設定の正本はネイティブ側**（`EqualizerStore`）。サービスは起動時に自分で読むので、
+     * JS が起きていない（ウィジェットから起こした）ときも効く。JS は選んだIDを渡すだけで、
+     * 自分では保存しない。
+     *
+     * preset: いま選んでいるプリセットのID。available: この端末に標準のEqualizerがあるか。
+     */
+    Function("getEqualizer") {
+      val context = appContext.reactContext
+      mapOf(
+        "preset" to (context?.let { EqualizerStore.load(it).id } ?: EqualizerPresets.FLAT.id),
+        "available" to EqualizerController.isAvailable()
+      )
+    }
+
+    /**
+     * プリセットを保存し、サービスが動いていれば今すぐ効かせる（次の曲を待たない）。
+     * 知らないIDはフラット（無効）になる。戻り値は、実際に保存したID。
+     */
+    Function("setEqualizerPreset") { id: String ->
+      val preset = EqualizerPresets.find(id)
+      appContext.reactContext?.let { EqualizerStore.save(it, preset) }
+      onMain { PlaybackService.instance?.equalizer?.apply(preset) }
+      preset.id
+    }
+
+    /**
      * アプリのプロセスが前回どう終わったかの履歴。
      *
      * 再生が勝手に止まる、ウィジェットの表示が消える、といった症状は
