@@ -111,6 +111,7 @@ class RetracksPlayerModule : Module() {
     "durationMs" to 0.0,
     "queueSize" to 0,
     "repeatMode" to 2,
+    "ended" to false,
     "fullPlayback" to false
   )
 
@@ -388,6 +389,9 @@ class RetracksPlayerModule : Module() {
         "durationMs" to (p.duration.takeIf { it > 0 }?.toDouble() ?: 0.0),
         "queueSize" to p.mediaItemCount,
         "repeatMode" to p.repeatMode,
+        // リピートOFFで最後の曲まで鳴り終えている（STATE_ENDED）。JS が動いていない間に鳴り終えたとき、
+        // 起動時の復元がこれを見て、onQueueEnd と同じ巻き戻しをする（→ src/playback.tsx）
+        "ended" to (p.playbackState == Player.STATE_ENDED && p.mediaItemCount > 0),
         // これはコントローラではなくサービスしか知らない
         "fullPlayback" to (PlaybackService.instance?.isFullPlayback() ?: false)
       )
@@ -451,7 +455,15 @@ class RetracksPlayerModule : Module() {
         player.playbackState == Player.STATE_ENDED &&
         player.mediaItemCount > 0
       ) {
-        sendEvent("onQueueEnd", mapOf("index" to player.currentMediaItemIndex))
+        sendEvent(
+          "onQueueEnd",
+          mapOf(
+            "index" to player.currentMediaItemIndex,
+            // 最後の曲のID。JS は、いま持っているキューの最後の曲と合うときだけ処理する
+            // （イベントが届く前にキューが入れ替わっていたら、新しいキューを止めない）
+            "id" to (player.currentMediaItem?.mediaId ?: "")
+          )
+        )
       }
     }
 

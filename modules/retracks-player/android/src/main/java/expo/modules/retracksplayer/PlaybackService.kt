@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -17,6 +18,7 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import androidx.media3.session.SessionResult
 
 /**
  * 再生を担うフォアグラウンドサービス。
@@ -33,6 +35,8 @@ import androidx.media3.session.MediaSessionService
 class PlaybackService : MediaSessionService() {
 
   companion object {
+    private const val TAG = "RetracksPlayback"
+
     /** ウィジェットから起こされたときに、復元後すぐ再生するかどうか。 */
     const val EXTRA_PLAY_ON_START = "expo.modules.retracksplayer.PLAY_ON_START"
 
@@ -73,6 +77,40 @@ class PlaybackService : MediaSessionService() {
     override fun onRepeatModeChanged(repeatMode: Int) {
       RetracksWidgetProvider.updateAll(this@PlaybackService)
       saveState()
+    }
+
+    /**
+     * 再生が始まる意図（playWhenReady が true になった）の出所を残す。バックグラウンドで聴き終えた後、
+     * 開き直すと勝手に再生が始まったことが1回あり、原因が分からなかった（docs/requirements.md v2.166）。
+     * 次に起きたとき、reason（Player.PLAY_WHEN_READY_CHANGE_REASON_*）と、下の
+     * [sessionCallback] が出す要求元のパッケージで絞る。`adb logcat -s RetracksPlayback`
+     */
+    override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+      if (!playWhenReady) return
+      val player = mediaSession?.player ?: return
+      Log.i(
+        TAG,
+        "playWhenReady=true reason=$reason state=${player.playbackState} " +
+          "index=${player.currentMediaItemIndex}/${player.mediaItemCount} pos=${player.currentPosition}"
+      )
+    }
+  }
+
+  /** 再生・一時停止の要求元（コントローラのパッケージ名）を残す。理由は [widgetListener] の onPlayWhenReadyChanged。 */
+  private val sessionCallback = object : MediaSession.Callback {
+    override fun onPlayerCommandRequest(
+      session: MediaSession,
+      controller: MediaSession.ControllerInfo,
+      playerCommand: Int
+    ): Int {
+      if (playerCommand == Player.COMMAND_PLAY_PAUSE) {
+        Log.i(
+          TAG,
+          "play/pause requested by ${controller.packageName} uid=${controller.uid} " +
+            "playWhenReady=${session.player.playWhenReady} state=${session.player.playbackState}"
+        )
+      }
+      return SessionResult.RESULT_SUCCESS
     }
   }
 
@@ -380,6 +418,7 @@ class PlaybackService : MediaSessionService() {
       }
 
     mediaSession = MediaSession.Builder(this, player)
+      .setCallback(sessionCallback)
       .apply { sessionActivity?.let { setSessionActivity(it) } }
       .build()
 

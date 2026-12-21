@@ -263,7 +263,9 @@ public final class RetracksPlayerModule: Module {
         queue: .main
       ) { [weak self] notification in
         guard let self, notification.object as? AVPlayerItem === self.player.currentItem else { return }
-        self.finishedCurrent()
+        // 読み込みに失敗した曲は、聴き終えたのではない。最後の曲なら止まるだけで、保存は戻さない
+        // （Android も、再生エラーは STATE_ENDED でなく IDLE になり、onQueueEnd を送らない）
+        self.finishedCurrent(failed: true)
       }
     }
     if interruptionObserver == nil {
@@ -392,7 +394,7 @@ public final class RetracksPlayerModule: Module {
     }
   }
 
-  private func finishedCurrent() {
+  private func finishedCurrent(failed: Bool = false) {
     if repeatMode == 1 {
       loadCurrent(autoplay: true)
     } else if index + 1 < tracks.count {
@@ -409,7 +411,9 @@ public final class RetracksPlayerModule: Module {
       playbackChanged()
       // リピートOFFでキューの最後の曲まで鳴り終えた。JS はこれを受けて、保存している続きの位置を
       // 先頭へ戻す（Android の STATE_ENDED と同じ。→ src/playback.tsx の onQueueEnd）
-      if !tracks.isEmpty { sendEvent("onQueueEnd", ["index": index]) }
+      if !failed, tracks.indices.contains(index) {
+        sendEvent("onQueueEnd", ["index": index, "id": tracks[index].id])
+      }
     }
   }
 

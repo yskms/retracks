@@ -55,6 +55,11 @@ export type PlayerStatus = {
   queueSize: number;
   /** Player.REPEAT_MODE_* と同じ値。RepeatMode を参照。 */
   repeatMode: number;
+  /**
+   * リピートOFFで最後の曲まで鳴り終えて止まっているか（Android の STATE_ENDED）。iOS は常に省く。
+   * JS が動いていない間に鳴り終えたとき、起動時の復元が onQueueEnd と同じ処理をするために使う。
+   */
+  ended?: boolean;
   /** いまの曲が「通しで再生」に切り替わっているか。 */
   fullPlayback: boolean;
 };
@@ -82,7 +87,7 @@ export type RetracksPlayerEvents = {
    * リピートONの1巡の切れ目では送らない（その場合は onTrackChange で先頭へ戻る）。
    * JS は、保存している続きの位置を先頭へ戻す（→ src/playback.tsx）。
    */
-  onQueueEnd: (event: { index: number }) => void;
+  onQueueEnd: (event: { index: number; id: string }) => void;
   /**
    * 区間が切り替わったときの通知。
    * 切り出し自体は ExoPlayer が行うため、実経過時間と期待値の差で精度を測る。

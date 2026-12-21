@@ -47,6 +47,7 @@
     "check:i18n": "tsx tools/check-i18n-keys.ts",
     "check:keep-playing": "tsx tools/check-keep-playing.ts",
     "check:privacy-manifests": "tsx tools/check-privacy-manifests.ts",
+    "check:queue-end": "tsx tools/check-queue-end.ts",
     "check:queue-removal": "tsx tools/check-queue-removal.ts",
     "check:recent-groups": "tsx tools/check-recent-groups.ts"
   },
