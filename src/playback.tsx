@@ -1622,12 +1622,18 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   // ことがあり、そのとき空の順列を保存して、キューを空にしてしまう。設定（短い曲・音楽以外・フォルダの
   // 除外）の読み込み前も、除外したはずの曲が次の巡に入るので、読み込みを待つ。
   // 予約してから実行までの間に別のキューが始まっていたら（キューの世代が進んでいたら）捨てる。
+  // 同じキューのまま、通知やウィジェットの再生ボタンで鳴り直していた（ENDED を抜けていた）ときも捨てる
+  // （世代は進まないので、世代だけでは見分けられない。通すと、鳴っている曲を止めて先頭へ積み直す）。
   useEffect(() => {
     if (!endedRewindRequest || !appSettingsReady) return;
     setEndedRewindRequest(null);
     if (queueEpochRef.current !== endedRewindRequest.epoch) return;
+    if (RetracksPlayer.getStatus().ended !== true) {
+      addLog('予約した巻き戻しを見送った（鳴り終えた状態ではなくなっていた）');
+      return;
+    }
     rewindAfterQueueEnd(endedRewindRequest.index, null);
-  }, [endedRewindRequest, appSettingsReady, rewindAfterQueueEnd]);
+  }, [endedRewindRequest, appSettingsReady, rewindAfterQueueEnd, addLog]);
 
   // status は含めない（250msごとに新しいオブジェクトになるため。
   // → usePlaybackStatus()）。toggle はネイティブ側で現在の Player 状態を
