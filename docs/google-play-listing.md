@@ -33,7 +33,7 @@ RE:TR4CKS Local Music Player
 Choose where each song starts and how long it plays. Like a DJ set, offline.
 ```
 
-### 詳しい説明（2627/4000）
+### 詳しい説明（2709/4000）
 
 ```text
 Play your own music like a DJ set.
@@ -63,6 +63,7 @@ Key features
 • Switch between normal and Medley playback
 • Browse and search by song, artist, and album
 • Sorting and filters for short tracks, non-music audio, and selected folders
+• Equalizer presets in Settings (bass boost, treble boost, vocal boost, and more)
 • Background playback and controls from notifications, the lock screen, and headsets
 • Home-screen widget with play/pause, skip, and repeat controls
 • Japanese and English interface
@@ -92,7 +93,7 @@ RE:TR4CKS Local Music Player
 好きな位置から好きな秒数だけ再生する「メドレー」で、DJのように曲を次々に。忘れていた曲に出会える。端末内の曲をオフライン再生。
 ```
 
-### 詳しい説明（1106/4000）
+### 詳しい説明（1140/4000）
 
 ```text
 クラブでDJがプレイするように、ライブラリの曲をメドレーで次々に。
@@ -116,6 +117,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 ・通常再生とメドレー再生の切り替え
 ・楽曲、アーティスト、アルバムから検索・再生
 ・並べ替え、短い曲や音楽以外のファイル、指定フォルダの除外
+・設定でイコライザーのプリセット（低音・高音・ボーカルなど）を選択
 ・バックグラウンド再生、通知、ロック画面、イヤホン操作
 ・再生/一時停止・前後の曲・リピート操作ができるホーム画面ウィジェット
 ・日本語／英語表示
@@ -137,7 +139,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 
 ### 方針（1.5.0で採ったもの）
 
-1.4.1と同じく、**今回の版の内容だけを書く**。中身は、イコライザー（設定の「音質」。Androidのみの機能）と、リピートOFFで最後まで再生し終えたあとの続きの保存を先頭へ戻す修正（要件 v2.166〜v2.169）の2行。Playの掲載文はAndroid版のものなので、イコライザーの行に「Androidのみ」とは書かない（iOSの掲載文には、イコライザーを入れない）。修正の行は、症状（同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる）で書く。日本語114文字・英語252文字（上限500）。
+1.4.1と同じく、**今回の版の内容だけを書く**。中身は、イコライザー（設定の「音質」。Androidのみの機能）と、リピートOFFで最後まで再生し終えたあとの続きの保存を先頭へ戻す修正（要件 v2.166〜v2.169）の2行。Playの掲載文はAndroid版のものなので、イコライザーの行に「Androidのみ」とは書かない（「Androidのみ」と書くのはWebサイトだけ。利用者の指示、2026-12-21。iOSの掲載文には、イコライザーを入れない）。詳しい説明の「主な機能」にも、イコライザーの1行を足した（利用者の指示「せっかく機能追加したのだから詳しい説明文には乗せるべき」）。修正の行は、症状（同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる）で書く。日本語114文字・英語252文字（上限500）。
 
 ### 方針（1.4.1で採ったもの）
 
