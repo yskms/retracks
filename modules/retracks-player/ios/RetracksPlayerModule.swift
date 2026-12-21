@@ -70,7 +70,7 @@ public final class RetracksPlayerModule: Module {
 
   public func definition() -> ModuleDefinition {
     Name("RetracksPlayer")
-    Events("onTrackChange", "onPlaybackStateChange", "onSegmentCut", "onRepeatModeChange")
+    Events("onTrackChange", "onPlaybackStateChange", "onSegmentCut", "onRepeatModeChange", "onQueueEnd")
 
     AsyncFunction("requestNotificationPermissionAsync") { () -> [String: Any] in
       // iOSのロック画面メディア操作に通知権限は不要。
@@ -407,6 +407,9 @@ public final class RetracksPlayerModule: Module {
       player.pause()
       player.volume = 1
       playbackChanged()
+      // リピートOFFでキューの最後の曲まで鳴り終えた。JS はこれを受けて、保存している続きの位置を
+      // 先頭へ戻す（Android の STATE_ENDED と同じ。→ src/playback.tsx の onQueueEnd）
+      if !tracks.isEmpty { sendEvent("onQueueEnd", ["index": index]) }
     }
   }
 

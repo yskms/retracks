@@ -78,6 +78,12 @@ export type RetracksPlayerEvents = {
    */
   onRepeatModeChange: (event: { repeatMode: number }) => void;
   /**
+   * リピートOFFで、キューの最後の曲まで鳴り終えて止まったときの通知（曲が1つも無いキューでは送らない）。
+   * リピートONの1巡の切れ目では送らない（その場合は onTrackChange で先頭へ戻る）。
+   * JS は、保存している続きの位置を先頭へ戻す（→ src/playback.tsx）。
+   */
+  onQueueEnd: (event: { index: number }) => void;
+  /**
    * 区間が切り替わったときの通知。
    * 切り出し自体は ExoPlayer が行うため、実経過時間と期待値の差で精度を測る。
    */

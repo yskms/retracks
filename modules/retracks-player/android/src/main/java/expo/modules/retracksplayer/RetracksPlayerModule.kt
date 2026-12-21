@@ -442,6 +442,17 @@ class RetracksPlayerModule : Module() {
           )
         )
       }
+
+      // リピートOFFでキューの最後の曲まで鳴り終えた（STATE_ENDED）。JS はこれを受けて、保存している
+      // 続きの位置を先頭へ戻す（→ src/playback.tsx の onQueueEnd）。曲が1つも無いキューも
+      // ENDED になるので、空でないときだけ送る。リピートONの1巡の切れ目は ENDED にならない
+      if (
+        events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED) &&
+        player.playbackState == Player.STATE_ENDED &&
+        player.mediaItemCount > 0
+      ) {
+        sendEvent("onQueueEnd", mapOf("index" to player.currentMediaItemIndex))
+      }
     }
 
     override fun onRepeatModeChanged(repeatMode: Int) {
@@ -459,7 +470,7 @@ class RetracksPlayerModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("RetracksPlayer")
 
-    Events("onTrackChange", "onPlaybackStateChange", "onSegmentCut", "onRepeatModeChange")
+    Events("onTrackChange", "onPlaybackStateChange", "onSegmentCut", "onRepeatModeChange", "onQueueEnd")
 
     /**
      * 通知の権限をリクエストする（Android 13 以降のみ実在する権限）。
