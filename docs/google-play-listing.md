@@ -2,16 +2,18 @@
 
 Play Consoleへ貼る順に並べてある。各ブロックの中身だけを、そのまま貼る。括弧内は字数と上限（2026-12-11時点。直したら数え直す）。
 
-## 1. リリースノート（1.4.1、versionCode 14）
+## 1. リリースノート（1.5.0、versionCode 15）
 
-リリースの作成画面の「リリースノート」欄。英語・日本語の2言語を、この形（言語タグ付き）で1回に貼る。タグの中は、日本語31字・英語86字（各言語の上限は500）。
+リリースの作成画面の「リリースノート」欄。英語・日本語の2言語を、この形（言語タグ付き）で1回に貼る。タグの中は、日本語114字・英語252字（各言語の上限は500）。
 
 ```text
 <en-US>
-• Made the confirmation message for removing a song from the play queue easier to read
+• Added an equalizer under "Sound" in Settings (choose from presets such as bass boost, treble boost, and vocal boost)
+• Fixed an issue where, with repeat off, playing the same artist or list again after it had finished stopped after just the last song
 </en-US>
 <ja-JP>
-・再生キューから外すときの確認メッセージを、読みやすくしました
+・設定の「音質」に、イコライザーを追加しました（低音・高音・ボーカルなどのプリセットから選べます）
+・リピートOFFで最後まで再生し終えたあと、同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる不具合を修正しました
 </ja-JP>
 ```
 
@@ -133,6 +135,10 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 
 公開済みの版の文面は、掲載し直すことはない。次のリリースノートを書くときの参考に、方針と過去の文面を残す（原文は`git log`でも追える）。
 
+### 方針（1.5.0で採ったもの）
+
+1.4.1と同じく、**今回の版の内容だけを書く**。中身は、イコライザー（設定の「音質」。Androidのみの機能）と、リピートOFFで最後まで再生し終えたあとの続きの保存を先頭へ戻す修正（要件 v2.166〜v2.169）の2行。Playの掲載文はAndroid版のものなので、イコライザーの行に「Androidのみ」とは書かない（iOSの掲載文には、イコライザーを入れない）。修正の行は、症状（同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる）で書く。日本語114文字・英語252文字（上限500）。
+
 ### 方針（1.4.1で採ったもの）
 
 **今回の版の内容だけを書く**（利用者の指示、2026-12-15：「リリースノートは今回だけの内容にしたい」。広告のパーソナライズなどは、インストールすれば分かり、アプリ内の案内も出るので、前の版の項目を残さない）。1.3.3までは、更新していない利用者にも前の版の変更が伝わるよう、前の版の項目を残していたが、1.4.1からはやめた。
@@ -240,6 +246,10 @@ versionCode 5（1.2.0）の公開から間もないので、更新前の利用�
 ・「最近追加」タブを新設しました。端末に最近追加した曲が、アーティストごと・追加した日ごとに並びます
 ・再生キューの曲を左へスワイプして、キューから外せるようになりました（曲は端末から削除されません）
 
+#### 1.4.1 リリースノート
+
+・再生キューから外すときの確認メッセージを、読みやすくしました
+
 ### English（過去）
 
 #### Initial release notes
@@ -321,3 +331,7 @@ Same reason as the Japanese notes: 1.3.0 has just been published, so keep its th
 • Pro users are no longer shown the ad consent form, since Pro shows no ads
 • New "Recent" tab: songs you recently added, by artist and by day
 • Swipe a song in the play queue to the left to remove it from the queue (it is not deleted from your device)
+
+#### 1.4.1 release notes
+
+• Made the confirmation message for removing a song from the play queue easier to read

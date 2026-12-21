@@ -84,10 +84,10 @@ Music is not included. You need compatible music available in your device’s me
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.4.1。85/4000）
+### このバージョンの最新情報（1.5.0。132/4000）
 
 ```text
-Made the confirmation message for removing a song from the play queue easier to read.
+Fixed an issue where, with repeat off, playing the same artist or list again after it had finished stopped after just the last song.
 ```
 
 ### キーワード（100/100）
@@ -145,10 +145,10 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.4.1。31/4000）
+### このバージョンの最新情報（1.5.0。64/4000）
 
 ```text
-再生キューから外すときの確認メッセージを、読みやすくしました。
+リピートOFFで最後まで再生し終えたあと、同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる不具合を修正しました。
 ```
 
 ### キーワード（94/100）
@@ -210,6 +210,10 @@ Photo Library APIs are referenced by an included image-processing library. RE:TR
 
 RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画面ウィジェット（表示専用）を追加。1.1.1でAdMobバナー広告とRevenueCatによるPro月額購読（広告非表示）を追加。通知操作、指定フォルダ除外はAndroid限定の機能のため、引き続き掲載文へ含めない。
 
+### 最新情報の書き方の方針（1.5.0）
+
+1.4.1と同じく、**今回の版の内容だけを書く**。1.5.0のiOSに入る利用者向けの変更は、リピートOFFで最後まで再生し終えたあとの続きの保存を先頭へ戻す修正（要件 v2.166〜v2.169）だけなので、日英とも1行にした。**イコライザーはAndroidだけの機能なので、iOSの掲載文に入れない**。症状（同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる）で書く。
+
 ### 最新情報の書き方の方針（1.4.1）
 
 **今回の版の内容だけを書く**（利用者の指示、2026-12-15：「リリースノートは今回だけの内容にしたい」。広告のパーソナライズやATTの確認は、インストールすれば分かり、アプリ内の案内も出るので、前の版の項目を残さない）。1.4.1の中身は、再生キューから外すときの確認メッセージの文言だけなので、日英とも1行にした。症状のある不具合ではないので「読みやすくしました」にとどめる。以下は、1.4.0で採った方針（前の版の項目を残していた。1.4.1で、やめた）。
@@ -226,9 +230,9 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 - サポートURL: `https://yskms.github.io/retracks/`
 - マーケティングURL: `https://yskms.github.io/retracks/`
 - プライバシーポリシーURL（英語・日本語共通）: `https://yskms.github.io/retracks/privacy-policy.html`
-- バージョン: `1.4.1`（`app.json`は1.4.1。ビルド28を作成し、App Store Connectへアップロードして、審査へ提出済み〔2026-12-15、利用者の報告。審査の結果は未確認〕）。1.4.0は、ビルド27で審査を通過した（2026-12-15、利用者の報告と、Appleのメール。要件定義書 v2.155）
+- バージョン: `1.5.0`（`app.json`は1.5.0。未ビルド）。1.4.1は、ビルド28で審査を通過して公開済み（2026-12-20、利用者の報告。要件定義書 v2.163）。1.4.0は、ビルド27で審査を通過した（2026-12-15、利用者の報告と、Appleのメール。要件定義書 v2.155）
 - 著作権: `2026 yskms`
-- ビルド: 1.4.1はビルド`28`（App Version `1.4.1`、2026-12-15に`eas build --local --profile production`で作成し、検査済み。`build-output/retracks-1.4.1-b28.ipa`。同日`eas submit`でApp Store Connectへアップロード〔提出ID `fbee6f3c-d39b-426b-8a31-20cd2ed2fe99`。Apple側の処理の完了は未確認〕。直前のリモート番号は27）。1.4.0は、下のビルド`26`が`ITMS-91064`でInvalid Binaryになったため、ビルド`27`に差し替えて審査を通過した（2026-12-15、要件定義書 v2.151〜v2.155）。ビルド`26`（App Version `1.4.0`、2026-12-14に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `66efe548-34fa-4426-85eb-e6a3df34e692`〕。TestFlightでの確認は行わず〔利用者の判断〕、App Store審査へ提出済み〔2026-12-14、利用者の報告。審査の結果は未確認〕。直前のリモート番号は25）。1.3.3はビルド25（App Version `1.3.3`、2026-12-10に`eas build --local --profile production`で作成し、2026-12-11に`eas submit`でApp Store Connectへアップロード〔提出ID `0bd4ea92-c2f4-434e-8043-4d38701bd52c`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-12-11、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は24）。1.3.2はビルド24（公開済み。2026-12-11のApp Store Connectの表示が「配信準備完了」。App Version `1.3.2`、2026-10-30に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は23）。1.3.1はビルド23で公開済み（2026-10-30に利用者の報告で確認。ビルド23：App Version `1.3.1`、2026-10-29に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `34364134-8b47-45ae-9aed-140f68802931`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-29、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は22）。1.3.0はビルド22で公開済み（2026-10-29に確認、利用者の報告。ビルド22は2026-10-28に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `23d695ba-fb7b-4b59-9d57-050c333d42d6`。EAS側のキューで約20分待った〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-28、利用者の報告〕、公開された〔2026-10-29に確認、利用者の報告〕。`appVersionSource: remote`で自動採番、直前のリモート番号は21）。1.2.0はビルド21で公開済み（2026-10-18に作成・アップロード〔提出ID `50dfb682-10fb-458a-96a2-6de76ba6fb58`〕。TestFlightで確認済み、App Store審査へ提出済み、2026-10-20に公開済みを確認〔いずれも利用者の報告〕。直前のリモート番号は20）。1.1.1はビルド18で公開済み（ビルド17は2026-10-02に`eas build --local` → `eas submit`でTestFlightへアップロード）
+- ビルド: 1.5.0は未ビルド（次のビルド番号は29の見込み）。1.4.1はビルド`28`（公開済み。App Version `1.4.1`、2026-12-15に`eas build --local --profile production`で作成し、検査済み。`build-output/retracks-1.4.1-b28.ipa`。同日`eas submit`でApp Store Connectへアップロード〔提出ID `fbee6f3c-d39b-426b-8a31-20cd2ed2fe99`。Apple側の処理の完了は未確認〕。直前のリモート番号は27）。1.4.0は、下のビルド`26`が`ITMS-91064`でInvalid Binaryになったため、ビルド`27`に差し替えて審査を通過した（2026-12-15、要件定義書 v2.151〜v2.155）。ビルド`26`（App Version `1.4.0`、2026-12-14に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `66efe548-34fa-4426-85eb-e6a3df34e692`〕。TestFlightでの確認は行わず〔利用者の判断〕、App Store審査へ提出済み〔2026-12-14、利用者の報告。審査の結果は未確認〕。直前のリモート番号は25）。1.3.3はビルド25（App Version `1.3.3`、2026-12-10に`eas build --local --profile production`で作成し、2026-12-11に`eas submit`でApp Store Connectへアップロード〔提出ID `0bd4ea92-c2f4-434e-8043-4d38701bd52c`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-12-11、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は24）。1.3.2はビルド24（公開済み。2026-12-11のApp Store Connectの表示が「配信準備完了」。App Version `1.3.2`、2026-10-30に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は23）。1.3.1はビルド23で公開済み（2026-10-30に利用者の報告で確認。ビルド23：App Version `1.3.1`、2026-10-29に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `34364134-8b47-45ae-9aed-140f68802931`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-29、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は22）。1.3.0はビルド22で公開済み（2026-10-29に確認、利用者の報告。ビルド22は2026-10-28に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `23d695ba-fb7b-4b59-9d57-050c333d42d6`。EAS側のキューで約20分待った〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-28、利用者の報告〕、公開された〔2026-10-29に確認、利用者の報告〕。`appVersionSource: remote`で自動採番、直前のリモート番号は21）。1.2.0はビルド21で公開済み（2026-10-18に作成・アップロード〔提出ID `50dfb682-10fb-458a-96a2-6de76ba6fb58`〕。TestFlightで確認済み、App Store審査へ提出済み、2026-10-20に公開済みを確認〔いずれも利用者の報告〕。直前のリモート番号は20）。1.1.1はビルド18で公開済み（ビルド17は2026-10-02に`eas build --local` → `eas submit`でTestFlightへアップロード）
 - サインインが必要: いいえ
 - リリース方法: 自動リリース（1.3.3で確認、2026-12-11、利用者の報告。1.3.2以前の記録は「手動リリース」）
 - 価格: 無料（アプリ内課金あり: Pro月額購読）
@@ -293,6 +297,10 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 
 ### 過去の最新情報（英語）
 
+#### 1.4.1（ビルド28。公開済み）
+
+Made the confirmation message for removing a song from the play queue easier to read.
+
 #### 1.3.2（ビルド24。公開済み）
 
 1.3.2。1.3.1も公開済みだが、更新を遅らせている利用者にも1.3.0の変更が伝わるよう、1.3.0の2項目を残し、1.3.1の巻き戻りの修正は「軽微な不具合」にまとめた。**iOSには、メドレーOFFで鳴っている曲が切れる不具合は無かったはず**（コードを読んだ限り：`activeSegment`が曲ごとに決まり、OFFにしても鳴っている曲は区間のままフェード付きで終わる。iOSで実行して確かめてはいない）なので書かない。足すのは「この曲を最初から」がOFFでも使える、の1行だけ。
@@ -350,6 +358,10 @@ Added a banner ad in the free tier. A new Pro monthly subscription removes ads.
 ```
 
 ### 過去の最新情報（日本語）
+
+#### 1.4.1（ビルド28。公開済み）
+
+再生キューから外すときの確認メッセージを、読みやすくしました。
 
 #### 1.3.2（ビルド24。公開済み）
 
