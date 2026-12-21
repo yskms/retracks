@@ -387,8 +387,14 @@ function statusEquals(a: PlayerStatus | null, b: PlayerStatus | null): boolean {
 }
 
 export function PlaybackProvider({ children }: { children: ReactNode }) {
-  const { excludeShortTracks, shortTrackThresholdSec, excludeNonMusic, excludedFolderIds, articleOptions } =
-    useSettings();
+  const {
+    excludeShortTracks,
+    shortTrackThresholdSec,
+    excludeNonMusic,
+    excludedFolderIds,
+    articleOptions,
+    ready: appSettingsReady,
+  } = useSettings();
 
   const [ready, setReady] = useState(false);
   const [libraryLoaded, setLibraryLoaded] = useState(false);
@@ -409,6 +415,12 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const [setting, setSettingState] = useState<SegmentSetting>(DEFAULT_SEGMENT);
   const [rushOn, setRushOnState] = useState(true);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
+  // 起動時の復元で、鳴り終えた状態のネイティブへ接続したときの、巻き戻しの予約。復元の関数の中では実行せず、
+  // コミット後の effect（tracksRef の同期の直後）で行う。理由はその effect のコメント。
+  const [endedRewindRequest, setEndedRewindRequest] = useState<{
+    index: number;
+    epoch: number;
+  } | null>(null);
   const [log, setLog] = useState<string[]>([]);
   const [allProgress, setAllProgress] = useState<{
     played: number;
@@ -428,6 +440,8 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
    * 世代を進めない（進めると、外した直後の1巡完了が黙って止まる）。
    */
   const queueEpochRef = useRef(0);
+  /** リピートOFFで鳴り終えたあとの巻き戻し（rewindAfterQueueEnd）の最中か。二重に走らせない。 */
+  const rewindingRef = useRef(false);
   /**
    * この巡の途中で、再生キューから外した曲（順列には無い）。1巡完了で次の巡を作るとき、キューの
    * 曲に足して戻す（外すのは、その巡のあいだだけ）。applyQueue() で空に戻る。
@@ -535,6 +549,12 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         queueKey === ALL_KEY
           ? tracksRef.current
           : [...queueRef.current, ...skippedTracksRef.current];
+      // 作り直す元の曲が空なら、何もしない。空の順列を保存して setQueue([]) すると、利用者のキューと
+      // 保存した続きが消える（tracksRef がまだ同期されていない、など。起こらない前提にしない）。
+      if (source.length === 0) {
+        addLog('組み直す曲が空のため、組み直しを見送った');
+        return;
+      }
       const ids = source.map((t) => t.id);
       const nextState = await startNextCycle(queueKey, ids, lastPlayed);
       // この await（保存の読み書き）の間に別のキューが始まっていたら、何もしない。
@@ -595,6 +615,10 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   // 止めてから積み直す理由は startNextCycleQueue のコメント。
   const rewindAfterQueueEnd = useCallback(
     (index: number, id: string | null) => {
+      // 巻き戻しの最中に、もう1回呼ばれたら弾く（JS の起動中にちょうど鳴り終えると、onQueueEnd と
+      // 起動時の復元の両方から呼ばれうる）。2回目が保存の順列だけを別の並びに書き換え、
+      // プレイヤーの順列と食い違ってしまう
+      if (rewindingRef.current) return;
       const queue = queueRef.current;
       const action = decideQueueEndAction({
         queueIds: queue.map((t) => t.id),
@@ -606,26 +630,37 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       if (action === 'ignore') return;
 
       const state = shuffleRef.current;
+      rewindingRef.current = true;
+      const done = () => {
+        rewindingRef.current = false;
+      };
       if (action === 'next-cycle' && state) {
         void startNextCycleQueue(state.order[state.order.length - 1] ?? null, false)
           .then(refreshQueueSnapshots)
-          .catch((e) => addLog(`終了後の巻き戻し ERROR: ${String(e)}`));
+          .catch((e) => addLog(`終了後の巻き戻し ERROR: ${String(e)}`))
+          .finally(done);
         return;
       }
 
       const key = queueKeyRef.current;
-      // -1 にしておく理由は startNextCycleQueue と同じ（先頭へ戻る最初の onTrackChange を1巡完了と誤検知しない）
-      lastIndexRef.current = -1;
-      void saveOrderedCursor(key, 0);
-      void writeJson(StorageKeys.playbackPosition(key), 0);
-      // キューの中身は変わらないので applyQueue は呼ばない
-      RetracksPlayer.pause();
-      void RetracksPlayer.setQueue(queue, 0, key)
-        .then(() => {
+      // 例外でも done が呼ばれるように、1つの try にまとめる（最初の await までは同期で走る）
+      void (async () => {
+        try {
+          // -1 にしておく理由は startNextCycleQueue と同じ（先頭へ戻る最初の onTrackChange を1巡完了と誤検知しない）
+          lastIndexRef.current = -1;
+          void saveOrderedCursor(key, 0);
+          void writeJson(StorageKeys.playbackPosition(key), 0);
+          // キューの中身は変わらないので applyQueue は呼ばない
+          RetracksPlayer.pause();
+          await RetracksPlayer.setQueue(queue, 0, key);
           addLog('最後まで再生。順番再生を先頭へ戻した（停止）');
           refreshQueueSnapshots();
-        })
-        .catch((e) => addLog(`終了後の巻き戻し ERROR: ${String(e)}`));
+        } catch (e) {
+          addLog(`終了後の巻き戻し ERROR: ${String(e)}`);
+        } finally {
+          done();
+        }
+      })();
     },
     [addLog, startNextCycleQueue, refreshQueueSnapshots]
   );
@@ -780,9 +815,12 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       // onQueueEnd が届かなかったので、ここで同じ巻き戻しをする。鳴り終えた状態のまま引き継ぐと、
       // カーソルが最後の曲のままで、次に同じキューを始めたとき、最後の1曲だけ鳴って止まる。
       // 曲IDは渡さない（いま引き継いだネイティブのキューそのものなので、食い違いようが無い）。
+      // ここでは実行せず予約する：全曲のシャッフルの作り直しは tracksRef（設定を適用した曲一覧）を元にするが、
+      // その同期はコミット後の effect で行われ、applyTracks() の直後のこの関数の中では、まだ古い（初回は空の）
+      // ままのことがある（予約を処理する effect のコメント参照）。
       if (current.ended === true && nativeQueue.length === current.queueSize) {
         addLog('鳴り終えた状態で接続。先頭へ戻す');
-        rewindAfterQueueEnd(current.index, null);
+        setEndedRewindRequest({ index: current.index, epoch: queueEpochRef.current });
       }
     } else {
       void syncNowPlayingWidget(null);
@@ -790,7 +828,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
 
     // 鳴っているキューの判定（上）が済んでから一覧を読む
     refreshQueueSnapshots();
-  }, [addLog, applyShuffle, applyQueue, applyTracks, refreshQueueSnapshots, rewindAfterQueueEnd]);
+  }, [addLog, applyShuffle, applyQueue, applyTracks, refreshQueueSnapshots]);
 
   /**
    * 権限を取り直す。許可されれば permissionDenied を解除してライブラリを
@@ -1577,6 +1615,19 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     tracksRef.current = tracks;
   }, [tracks]);
+
+  // 起動時の復元で予約した、鳴り終えた状態の巻き戻し（loadLibraryAndSession）を実行する。
+  // **上の tracksRef の同期の effect より後に置く**（同じコミットでは、宣言の順に走る）。全曲（all）の
+  // シャッフルは、作り直すときに tracksRef を読む。復元の関数の中から直接呼ぶと、tracksRef がまだ空の
+  // ことがあり、そのとき空の順列を保存して、キューを空にしてしまう。設定（短い曲・音楽以外・フォルダの
+  // 除外）の読み込み前も、除外したはずの曲が次の巡に入るので、読み込みを待つ。
+  // 予約してから実行までの間に別のキューが始まっていたら（キューの世代が進んでいたら）捨てる。
+  useEffect(() => {
+    if (!endedRewindRequest || !appSettingsReady) return;
+    setEndedRewindRequest(null);
+    if (queueEpochRef.current !== endedRewindRequest.epoch) return;
+    rewindAfterQueueEnd(endedRewindRequest.index, null);
+  }, [endedRewindRequest, appSettingsReady, rewindAfterQueueEnd]);
 
   // status は含めない（250msごとに新しいオブジェクトになるため。
   // → usePlaybackStatus()）。toggle はネイティブ側で現在の Player 状態を

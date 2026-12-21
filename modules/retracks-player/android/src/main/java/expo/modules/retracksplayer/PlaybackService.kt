@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.ServiceInfo
 import android.util.Log
 import androidx.annotation.OptIn
@@ -84,9 +85,10 @@ class PlaybackService : MediaSessionService() {
      * 開き直すと勝手に再生が始まったことが1回あり、原因が分からなかった（docs/requirements.md v2.166）。
      * 次に起きたとき、reason（Player.PLAY_WHEN_READY_CHANGE_REASON_*）と、下の
      * [sessionCallback] が出す要求元のパッケージで絞る。`adb logcat -s RetracksPlayback`
+     * debug ビルドだけに出す（[isDebuggable]）。
      */
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-      if (!playWhenReady) return
+      if (!playWhenReady || !isDebuggable) return
       val player = mediaSession?.player ?: return
       Log.i(
         TAG,
@@ -96,6 +98,15 @@ class PlaybackService : MediaSessionService() {
     }
   }
 
+  /**
+   * debug ビルド（android:debuggable）のときだけ true。原因調査のログ（[widgetListener] の
+   * onPlayWhenReadyChanged と [sessionCallback]）は、これが true のときだけ出す。
+   * release でも出すと、再生・一時停止のたびに、命令を出したアプリのパッケージ名と uid が
+   * logcat に残る（R8 は Log.i を消さない）。release で調べる必要が出たら、この判定を一時的に外す。
+   */
+  private val isDebuggable: Boolean
+    get() = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
   /** 再生・一時停止の要求元（コントローラのパッケージ名）を残す。理由は [widgetListener] の onPlayWhenReadyChanged。 */
   private val sessionCallback = object : MediaSession.Callback {
     override fun onPlayerCommandRequest(
@@ -103,7 +114,7 @@ class PlaybackService : MediaSessionService() {
       controller: MediaSession.ControllerInfo,
       playerCommand: Int
     ): Int {
-      if (playerCommand == Player.COMMAND_PLAY_PAUSE) {
+      if (isDebuggable && playerCommand == Player.COMMAND_PLAY_PAUSE) {
         Log.i(
           TAG,
           "play/pause requested by ${controller.packageName} uid=${controller.uid} " +
