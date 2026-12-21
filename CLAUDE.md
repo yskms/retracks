@@ -249,7 +249,7 @@
   JSの持つキューの最後の曲と突き合わせるのを外さない**（入れ替え直後に古いイベントが届くと、新しいキューを止める）。JSが動いていない間に鳴り終えた分は、起動時の復元で
   `getStatus().ended`（Android）を見て同じ巻き戻しをする。**復元の関数の中から`rewindAfterQueueEnd`を直接呼ばない**：`endedRewindRequest`で予約し、
   `tracksRef`の同期の後の effect で実行する（全曲の作り直しは`tracksRef`を読み、空のままだとキューが空になる）。`startNextCycleQueue`の「元の曲が空なら何もしない」と、
-  `rewindingRef`（二重実行の拒否）も外さない。iOSは、再生の**失敗**（`AVPlayerItemFailedToPlayToEndTime`）では送らない。詳細は`docs/requirements.md` 6.2
+  `rewindingRef`（二重実行の拒否）も外さない。予約の実行の直前に`getStatus().ended`を読み直し、偽なら捨てる検査も外さない（同じキューのまま通知の再生ボタンで鳴り直していても、世代は進まない）。iOSは、再生の**失敗**（`AVPlayerItemFailedToPlayToEndTime`）では送らない。詳細は`docs/requirements.md` 6.2
 - **リピートもメドレーのON/OFFも、キューごとに控えず、「続きから」の入口（キュータブの行・全曲のFAB）でも戻さない**
   （どの入口から始めても、いまの設定のまま。利用者の判断、2026-12-10：「いま聴いている設定のまま再生したい」。
   1.3.0・1.3.1は戻していたが、メドレーOFFで聴いていると、行やFABでONへ勝手に切り替わると指摘された。リピートだけ戻す形は、
