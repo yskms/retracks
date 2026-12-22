@@ -228,14 +228,15 @@ class RetracksPlayerModule : Module() {
     if (Looper.myLooper() == Looper.getMainLooper()) block() else mainHandler.post(block)
   }
 
-  /** JS へ返すイコライザーの状態（steps・preset）。 */
-  private fun equalizerState(preset: EqualizerPresets.Preset): Map<String, Any> = mapOf(
+  /** JS へ返すイコライザーの状態（steps・preset・custom）。custom は、最後に作った自分の曲線（無ければ null）。 */
+  private fun equalizerState(preset: EqualizerPresets.Preset): Map<String, Any?> = mapOf(
     "steps" to EqualizerPresets.steps(preset),
-    "preset" to preset.id
+    "preset" to preset.id,
+    "custom" to appContext.reactContext?.let { EqualizerStore.loadCustom(it) }
   )
 
   /** 曲線を保存し、サービスが動いていれば今すぐ効かせて、保存した状態を返す。 */
-  private fun saveAndApplyEqualizer(preset: EqualizerPresets.Preset): Map<String, Any> {
+  private fun saveAndApplyEqualizer(preset: EqualizerPresets.Preset): Map<String, Any?> {
     appContext.reactContext?.let { EqualizerStore.save(it, preset) }
     onMain { PlaybackService.instance?.equalizer?.apply(preset) }
     return equalizerState(preset)
@@ -687,6 +688,7 @@ class RetracksPlayerModule : Module() {
      *
      * steps: スライダー5本の段（1段2dB、±3段。60Hz・230Hz・910Hz・3.6kHz・14kHzの順）。
      * preset: その曲線と一致するプリセットのID。どれにも一致しなければ `custom`。
+     * custom: 最後にスライダーで作った曲線の段（プリセットやオフを選んでも残る。無ければ null）。
      * available: この端末に標準のEqualizerがあるか。
      */
     Function("getEqualizer") {

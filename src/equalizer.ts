@@ -62,16 +62,18 @@ function toSelection(value: unknown): EqualizerSelection {
   return isPresetId(value) ? value : 'flat';
 }
 
-/** ネイティブが返した段を、本数と範囲が合うものだけ受け取る（合わなければフラット）。 */
+/** ネイティブが返した段が、本数と範囲に合っているか。 */
+function isSteps(value: unknown): value is number[] {
+  return (
+    Array.isArray(value) &&
+    value.length === EQUALIZER_BAND_LABELS.length &&
+    value.every((v) => Number.isInteger(v) && Math.abs(v) <= EQUALIZER_MAX_STEP)
+  );
+}
+
+/** 合わなければフラット。 */
 function toSteps(value: unknown): number[] {
-  if (
-    !Array.isArray(value) ||
-    value.length !== EQUALIZER_BAND_LABELS.length ||
-    !value.every((v) => Number.isInteger(v) && Math.abs(v) <= EQUALIZER_MAX_STEP)
-  ) {
-    return [...FLAT_STEPS];
-  }
-  return value as number[];
+  return isSteps(value) ? value : [...FLAT_STEPS];
 }
 
 export type EqualizerSetting = {
@@ -81,24 +83,30 @@ export type EqualizerSetting = {
   preset: EqualizerSelection;
   /** スライダー5本の段（60Hz から 14kHz の順）。 */
   steps: number[];
+  /** 最後にスライダーで作った曲線の段。プリセットやオフを選んでも残る（無ければ null）。 */
+  custom: number[] | null;
   /** プリセットを選ぶ（スライダーもそのプリセットの値へ動く）。 */
   setPreset: (id: EqualizerPresetId) => void;
   /** スライダー1本を動かす（band は 0 から 4、step は ±3 に丸められる）。 */
   setStep: (band: number, step: number) => void;
+  /** 最後に作った自分の曲線へ戻す（custom が無ければ何もしない）。 */
+  selectCustom: () => void;
 };
 
 export function useEqualizer(): EqualizerSetting {
   const [available, setAvailable] = useState(false);
   const [preset, setPresetState] = useState<EqualizerSelection>('flat');
   const [steps, setSteps] = useState<number[]>([...FLAT_STEPS]);
+  const [custom, setCustom] = useState<number[] | null>(null);
   // スライダーを速く動かすと、再レンダーより先に次の値が来る。直近の段はここから読む。
   const stepsRef = useRef<number[]>([...FLAT_STEPS]);
 
-  const adopt = useCallback((state: { preset?: unknown; steps?: unknown }) => {
+  const adopt = useCallback((state: { preset?: unknown; steps?: unknown; custom?: unknown }) => {
     const nextSteps = toSteps(state.steps);
     stepsRef.current = nextSteps;
     setSteps(nextSteps);
     setPresetState(toSelection(state.preset));
+    setCustom(isSteps(state.custom) ? state.custom : null);
   }, []);
 
   // ネイティブの状態へ読み直す（保存に失敗したときの戻し先）。
@@ -150,5 +158,14 @@ export function useEqualizer(): EqualizerSetting {
     [adopt, reload]
   );
 
-  return { available, preset, steps, setPreset, setStep };
+  const selectCustom = useCallback(() => {
+    if (!custom) return;
+    try {
+      adopt(RetracksPlayer.setEqualizerSteps(custom));
+    } catch {
+      reload();
+    }
+  }, [adopt, custom, reload]);
+
+  return { available, preset, steps, custom, setPreset, setStep, selectCustom };
 }

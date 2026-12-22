@@ -71,6 +71,7 @@ declare class RetracksPlayerModule extends NativeModule<RetracksPlayerEvents> {
    * アプリを開いていないとき（ウィジェットから再生を始めたとき）も効く。JS は保存しない。
    * steps はスライダー5本の段（60Hz・230Hz・910Hz・3.6kHz・14kHz の順。1段2dB、±3段）。
    * preset はその曲線と一致するプリセットのID（どれにも一致しなければ 'custom'）。
+   * custom は最後にスライダーで作った曲線の段（プリセットやオフを選んでも残る。無ければ null）。
    * available は、この端末に標準の Equalizer があるか。
    */
   getEqualizer(): EqualizerState & { available: boolean };

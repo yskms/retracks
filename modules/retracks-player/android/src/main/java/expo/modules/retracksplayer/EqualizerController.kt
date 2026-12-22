@@ -3,6 +3,8 @@ package expo.modules.retracksplayer
 import android.content.Context
 import android.media.audiofx.AudioEffect
 import android.media.audiofx.Equalizer
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.C
@@ -132,6 +134,7 @@ object EqualizerPresets {
 object EqualizerStore {
   private const val PREFS = "retracks-equalizer"
   private const val KEY_GAINS = "gains"
+  private const val KEY_CUSTOM = "custom"
   private const val KEY_PRESET_LEGACY = "preset"
 
   fun load(context: Context): EqualizerPresets.Preset {
@@ -143,12 +146,27 @@ object EqualizerStore {
     return EqualizerPresets.find(prefs.getString(KEY_PRESET_LEGACY, null))
   }
 
+  /**
+   * 最後にスライダーで作った曲線（`custom`）。プリセットやオフを選んでも残し、「カスタム」の行から
+   * 戻せるようにする（オフとの聴き比べで、作った曲線が消えないように）。無ければ null。
+   */
+  fun loadCustom(context: Context): List<Int>? {
+    val steps = EqualizerPresets.stepsFromString(
+      context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_CUSTOM, null)
+    ) ?: return null
+    // どのプリセットとも違う曲線だけを控えている。違えば（壊れた値は）無いものとして扱う
+    return if (EqualizerPresets.fromSteps(steps).id == EqualizerPresets.CUSTOM_ID) steps else null
+  }
+
   fun save(context: Context, preset: EqualizerPresets.Preset) {
-    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    val edit = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
       .edit()
       .putString(KEY_GAINS, EqualizerPresets.stepsToString(preset))
       .remove(KEY_PRESET_LEGACY)
-      .apply()
+    if (preset.id == EqualizerPresets.CUSTOM_ID) {
+      edit.putString(KEY_CUSTOM, EqualizerPresets.stepsToString(preset))
+    }
+    edit.apply()
   }
 }
 
@@ -157,6 +175,11 @@ object EqualizerStore {
  *
  * - **フラットのときは、Equalizer を作らない**（付けて0dBにするのでなく、付けない）。
  *   選ばない利用者の音の経路は、これまでと同じままにする。
+ * - **すでに付いている Equalizer は、フラットになっても、すぐには外さない**。0dBにして
+ *   [FLAT_RELEASE_DELAY_MS] だけ残し、その間に非フラットへ戻れば、そのまま使う。スライダーを
+ *   0dBの近くで動かすと、全部の段が0を通るたびに付け外しが起きる（再生中の付け外しは、端末に
+ *   よってはクリック音の元。音切れを許容しない方針）。付け外しは、利用者がフラットのまま
+ *   落ち着いたときの1回だけにする。
  * - 付ける先は ExoPlayer の audioSessionId。**0（出力全体）には付けない**。端末のほかのアプリの
  *   音まで変えてしまう。
  * - フェードは `player.volume`（`SegmentController`）で、Equalizer より前の段にあり、
@@ -172,6 +195,9 @@ class EqualizerController(private val player: ExoPlayer) {
   companion object {
     private const val TAG = "RetracksEqualizer"
 
+    /** フラットになってから、付いている Equalizer を外すまでの待ち。 */
+    private const val FLAT_RELEASE_DELAY_MS = 3000L
+
     /** この端末に標準のEqualizerがあるか。無いなら、設定の行ごと出さない。 */
     fun isAvailable(): Boolean = runCatching {
       AudioEffect.queryEffects()?.any { it.type == AudioEffect.EFFECT_TYPE_EQUALIZER } == true
@@ -184,6 +210,13 @@ class EqualizerController(private val player: ExoPlayer) {
   private var attachedSessionId = C.AUDIO_SESSION_ID_UNSET
 
   private var preset: EqualizerPresets.Preset = EqualizerPresets.FLAT
+
+  private val handler = Handler(Looper.getMainLooper())
+
+  /** フラットのまま [FLAT_RELEASE_DELAY_MS] 経ったら、Equalizer を外す。 */
+  private val releaseWhenFlat = Runnable {
+    if (preset.isFlat) release()
+  }
 
   private val listener = object : Player.Listener {
     override fun onAudioSessionIdChanged(audioSessionId: Int) {
@@ -206,12 +239,26 @@ class EqualizerController(private val player: ExoPlayer) {
   }
 
   private fun refresh() {
+    val session = player.audioSessionId
+
     if (preset.isFlat) {
-      release()
+      val eq = equalizer
+      if (eq == null) {
+        handler.removeCallbacks(releaseWhenFlat)
+        return
+      }
+      // 付いたままの Equalizer は 0dB にして、少しのあいだ残す（付け外しの往復を避ける）
+      if (attachedSessionId != session || !runCatching { writeBands(eq) }.isSuccess) {
+        release()
+        return
+      }
+      handler.removeCallbacks(releaseWhenFlat)
+      handler.postDelayed(releaseWhenFlat, FLAT_RELEASE_DELAY_MS)
       return
     }
 
-    val session = player.audioSessionId
+    handler.removeCallbacks(releaseWhenFlat)
+
     // 0 は出力全体（ほかのアプリの音まで変わる）。UNSET は、まだ決まっていない。
     if (session == C.AUDIO_SESSION_ID_UNSET || session == 0) {
       release()
@@ -225,18 +272,10 @@ class EqualizerController(private val player: ExoPlayer) {
         eq = Equalizer(0, session)
         equalizer = eq
         attachedSessionId = session
+        Log.i(TAG, "created session=$session")
       }
 
-      val range = eq.bandLevelRange
-      val levels = StringBuilder()
-      for (band in 0 until eq.numberOfBands) {
-        val centerHz = eq.getCenterFreq(band.toShort()) / 1000f
-        val mb = EqualizerPresets.bandLevelMillibels(
-          preset, centerHz, range[0].toInt(), range[1].toInt()
-        )
-        eq.setBandLevel(band.toShort(), mb.toShort())
-        levels.append(" ${centerHz.roundToInt()}Hz=${mb}mB")
-      }
+      val levels = writeBands(eq)
       eq.enabled = true
       Log.i(TAG, "preset=${preset.id} session=$session$levels")
     }.onFailure {
@@ -246,7 +285,24 @@ class EqualizerController(private val player: ExoPlayer) {
     }
   }
 
+  /** 曲線を端末のバンドへ書き込む。戻り値は、ログ用のバンドごとの値。 */
+  private fun writeBands(eq: Equalizer): String {
+    val range = eq.bandLevelRange
+    val levels = StringBuilder()
+    for (band in 0 until eq.numberOfBands) {
+      val centerHz = eq.getCenterFreq(band.toShort()) / 1000f
+      val mb = EqualizerPresets.bandLevelMillibels(
+        preset, centerHz, range[0].toInt(), range[1].toInt()
+      )
+      eq.setBandLevel(band.toShort(), mb.toShort())
+      levels.append(" ${centerHz.roundToInt()}Hz=${mb}mB")
+    }
+    return levels.toString()
+  }
+
   private fun release() {
+    handler.removeCallbacks(releaseWhenFlat)
+    if (equalizer != null) Log.i(TAG, "released session=$attachedSessionId")
     runCatching { equalizer?.release() }
     equalizer = null
     attachedSessionId = C.AUDIO_SESSION_ID_UNSET

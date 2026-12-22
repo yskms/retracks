@@ -103,8 +103,10 @@ export type RetracksPlayerEvents = {
  * イコライザーの状態（Android のみ）。
  * steps: スライダー5本の段（60Hz・230Hz・910Hz・3.6kHz・14kHz の順。1段2dB、±3段）。
  * preset: その曲線と一致するプリセットのID。どれにも一致しなければ 'custom'。
+ * custom: 最後にスライダーで作った曲線の段（プリセットやオフを選んでも残る。無ければ null）。
  */
 export type EqualizerState = {
   steps: number[];
   preset: string;
+  custom: number[] | null;
 };

@@ -62,7 +62,9 @@ const EqualizerBandSlider = memo(function EqualizerBandSlider({
         maximumValue={EQUALIZER_MAX_STEP}
         step={1}
         value={step}
-        minimumTrackTintColor={colors.accent}
+        // 色付きの区間は、左端（-6dB）からつまみまで伸びてしまい、0dBでも「上げている」ように
+        // 見える。値はつまみの位置だけで示す（両側とも同じ色）
+        minimumTrackTintColor={colors.border}
         maximumTrackTintColor={colors.border}
         thumbTintColor={colors.accent}
         accessibilityLabel={label}
@@ -255,14 +257,29 @@ export default function SettingsScreen() {
                 </Pressable>
               );
             })}
-            {equalizer.preset === 'custom' && (
-              <View style={styles.row}>
-                <Text style={[styles.rowLabel, styles.rowText, styles.rowLabelSelected]}>
-                  {t('settings.equalizerCustom')}
-                </Text>
+            {/* 最後にスライダーで作った曲線。プリセットやオフを選んでも残り、ここから戻せる。
+                行は常に出す：初めてスライダーを動かしたときに行が挿入されると、ドラッグ中の
+                スライダーが指の下から押し下げられる（実機で確認）。曲線が無いうちは薄くして押せなくする */}
+            <Pressable
+              style={[styles.row, !equalizer.custom && styles.rowDisabled]}
+              disabled={!equalizer.custom}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: equalizer.preset === 'custom', disabled: !equalizer.custom }}
+              onPress={equalizer.selectCustom}
+            >
+              <Text
+                style={[
+                  styles.rowLabel,
+                  styles.rowText,
+                  equalizer.preset === 'custom' && styles.rowLabelSelected,
+                ]}
+              >
+                {t('settings.equalizerCustom')}
+              </Text>
+              {equalizer.preset === 'custom' && (
                 <Ionicons name="checkmark" size={18} color={colors.accent} />
-              </View>
-            )}
+              )}
+            </Pressable>
             <Text style={[styles.cardTitle, styles.bandsTitle]}>{t('settings.equalizerBandsTitle')}</Text>
             {EQUALIZER_BAND_LABELS.map((label, band) => (
               <EqualizerBandSlider
@@ -482,6 +499,7 @@ const styles = StyleSheet.create({
   rowLabel: { color: colors.text, fontSize: 14 },
   rowLabelSelected: { color: colors.accent, fontWeight: '600' },
   rowHint: { color: colors.textDim, fontSize: 12 },
+  rowDisabled: { opacity: 0.4 },
   bandsTitle: { marginTop: 4 },
   bandRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   bandLabel: { color: colors.text, fontSize: 13, width: 56 },
