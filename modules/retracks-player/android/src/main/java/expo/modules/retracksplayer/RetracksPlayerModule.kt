@@ -228,6 +228,19 @@ class RetracksPlayerModule : Module() {
     if (Looper.myLooper() == Looper.getMainLooper()) block() else mainHandler.post(block)
   }
 
+  /** JS へ返すイコライザーの状態（steps・preset）。 */
+  private fun equalizerState(preset: EqualizerPresets.Preset): Map<String, Any> = mapOf(
+    "steps" to EqualizerPresets.steps(preset),
+    "preset" to preset.id
+  )
+
+  /** 曲線を保存し、サービスが動いていれば今すぐ効かせて、保存した状態を返す。 */
+  private fun saveAndApplyEqualizer(preset: EqualizerPresets.Preset): Map<String, Any> {
+    appContext.reactContext?.let { EqualizerStore.save(it, preset) }
+    onMain { PlaybackService.instance?.equalizer?.apply(preset) }
+    return equalizerState(preset)
+  }
+
   /**
    * MediaStore の行ID（Track.id）から content:// URI を組み立てる。
    *
@@ -669,28 +682,33 @@ class RetracksPlayerModule : Module() {
      * イコライザーの設定（Android のみ）。
      *
      * **設定の正本はネイティブ側**（`EqualizerStore`）。サービスは起動時に自分で読むので、
-     * JS が起きていない（ウィジェットから起こした）ときも効く。JS は選んだIDを渡すだけで、
+     * JS が起きていない（ウィジェットから起こした）ときも効く。JS は選んだ値を渡すだけで、
      * 自分では保存しない。
      *
-     * preset: いま選んでいるプリセットのID。available: この端末に標準のEqualizerがあるか。
+     * steps: スライダー5本の段（1段2dB、±3段。60Hz・230Hz・910Hz・3.6kHz・14kHzの順）。
+     * preset: その曲線と一致するプリセットのID。どれにも一致しなければ `custom`。
+     * available: この端末に標準のEqualizerがあるか。
      */
     Function("getEqualizer") {
       val context = appContext.reactContext
-      mapOf(
-        "preset" to (context?.let { EqualizerStore.load(it).id } ?: EqualizerPresets.FLAT.id),
-        "available" to EqualizerController.isAvailable()
-      )
+      val preset = context?.let { EqualizerStore.load(it) } ?: EqualizerPresets.FLAT
+      equalizerState(preset) + ("available" to EqualizerController.isAvailable())
     }
 
     /**
-     * プリセットを保存し、サービスが動いていれば今すぐ効かせる（次の曲を待たない）。
-     * 知らないIDはフラット（無効）になる。戻り値は、実際に保存したID。
+     * プリセットの曲線を保存し、サービスが動いていれば今すぐ効かせる（次の曲を待たない）。
+     * 知らないIDはフラット（無効）になる。戻り値は、実際に保存した状態（steps・preset）。
      */
     Function("setEqualizerPreset") { id: String ->
-      val preset = EqualizerPresets.find(id)
-      appContext.reactContext?.let { EqualizerStore.save(it, preset) }
-      onMain { PlaybackService.instance?.equalizer?.apply(preset) }
-      preset.id
+      saveAndApplyEqualizer(EqualizerPresets.find(id))
+    }
+
+    /**
+     * スライダー5本の段を保存し、今すぐ効かせる。範囲の外は±3段に丸め、本数が違えばフラットにする。
+     * 戻り値は、実際に保存した状態（steps・preset）。
+     */
+    Function("setEqualizerSteps") { steps: List<Int> ->
+      saveAndApplyEqualizer(EqualizerPresets.fromSteps(steps))
     }
 
     /**

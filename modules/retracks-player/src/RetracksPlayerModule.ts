@@ -1,6 +1,7 @@
 import { NativeModule, requireNativeModule } from 'expo';
 
 import type {
+  EqualizerState,
   PlayerStatus,
   RetracksPlayerEvents,
   SegmentInput,
@@ -68,11 +69,15 @@ declare class RetracksPlayerModule extends NativeModule<RetracksPlayerEvents> {
    *
    * 設定の正本はネイティブ側（→ EqualizerController.kt）。サービスが起動時に自分で読むので、
    * アプリを開いていないとき（ウィジェットから再生を始めたとき）も効く。JS は保存しない。
-   * preset はいま選んでいるプリセットのID。available は、この端末に標準の Equalizer があるか。
+   * steps はスライダー5本の段（60Hz・230Hz・910Hz・3.6kHz・14kHz の順。1段2dB、±3段）。
+   * preset はその曲線と一致するプリセットのID（どれにも一致しなければ 'custom'）。
+   * available は、この端末に標準の Equalizer があるか。
    */
-  getEqualizer(): { preset: string; available: boolean };
-  /** プリセットを保存し、再生中なら今すぐ効かせる。戻り値は実際に保存したID（知らないIDは 'flat'）。 */
-  setEqualizerPreset(id: string): string;
+  getEqualizer(): EqualizerState & { available: boolean };
+  /** プリセットの曲線を保存し、再生中なら今すぐ効かせる。知らないIDは 'flat'。戻り値は実際に保存した状態。 */
+  setEqualizerPreset(id: string): EqualizerState;
+  /** スライダー5本の段を保存し、再生中なら今すぐ効かせる。範囲の外は丸められる。戻り値は実際に保存した状態。 */
+  setEqualizerSteps(steps: number[]): EqualizerState;
   /** いまの曲を区間を外して最初から通しで再生する。次の曲からは元に戻る。 */
   playCurrentFromStart(): void;
   play(): void;

@@ -1272,7 +1272,11 @@ Pulsar を参考にした構成。MVPで必須のものと、あれば嬉しい�
 - 音質（イコライザー）（**実装済み・2026-12-21、Androidのみ**。`main`へマージ・push済み。1.5.0としてAndroidで公開済み、2026-12-22）（要件外・追加項目）
   - 設定画面の「音質」カードに、プリセットを並べる（オフ / 低音を強める / 高音を強める / ボーカルを強める / 低音と高音を強める）。
     選ぶと再生中でも今すぐ効く。**無料**（Proには結びつけていない。2026-12-21に利用者が「無料のままにしておこう」と決めた。端末差で効きが変わる機能を課金に結びつけない、という理由も合う）。
-    バンドごとのスライダーは作らない（10.7「シンプル設計」。曲線が周波数で決まっているので、あとから足せる）
+    **バンドごとのスライダーは、2026-12-22に足した**（`feat/equalizer-sliders`。利用者の「やっぱりスライダーほしい。ざっくりした数段階でいい」）。
+    プリセットの下に5本（60Hz・230Hz・910Hz・3.6kHz・14kHz）、**1段2dB・±3段（±6dB）**。プリセットは、スライダーの値を決めるショートカット
+    （選ぶとスライダーが動く）。スライダーを動かして、どのプリセットとも一致しない曲線になったら、「カスタム」の行が出て、プリセットの行は
+    どれも選ばれない。動かしている最中から音が変わる（段が変わるたびにネイティブへ送る）。スライダーが5本固定なのは、端末の
+    バンド数（5〜10）でスライダーの本数が変わらないようにするため（端末のバンドは、これまでどおり補間で受ける）
   - **端末の標準`Equalizer`（`android.media.audiofx`）を、ExoPlayerのaudioSessionIdに付ける**（`EqualizerController.kt`）。
     端末によってバンド数・中心周波数・効き方が違うので、**同じ設定でも音は端末で変わる**（利用者向けの文言にも書いた）。
     自前のbiquadフィルタ（Media3の`AudioProcessor`）にすれば端末差は消えるが、200〜300行の実装と検証が要るので、端末差が実際に
@@ -1282,21 +1286,29 @@ Pulsar を参考にした構成。MVPで必須のものと、あれば嬉しい�
     `AVAudioEngine`への作り替えは、フェード・区間カット・割り込み・リモコンを作り直すので採らない。設定画面は
     `Platform.OS === 'android'`かつ`available`のときだけカードを出す（`src/equalizer.ts`の`useEqualizer`）
   - **設定の正本はネイティブ側**（`EqualizerStore`、`SharedPreferences`の`retracks-equalizer`）。`PlaybackService.onCreate`が自分で読んで
-    適用するので、ウィジェットでJSなしにサービスだけが起きても効く（リピートを`QueueStore`に持つのと同じ理由）。JSは選んだIDを
-    `setEqualizerPreset()`で渡すだけで、自分では保存しない
+    適用するので、ウィジェットでJSなしにサービスだけが起きても効く（リピートを`QueueStore`に持つのと同じ理由）。JSは選んだプリセットのID
+    （`setEqualizerPreset()`）か、スライダー5本の段（`setEqualizerSteps()`）を渡すだけで、自分では保存しない。**保存するのは曲線の5つの段
+    （`gains`、`2,1,0,0,0`の形）で、プリセットのIDではない**：どのプリセットと一致するかは、読むたびに`EqualizerPresets.fromSteps()`が決める。
+    1.5.0までの`preset`（IDだけ）は、`gains`が無いときに読む（保存し直すと消える）
   - **プリセットはバンド番号でなく、周波数で決めた曲線**で持つ（60Hz・230Hz・910Hz・3.6kHz・14kHzの5点。Android標準の5バンドの
     中心周波数）。端末のバンドの中心周波数で、周波数の対数で直線補間して読み出し、`bandLevelRange`に丸める
     （`EqualizerPresets.bandLevelMillibels`）。5バンドの端末では補間が起きず、曲線の値がそのまま入る
   - **フラット（オフ）のときは`Equalizer`を作らない**（付けて0dBにするのでなく、付けない）。選ばない利用者の音の経路は、これまでと同じまま。
     **セッション0（出力全体）には付けない**（ほかのアプリの音まで変わる）。作成・設定に失敗しても例外を外へ出さず、再生は止めない。
     `onAudioSessionIdChanged`で付け直し、サービス終了で`release`する
-  - **ブーストは最大+4dB**。標準の`Equalizer`にはプリアンプが無く、音割れの元になる。音割れは測っていない（エミュレータの実装〔NXPのBundle〕は
+  - **プリセットは、スライダーの段（2dB刻み）に載る値だけにした**（スライダーが、選んだプリセットの値をそのまま指すため）。1.5.0の
+    値（bass 230Hz=+2.5dB、vocal 230Hz=-1dB・3.6kHz=+3dB、loudness 230Hz=+1dB・910Hz=-1dB・3.6kHz=+1.5dBなど）から、段に丸めた：
+    bass `+4/+2/0/0/0`、treble `0/0/0/+2/+4`、vocal `-2/0/+2/+2/0`、loudness `+4/0/0/+2/+4`（dB）。**1.5.0から、音が少し変わる**。
+    **プリセット同士の段が同じになってはいけない**（スライダーから戻したときに、どのIDか決まらない。単体テストで検査）
+  - **ブーストは、プリセットで最大+4dB、スライダーで最大+6dB**。標準の`Equalizer`にはプリアンプが無く、複数の帯域を同時に上げると
+    音割れの元になる。設定画面の注意書きにも書いた。音割れは測っていない（エミュレータの実装〔NXPのBundle〕は
     effectのflagsに`volume mgmt: implements control`があり、音量管理で緩和している可能性があるが、未確認）。
     `LoudnessEnhancer`の負ゲインで下げる案は、動くか未確認のまま採っていない
   - **IDの一覧が2か所にある**：`src/equalizer.ts`の`EQUALIZER_PRESET_IDS`と、`EqualizerPresets.ALL`（Kotlin）。ネイティブは知らないIDを
     フラットとして扱うので、ずれると、その行を選んでもオフのままになる
-  - **検査**：`android/`で`./gradlew :retracks-player:testDebugUnitTest`（9項目。5点での厳密一致、対数軸の中点、端の外側、10バンド機の単調な曲線、
-    ミリベルの丸め、未知のID、ゲインの上限）。補間を周波数の線形に壊すと`midpointOnLogAxisIsAverageOfNeighbours`が落ちることを確かめた。
+  - **検査**：`android/`で`./gradlew :retracks-player:testDebugUnitTest`（17項目。5点での厳密一致、対数軸の中点、端の外側、10バンド機の単調な曲線、
+    ミリベルの丸め、未知のID、ゲインの上限、プリセットが段に載ること、段の往復、プリセット同士が別の曲線、一致しなければcustom、
+    範囲外の丸めと本数違い、保存文字列の往復と壊れた文字列）。補間を周波数の線形に壊すと`midpointOnLogAxisIsAverageOfNeighbours`が落ちることを確かめた。
     端末では、`dumpsys media.audio_flinger`のeffect chainで確かめる
   - **確認済み**（2026-12-21、エミュレータ`Filto_API_36`、debugビルド・arm64・自分のMetro）：(1) 設定画面にカードが出る（英語・日本語。
     `available`がtrue）。(2) プリセットを選ぶと、ログ（`RetracksEqualizer`）にバンドごとの値が出る（bass：60Hz=+400mB・230Hz=+250mB・ほかは0。
@@ -2864,3 +2876,4 @@ Play Consoleの最適化率・縮小率が`-`で、その意味と要件への�
 | v2.174 | 2026-12-22 | **iOS 1.5.0のビルド29のIPAを、App Store Connectへアップロードした**（利用者の指示「アップロードお願いします」。`chore/release-1.5.0`の`2e01fb1`時点のビルド）。`npx --no-install eas-cli@25.3.0 submit -p ios --path build-output/retracks-1.5.0-b29.ipa --profile production --non-interactive`（`nice -n 10`）→「Your binary has been successfully uploaded to App Store Connect」。提出ID `166b3eeb-01f5-43a1-930f-3993c1419e6e`、ASC App ID 6811712770。今回は、EAS側のキューで長く待たなかった（約3分）。**Apple側の処理（通常5〜10分）の完了は、まだ確認していない**（完了のメールが来る）。**1.5.0のバージョンページの作成、ビルド29の設定、「新機能」の入力、審査への提出は、していない。`chore/release-1.5.0`は`main`へ未マージ・未push**。**次**（利用者）：処理が終わったら、TestFlightのiPhone 8で、リピートOFFで最後まで再生→止まって先頭へ戻ることを確かめる。そのあと、App Store Connectで1.5.0のバージョンを作り、ビルド29と「新機能」（`docs/ios-app-store-listing.md`の1.5.0。日英とも修正の1行）を設定して審査へ。App Reviewのメモと申告（App Privacy・ATT）は変更なし。IPAは、審査提出が済むまで残し、済んだら削除する。 |
 | v2.175 | 2026-12-22 | **Android 1.5.0（versionCode 15）が、Google Playで公開された**（利用者の報告。Play Consoleの変更履歴：送信ID 20、変更の送信日2026-12-22 0:12、ステータス「公開」、公開の日付2026-12-22 0:47）。詳しい説明の変更（イコライザーの1行、v2.171）も、同じ審査で公開された。これで、`docs/google-play-listing.md`の1.5.0の文面と詳しい説明は、公開中の文面と一致する。**Webサイトの「イコライザー（Androidのみ）」の1行（v2.171）は、`chore/release-1.5.0`を`main`へpushすると公開される**（Androidが公開されたので、載せてよい時期になった）。`chore/release-1.5.0`は`main`へ未マージ・未push。iOS 1.5.0はビルド29をアップロード済みで、TestFlightでの確認と審査提出が残っている（v2.174）。**公開後の確認**：Play Consoleのvitalsに新しい警告が出ていないか。1.4.0から未確認のまま残っている項目（v2.163）も同じ。 |
 | v2.176 | 2026-12-22 | **iOS 1.5.0（ビルド29）を、App Storeの審査へ提出した**（利用者の報告「ios提出したよ！」。審査の結果は未確認）。**`chore/release-1.5.0`を`main`へ`--ff-only`でマージし、`origin/main`へpushした**（利用者の指示「そこまで記録の上、マージとプッシュお願いします」。ブランチはローカルのみだったので、`git branch -d`で削除しただけで、リモートのブランチ削除は無い）。**マージ前の確認**：ビルド（AAB・IPA）は`chore/release-1.5.0`から作って検査済み（v2.171・v2.173）。そのあとの変更は`docs/`と記録だけで、`tsc`・`check:i18n`・`check:queue-end`・`check:keep-playing`・`check:queue-removal`を、マージ前のHEADで再度通した。**このpushで、Webサイトの「イコライザー（Androidのみ）」の1行が公開される**（Androidは公開済み、v2.175）。**後片付け**：審査提出が済んだので、`build-output/`のIPA（`retracks-1.5.0-b29.ipa`）を削除した（AABは、Androidの審査提出のとき〔v2.172〕に削除済み。`mapping.txt`などは`docs/private/mapping/1.5.0-vc15/`に保管済み）。**残っていること**：iOS実機（リピートOFFで最後まで再生→止まって先頭へ戻る）の動作は、これまで未確認のまま審査へ出ている。公開後に、Android vitalsと、1.4.0から未確認のまま残っている項目（v2.163）の確認。 |
+| v2.177 | 2026-12-22 | **イコライザーに、帯域ごとのスライダーを足した**（`feat/equalizer-sliders`、`main`へ未マージ・未push。利用者の依頼「やっぱりスライダーほしい。ざっくりした数段階とかでいい。端末のEQ利用だと難しいんかな？」→ 端末の標準`Equalizer`で作れる、と答え、案〔5本固定・±6dB・2dB刻み・設定の「音質」カード内〕に「良きです！進めてください」）。**決めたこと**：スライダーは5本固定（曲線の5点と同じ。端末のバンド数でスライダーの本数が変わらない）、保存は曲線の5つの段（プリセットIDでなく）、プリセットはスライダーの値を決めるショートカット、どれにも一致しなければ「カスタム」。**プリセットを2dB刻みに丸めた**ので、1.5.0から音が少し変わる（値は10.6）。無料のまま。**実装**：`EqualizerController.kt`（`fromSteps`・`steps`・保存文字列、`EqualizerStore`は`gains`を保存し、1.5.0の`preset`を読み替える）、`RetracksPlayerModule`（`setEqualizerSteps`を追加。`getEqualizer`・`setEqualizerPreset`は`steps`・`preset`を返す）、`src/equalizer.ts`（`steps`・`setStep`）、`app/settings.tsx`（5本のスライダー。`memo`で包む）、日英の文言（注意書きに「複数の帯域を大きく上げると音が割れることがある」を追加）。**検査**：`tsc`・`check:i18n`（日英207キー）が通り、単体テスト17項目が通った（`tests="17" failures="0"`、結果ファイルの時刻を確認）。arm64のreleaseのAPK（debug署名、`assembleRelease`、9分57秒）を作り、`versionCode 15`・`native-code`がarm64-v8aのみ・debuggableなし、JSバンドルに`setEqualizerSteps`・`equalizerBandsTitle`・`equalizerCustom`が入っていることを確かめた。**未確認**：端末（エミュレータ）での動作。作業を始めたあとに、**他プロジェクト（soloplusus）が`Filto_API_36`を起動して使っていた**（私が起動したものではない。画面の前面が`com.yskms.soloplusus`）ので、利用者に確認するまで触っていない。耳での確認（Pixel 11・Pixel 3）、5バンド以外の端末、音割れの有無も未確認。 |

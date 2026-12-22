@@ -97,4 +97,81 @@ class EqualizerPresetsTest {
       assertTrue(preset.id, preset.gainsDb.all { it <= 4f })
     }
   }
+
+  @Test
+  fun presetsSitOnTheSliderGrid() {
+    // スライダーが、選んだプリセットの値をそのまま指せるように、プリセットは段に載る値だけ
+    for (preset in EqualizerPresets.ALL) {
+      for (gain in preset.gainsDb) {
+        assertEquals(preset.id, 0f, gain % EqualizerPresets.STEP_DB, 0f)
+        assertTrue(preset.id, Math.abs(gain) <= EqualizerPresets.MAX_STEP * EqualizerPresets.STEP_DB)
+      }
+    }
+  }
+
+  @Test
+  fun stepsOfPresetsRoundTrip() {
+    for (preset in EqualizerPresets.ALL) {
+      val steps = EqualizerPresets.steps(preset)
+      assertEquals(5, steps.size)
+      // 段から作り直すと、同じプリセット（IDも同じ）に戻る
+      assertSame(preset, EqualizerPresets.fromSteps(steps))
+    }
+    assertEquals(listOf(2, 1, 0, 0, 0), EqualizerPresets.steps(EqualizerPresets.find("bass")))
+  }
+
+  @Test
+  fun presetsAreDistinctCurves() {
+    // 段が同じ曲線が2つあると、スライダーから戻したときに、どちらのIDになるか決まらない
+    val curves = EqualizerPresets.ALL.map { EqualizerPresets.steps(it) }
+    assertEquals(curves.size, curves.toSet().size)
+  }
+
+  @Test
+  fun anyOtherCurveIsCustom() {
+    val custom = EqualizerPresets.fromSteps(listOf(1, 0, 0, 0, 0))
+    assertEquals(EqualizerPresets.CUSTOM_ID, custom.id)
+    assertEquals(2f, custom.gainsDb[0], 0f)
+    assertTrue(!custom.isFlat)
+    // 全部0はフラット（Equalizer を作らない）
+    val flat = EqualizerPresets.fromSteps(listOf(0, 0, 0, 0, 0))
+    assertSame(EqualizerPresets.FLAT, flat)
+    assertTrue(flat.isFlat)
+  }
+
+  @Test
+  fun stepsAreClampedAndWrongLengthIsFlat() {
+    val clamped = EqualizerPresets.fromSteps(listOf(9, -9, 3, -3, 0))
+    assertEquals(listOf(3, -3, 3, -3, 0), EqualizerPresets.steps(clamped))
+    assertEquals(6f, clamped.gainsDb[0], 0f)
+    assertEquals(-6f, clamped.gainsDb[1], 0f)
+    assertSame(EqualizerPresets.FLAT, EqualizerPresets.fromSteps(listOf(1, 1, 1)))
+    assertSame(EqualizerPresets.FLAT, EqualizerPresets.fromSteps(emptyList()))
+  }
+
+  @Test
+  fun storedStringRoundTrips() {
+    val custom = EqualizerPresets.fromSteps(listOf(3, -2, 0, 1, -3))
+    val text = EqualizerPresets.stepsToString(custom)
+    assertEquals("3,-2,0,1,-3", text)
+    assertEquals(listOf(3, -2, 0, 1, -3), EqualizerPresets.stepsFromString(text))
+  }
+
+  @Test
+  fun brokenStoredStringIsRejected() {
+    assertEquals(null, EqualizerPresets.stepsFromString(null))
+    assertEquals(null, EqualizerPresets.stepsFromString(""))
+    assertEquals(null, EqualizerPresets.stepsFromString("1,2,3"))
+    assertEquals(null, EqualizerPresets.stepsFromString("1,2,x,4,5"))
+    assertEquals(null, EqualizerPresets.stepsFromString("1,2,3,4,5,6"))
+  }
+
+  @Test
+  fun customCurveMapsToTheDeviceBands() {
+    // スライダーの曲線も、プリセットと同じ読み出しで端末のバンドへ入る（60Hzの+6dB = 600mB）
+    val custom = EqualizerPresets.fromSteps(listOf(3, 0, 0, 0, -3))
+    assertEquals(600, EqualizerPresets.bandLevelMillibels(custom, 60f, -1500, 1500))
+    assertEquals(-600, EqualizerPresets.bandLevelMillibels(custom, 14000f, -1500, 1500))
+    assertEquals(0, EqualizerPresets.bandLevelMillibels(custom, 910f, -1500, 1500))
+  }
 }

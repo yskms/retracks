@@ -5,9 +5,10 @@
  * 除外フォルダの一覧・追加・削除は専用画面（app/excluded-folders.tsx）。
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import Slider from '@react-native-community/slider';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +20,14 @@ import { colors } from '../src/theme';
 import { PRIVACY_POLICY_URL } from '../src/legalUrls';
 import { isAdPrivacyOptionsRequired, showAdPrivacyOptions } from '../src/adInit';
 import { getIsPro, onProStatusChange } from '../src/purchases';
-import { EQUALIZER_LABEL_KEY, EQUALIZER_PRESET_IDS, useEqualizer } from '../src/equalizer';
+import {
+  EQUALIZER_BAND_LABELS,
+  EQUALIZER_LABEL_KEY,
+  EQUALIZER_MAX_STEP,
+  EQUALIZER_PRESET_IDS,
+  formatStepDb,
+  useEqualizer,
+} from '../src/equalizer';
 
 const LANGUAGE_LABEL_KEY = {
   auto: 'settings.languageAuto',
@@ -28,6 +36,43 @@ const LANGUAGE_LABEL_KEY = {
 } as const satisfies Record<LanguagePreference, string>;
 
 const LANGUAGE_OPTIONS: LanguagePreference[] = ['auto', ...SUPPORTED_LANGUAGES];
+
+/**
+ * イコライザーの1本分のスライダー。段（整数）を直接指すので、値が変わったときだけ再レンダーする
+ * （同じ value で毎回描き直すと、ネイティブ側の Slider が重くなる前例がある。app/player.tsx の
+ * PositionSlider）。動かすたびに onChange が走り、音は動かしている最中から変わる。
+ */
+const EqualizerBandSlider = memo(function EqualizerBandSlider({
+  band,
+  label,
+  step,
+  onChange,
+}: {
+  band: number;
+  label: string;
+  step: number;
+  onChange: (band: number, step: number) => void;
+}) {
+  return (
+    <View style={styles.bandRow}>
+      <Text style={styles.bandLabel}>{label}</Text>
+      <Slider
+        style={styles.bandSlider}
+        minimumValue={-EQUALIZER_MAX_STEP}
+        maximumValue={EQUALIZER_MAX_STEP}
+        step={1}
+        value={step}
+        minimumTrackTintColor={colors.accent}
+        maximumTrackTintColor={colors.border}
+        thumbTintColor={colors.accent}
+        accessibilityLabel={label}
+        accessibilityValue={{ text: formatStepDb(step) }}
+        onValueChange={(value) => onChange(band, value)}
+      />
+      <Text style={styles.bandValue}>{formatStepDb(step)}</Text>
+    </View>
+  );
+});
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -210,6 +255,24 @@ export default function SettingsScreen() {
                 </Pressable>
               );
             })}
+            {equalizer.preset === 'custom' && (
+              <View style={styles.row}>
+                <Text style={[styles.rowLabel, styles.rowText, styles.rowLabelSelected]}>
+                  {t('settings.equalizerCustom')}
+                </Text>
+                <Ionicons name="checkmark" size={18} color={colors.accent} />
+              </View>
+            )}
+            <Text style={[styles.cardTitle, styles.bandsTitle]}>{t('settings.equalizerBandsTitle')}</Text>
+            {EQUALIZER_BAND_LABELS.map((label, band) => (
+              <EqualizerBandSlider
+                key={label}
+                band={band}
+                label={label}
+                step={equalizer.steps[band] ?? 0}
+                onChange={equalizer.setStep}
+              />
+            ))}
             <Text style={styles.rowHint}>{t('settings.equalizerHint')}</Text>
           </View>
         )}
@@ -419,6 +482,11 @@ const styles = StyleSheet.create({
   rowLabel: { color: colors.text, fontSize: 14 },
   rowLabelSelected: { color: colors.accent, fontWeight: '600' },
   rowHint: { color: colors.textDim, fontSize: 12 },
+  bandsTitle: { marginTop: 4 },
+  bandRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  bandLabel: { color: colors.text, fontSize: 13, width: 56 },
+  bandSlider: { flex: 1, height: 36 },
+  bandValue: { color: colors.textDim, fontSize: 13, width: 56, textAlign: 'right' },
   segmented: { flexDirection: 'row', gap: 8 },
   segment: {
     flex: 1,
