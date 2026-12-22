@@ -2,18 +2,16 @@
 
 Play Consoleへ貼る順に並べてある。各ブロックの中身だけを、そのまま貼る。括弧内は字数と上限（2026-12-11時点。直したら数え直す）。
 
-## 1. リリースノート（1.5.0、versionCode 15）
+## 1. リリースノート（1.6.0、versionCode 16）
 
-リリースの作成画面の「リリースノート」欄。英語・日本語の2言語を、この形（言語タグ付き）で1回に貼る。タグの中は、日本語114字・英語252字（各言語の上限は500）。
+リリースの作成画面の「リリースノート」欄。英語・日本語の2言語を、この形（言語タグ付き）で1回に貼る。タグの中は、日本語41字・英語108字（各言語の上限は500）。
 
 ```text
 <en-US>
-• Added an equalizer under "Sound" in Settings (choose from presets such as bass boost, treble boost, and vocal boost)
-• Fixed an issue where, with repeat off, playing the same artist or list again after it had finished stopped after just the last song
+• Added per-band sliders to the equalizer under "Sound" in Settings, so you can fine-tune the sound yourself
 </en-US>
 <ja-JP>
-・設定の「音質」に、イコライザーを追加しました（低音・高音・ボーカルなどのプリセットから選べます）
-・リピートOFFで最後まで再生し終えたあと、同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる不具合を修正しました
+・設定の「音質」のイコライザーに、帯域ごとに音を調整できるスライダーを追加しました
 </ja-JP>
 ```
 
@@ -33,7 +31,7 @@ RE:TR4CKS Local Music Player
 Choose where each song starts and how long it plays. Like a DJ set, offline.
 ```
 
-### 詳しい説明（2709/4000）
+### 詳しい説明（2735/4000）
 
 ```text
 Play your own music like a DJ set.
@@ -63,7 +61,7 @@ Key features
 • Switch between normal and Medley playback
 • Browse and search by song, artist, and album
 • Sorting and filters for short tracks, non-music audio, and selected folders
-• Equalizer presets in Settings (bass boost, treble boost, vocal boost, and more)
+• Equalizer in Settings with per-band sliders and presets (bass boost, treble boost, vocal boost, and more)
 • Background playback and controls from notifications, the lock screen, and headsets
 • Home-screen widget with play/pause, skip, and repeat controls
 • Japanese and English interface
@@ -93,7 +91,7 @@ RE:TR4CKS Local Music Player
 好きな位置から好きな秒数だけ再生する「メドレー」で、DJのように曲を次々に。忘れていた曲に出会える。端末内の曲をオフライン再生。
 ```
 
-### 詳しい説明（1140/4000）
+### 詳しい説明（1152/4000）
 
 ```text
 クラブでDJがプレイするように、ライブラリの曲をメドレーで次々に。
@@ -117,7 +115,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 ・通常再生とメドレー再生の切り替え
 ・楽曲、アーティスト、アルバムから検索・再生
 ・並べ替え、短い曲や音楽以外のファイル、指定フォルダの除外
-・設定でイコライザーのプリセット（低音・高音・ボーカルなど）を選択
+・設定でイコライザーを調整（帯域ごとのスライダーと、低音・高音・ボーカルなどのプリセット）
 ・バックグラウンド再生、通知、ロック画面、イヤホン操作
 ・再生/一時停止・前後の曲・リピート操作ができるホーム画面ウィジェット
 ・日本語／英語表示
@@ -136,6 +134,23 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 ## 履歴: リリースノートの方針と過去のリリースノート
 
 公開済みの版の文面は、掲載し直すことはない。次のリリースノートを書くときの参考に、方針と過去の文面を残す（原文は`git log`でも追える）。
+
+### 方針（1.6.0で採ったもの）
+
+**今回の版の内容だけを書く**（1.4.1からの方針のまま）。中身は、イコライザーの帯域ごとのスライダー（Androidのみ。要件 v2.177〜v2.181）の1行だけ。日本語41文字・英語108文字（上限500）。プリセットの音が少し変わったこと（値を2dB刻みに丸めた）は、**書かない**（利用者の判断、2026-12-22「音が少し変わったは不要」）。詳しい説明の「主な機能」のイコライザーの行は、スライダーを含む文面に変えた（英語2735・日本語1152文字）。
+
+1.5.0の文面（公開済み、2026-12-22）：
+
+```text
+<en-US>
+• Added an equalizer under "Sound" in Settings (choose from presets such as bass boost, treble boost, and vocal boost)
+• Fixed an issue where, with repeat off, playing the same artist or list again after it had finished stopped after just the last song
+</en-US>
+<ja-JP>
+・設定の「音質」に、イコライザーを追加しました（低音・高音・ボーカルなどのプリセットから選べます）
+・リピートOFFで最後まで再生し終えたあと、同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる不具合を修正しました
+</ja-JP>
+```
 
 ### 方針（1.5.0で採ったもの）
 
