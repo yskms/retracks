@@ -38,6 +38,13 @@ const LANGUAGE_LABEL_KEY = {
 const LANGUAGE_OPTIONS: LanguagePreference[] = ['auto', ...SUPPORTED_LANGUAGES];
 
 /**
+ * スライダーを上から並べる順（帯域の添字）。上が高音（14 kHz）、下が低音（60 Hz）。
+ * 「高い音は上」に合わせる利用者の判断（1.6.1）。逆にするのは表示だけで、`steps`・`EQUALIZER_BAND_LABELS`・
+ * Kotlin の `ANCHOR_HZ` は低→高のまま（保存済みの曲線の意味が変わり、プリセットも別の音になる）。
+ */
+const BAND_DISPLAY_ORDER = EQUALIZER_BAND_LABELS.map((_, band) => band).reverse();
+
+/**
  * イコライザーの1本分のスライダー。段（整数）を直接指すので、値が変わったときだけ再レンダーする
  * （同じ value で毎回描き直すと、ネイティブ側の Slider が重くなる前例がある。app/player.tsx の
  * PositionSlider）。動かすたびに onChange が走り、音は動かしている最中から変わる。
@@ -281,11 +288,11 @@ export default function SettingsScreen() {
               )}
             </Pressable>
             <Text style={[styles.cardTitle, styles.bandsTitle]}>{t('settings.equalizerBandsTitle')}</Text>
-            {EQUALIZER_BAND_LABELS.map((label, band) => (
+            {BAND_DISPLAY_ORDER.map((band) => (
               <EqualizerBandSlider
-                key={label}
+                key={EQUALIZER_BAND_LABELS[band]}
                 band={band}
-                label={label}
+                label={EQUALIZER_BAND_LABELS[band]}
                 step={equalizer.steps[band] ?? 0}
                 onChange={equalizer.setStep}
               />
