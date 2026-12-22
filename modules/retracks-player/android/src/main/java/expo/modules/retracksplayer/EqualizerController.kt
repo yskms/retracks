@@ -109,6 +109,21 @@ object EqualizerPresets {
     return ALL.firstOrNull { it.gainsDb.contentEquals(gains) } ?: Preset(CUSTOM_ID, gains)
   }
 
+  /**
+   * 保存されていた値から、いまの曲線を決める（`EqualizerStore.load` の判断の部分。Android に触らないので、
+   * 1.5.0の保存からの読み替えを単体テストで確かめられる）。
+   *
+   * [gains] があればそれを読む（壊れていればフラット。旧キーには戻らない）。無いときだけ、1.5.0までの
+   * [legacyPresetId]（プリセットのIDだけの保存）を、いまのプリセットの値として読む。
+   */
+  fun fromStored(gains: String?, legacyPresetId: String?): Preset {
+    if (gains != null) {
+      val steps = stepsFromString(gains) ?: return FLAT
+      return fromSteps(steps)
+    }
+    return find(legacyPresetId)
+  }
+
   /** 保存用の文字列（`2,1,0,0,0`）。 */
   fun stepsToString(preset: Preset): String = steps(preset).joinToString(",")
 
@@ -139,11 +154,10 @@ object EqualizerStore {
 
   fun load(context: Context): EqualizerPresets.Preset {
     val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-    if (prefs.contains(KEY_GAINS)) {
-      val steps = EqualizerPresets.stepsFromString(prefs.getString(KEY_GAINS, null))
-      return if (steps != null) EqualizerPresets.fromSteps(steps) else EqualizerPresets.FLAT
-    }
-    return EqualizerPresets.find(prefs.getString(KEY_PRESET_LEGACY, null))
+    return EqualizerPresets.fromStored(
+      prefs.getString(KEY_GAINS, null),
+      prefs.getString(KEY_PRESET_LEGACY, null)
+    )
   }
 
   /**

@@ -174,4 +174,41 @@ class EqualizerPresetsTest {
     assertEquals(-600, EqualizerPresets.bandLevelMillibels(custom, 14000f, -1500, 1500))
     assertEquals(0, EqualizerPresets.bandLevelMillibels(custom, 910f, -1500, 1500))
   }
+
+  @Test
+  fun version150SavedPresetIdIsReadAsTheCurrentPreset() {
+    // 1.5.0までは `preset` にIDだけを保存していた（`gains` は無い）。いまのプリセットの値で読む
+    for (preset in EqualizerPresets.ALL) {
+      assertSame(preset, EqualizerPresets.fromStored(null, preset.id))
+    }
+    assertEquals(
+      listOf(2, 1, 0, 0, 0),
+      EqualizerPresets.steps(EqualizerPresets.fromStored(null, "bass"))
+    )
+  }
+
+  @Test
+  fun nothingStoredOrUnknownLegacyIdIsFlat() {
+    assertSame(EqualizerPresets.FLAT, EqualizerPresets.fromStored(null, null))
+    assertSame(EqualizerPresets.FLAT, EqualizerPresets.fromStored(null, "no-such-preset"))
+    // `custom` は旧版には無かった。来ても、フラット
+    assertSame(EqualizerPresets.FLAT, EqualizerPresets.fromStored(null, "custom"))
+  }
+
+  @Test
+  fun storedGainsWinOverTheLegacyId() {
+    // 新しい形で保存し直したあとは `preset` が消える（残っていても、`gains` を読む）
+    val custom = EqualizerPresets.fromStored("1,0,0,0,0", "bass")
+    assertEquals(EqualizerPresets.CUSTOM_ID, custom.id)
+    assertEquals(listOf(1, 0, 0, 0, 0), EqualizerPresets.steps(custom))
+    // プリセットと同じ曲線なら、そのプリセット
+    assertSame(EqualizerPresets.find("treble"), EqualizerPresets.fromStored("0,0,0,1,2", null))
+  }
+
+  @Test
+  fun brokenGainsAreFlatAndDoNotFallBackToTheLegacyId() {
+    assertSame(EqualizerPresets.FLAT, EqualizerPresets.fromStored("garbage", "bass"))
+    assertSame(EqualizerPresets.FLAT, EqualizerPresets.fromStored("", "bass"))
+    assertSame(EqualizerPresets.FLAT, EqualizerPresets.fromStored("1,2,3", "bass"))
+  }
 }
