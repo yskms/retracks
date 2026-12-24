@@ -1,14 +1,19 @@
 /**
- * ja / en の翻訳キーが一致しているかを確認する。
+ * ja / en / pt の翻訳キーが一致しているかを確認する。
  *
- * ja が正本（i18next.d.ts の型もここから作る）。en 側のキー抜けは
+ * ja が正本（i18next.d.ts の型もここから作る）。en・pt 側のキー抜けは
  * fallbackLng: ['en', 'ja'] で ja に着地するので実害はないが、
  * 抜けたまま気づかず放置されるのを防ぐためにここでチェックする。
+ * 言語を足すときは、下の TRANSLATIONS に1行足す。
  *
  * 実行: npx tsx tools/check-i18n-keys.ts
  */
 import ja from '../src/i18n/locales/ja';
 import en from '../src/i18n/locales/en';
+import pt from '../src/i18n/locales/pt';
+
+/** ja 以外の翻訳。ja と同じキー集合・同じプレースホルダを持つことを検査する。 */
+const TRANSLATIONS: Record<string, object> = { en, pt };
 
 type Flat = Record<string, string>;
 
@@ -29,69 +34,75 @@ function placeholders(s: string): string[] {
   return [...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]).sort();
 }
 
-/** en だけが持つキーは、i18next の複数形サフィックス（_one など）の
- * うち ja では単一の _other に畳まれているものだけを許す。
- * ja 側にその _other が実在するかを見る（en 自身を見ても en の内部整合性
- * しか確認できず、ja が丸ごと欠けているケースを見逃す）。 */
+const jaFlat = flatten(ja);
+const jaKeys = Object.keys(jaFlat);
+
+/** 翻訳だけが持つキーは、i18next の複数形サフィックス（_one など）のうち
+ * ja では単一の _other に畳まれているものだけを許す。
+ * ja 側にその _other が実在するかを見る（翻訳自身を見ても内部整合性しか
+ * 確認できず、ja が丸ごと欠けているケースを見逃す）。 */
 function isPluralOnlyKey(key: string): boolean {
   return /_(zero|one|two|few|many)$/.test(key) && `${key.replace(/_(zero|one|two|few|many)$/, '_other')}` in jaFlat;
 }
 
-const jaFlat = flatten(ja);
-const enFlat = flatten(en);
-const jaKeys = Object.keys(jaFlat);
-const enKeys = Object.keys(enFlat);
+let failed = false;
+const summary: string[] = [`ja: ${jaKeys.length} keys`];
 
-const missingInEn = jaKeys.filter((k) => !(k in enFlat));
-const missingInJa = enKeys.filter((k) => !(k in jaFlat) && !isPluralOnlyKey(k));
+for (const [lang, resource] of Object.entries(TRANSLATIONS)) {
+  const flat = flatten(resource);
+  const keys = Object.keys(flat);
+  summary.push(`${lang}: ${keys.length} keys`);
 
-/**
- * ja が _other だけ持ち、en が同じキーの _one も持っている場合、ja にも
- * _one を足す必要がある。無いと、fallbackLng（['en', 'ja']）が
- * count===1 のときだけ en の _one を拾ってしまい、日本語画面に
- * "1 song" のような英語が混ざる（2026-09-11 に実際に発生）。
- * 日本語は単数/複数で言い方が変わらないので、_one は _other と
- * 同じ文言でよい。
- */
-const missingJaOneVariant = enKeys
-  .filter((k) => k.endsWith('_one'))
-  .map((k) => k.replace(/_one$/, ''))
-  .filter((base) => `${base}_other` in jaFlat && !(`${base}_one` in jaFlat));
+  const missing = jaKeys.filter((k) => !(k in flat));
+  const extra = keys.filter((k) => !(k in jaFlat) && !isPluralOnlyKey(k));
 
-let placeholderMismatches = 0;
-for (const key of jaKeys) {
-  if (!(key in enFlat)) continue;
-  const jp = placeholders(jaFlat[key]);
-  const ep = placeholders(enFlat[key]);
-  if (JSON.stringify(jp) !== JSON.stringify(ep)) {
-    console.error(`placeholder mismatch: ${key} ja=${jp} en=${ep}`);
-    placeholderMismatches++;
+  /**
+   * ja が _other だけ持ち、翻訳が同じキーの _one も持っている場合、ja にも
+   * _one を足す必要がある。無いと、fallbackLng（['en', 'ja']）が
+   * count===1 のときだけ翻訳側の _one を拾ってしまい、日本語画面に
+   * "1 song" のような外国語が混ざる（2026-09-11 に実際に発生）。
+   * 日本語は単数/複数で言い方が変わらないので、_one は _other と
+   * 同じ文言でよい。
+   */
+  const missingJaOneVariant = keys
+    .filter((k) => k.endsWith('_one'))
+    .map((k) => k.replace(/_one$/, ''))
+    .filter((base) => `${base}_other` in jaFlat && !(`${base}_one` in jaFlat));
+
+  let placeholderMismatches = 0;
+  for (const key of jaKeys) {
+    if (!(key in flat)) continue;
+    const jp = placeholders(jaFlat[key]);
+    const tp = placeholders(flat[key]);
+    if (JSON.stringify(jp) !== JSON.stringify(tp)) {
+      console.error(`placeholder mismatch: ${key} ja=${jp} ${lang}=${tp}`);
+      placeholderMismatches++;
+    }
+  }
+
+  if (missing.length > 0) {
+    console.error(`missing in ${lang}:`, missing);
+    failed = true;
+  }
+  if (extra.length > 0) {
+    console.error(`unexpected extra keys in ${lang} (not a plural variant of a ja key):`, extra);
+    failed = true;
+  }
+  if (missingJaOneVariant.length > 0) {
+    console.error(
+      `ja has _other but no _one for keys where ${lang} has both (count===1 would leak ${lang}):`,
+      missingJaOneVariant.map((base) => `${base}_one`)
+    );
+    failed = true;
+  }
+  if (placeholderMismatches > 0) {
+    failed = true;
   }
 }
 
-let failed = false;
-if (missingInEn.length > 0) {
-  console.error('missing in en:', missingInEn);
-  failed = true;
-}
-if (missingInJa.length > 0) {
-  console.error('unexpected extra keys in en (not a plural variant of a ja key):', missingInJa);
-  failed = true;
-}
-if (missingJaOneVariant.length > 0) {
-  console.error(
-    'ja has _other but no _one for keys where en has both (count===1 would leak English):',
-    missingJaOneVariant.map((base) => `${base}_one`)
-  );
-  failed = true;
-}
-if (placeholderMismatches > 0) {
-  failed = true;
-}
-
 if (failed) {
-  console.error(`\nFAILED (ja: ${jaKeys.length} keys, en: ${enKeys.length} keys)`);
+  console.error(`\nFAILED (${summary.join(', ')})`);
   process.exit(1);
 }
 
-console.log(`OK (ja: ${jaKeys.length} keys, en: ${enKeys.length} keys, no missing keys or placeholder mismatches)`);
+console.log(`OK (${summary.join(', ')}; no missing keys or placeholder mismatches)`);

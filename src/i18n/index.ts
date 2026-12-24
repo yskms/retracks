@@ -10,8 +10,11 @@
  * 同期的に終わり、Suspense やローディング状態は不要。
  *
  * fallbackLng は ['en', 'ja'] のチェーンにしてある。ja が全キーの
- * 正本（i18next.d.ts の型はここから作る）なので、en 側にキーの抜けが
+ * 正本（i18next.d.ts の型はここから作る）なので、en・pt 側にキーの抜けが
  * あっても生キーがそのまま画面に出ることはなく、必ず ja に着地する。
+ *
+ * ポルトガル語（pt）は languageCode が 'pt' なら、ブラジル（pt-BR）でも
+ * ポルトガル（pt-PT）でも同じ文言（ブラジル式）を使う。
  *
  * Fast Refresh でこのモジュールが再評価されても二重初期化しないよう
  * isInitialized を見る。
@@ -27,8 +30,9 @@ import * as Localization from 'expo-localization';
 
 import ja from './locales/ja';
 import en from './locales/en';
+import pt from './locales/pt';
 
-export const SUPPORTED_LANGUAGES = ['ja', 'en'] as const;
+export const SUPPORTED_LANGUAGES = ['ja', 'en', 'pt'] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 export function detectLanguage(): SupportedLanguage {
@@ -44,6 +48,7 @@ if (!i18next.isInitialized) {
       resources: {
         ja: { translation: ja },
         en: { translation: en },
+        pt: { translation: pt },
       },
       lng: detectLanguage(),
       fallbackLng: ['en', 'ja'],

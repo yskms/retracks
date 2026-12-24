@@ -33,6 +33,7 @@ const LANGUAGE_LABEL_KEY = {
   auto: 'settings.languageAuto',
   ja: 'settings.languageJa',
   en: 'settings.languageEn',
+  pt: 'settings.languagePt',
 } as const satisfies Record<LanguagePreference, string>;
 
 const LANGUAGE_OPTIONS: LanguagePreference[] = ['auto', ...SUPPORTED_LANGUAGES];

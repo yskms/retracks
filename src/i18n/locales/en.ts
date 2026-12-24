@@ -139,6 +139,7 @@ export default {
     languageAuto: 'Follow device setting',
     languageJa: '日本語',
     languageEn: 'English',
+    languagePt: 'Português',
     languageWidgetHint: 'The widget still follows the device language setting',
     soundSectionTitle: 'Sound',
     equalizerFlat: 'Off',

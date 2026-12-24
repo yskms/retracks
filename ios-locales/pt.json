@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSAppleMusicUsageDescription": "Usado para acessar sua biblioteca de mídia e mostrar e reproduzir as músicas armazenadas no seu dispositivo.",
+    "NSPhotoLibraryUsageDescription": "Usado para acessar sua biblioteca de fotos e mostrar as capas associadas às suas músicas.",
+    "NSUserTrackingUsageDescription": "Seus dados serão usados para mostrar anúncios mais relevantes para você. Você ainda pode usar o app se optar por não permitir."
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retracks_widget_label">RE:TR4CKS</string>
+  <string name="retracks_widget_idle_title">Nada em reprodução</string>
+  <string name="retracks_widget_idle_artist">Toque para abrir o app</string>
+  <string name="retracks_widget_artwork_description">Capa do álbum</string>
+  <string name="retracks_widget_prev_description">Faixa anterior</string>
+  <string name="retracks_widget_toggle_description">Reproduzir/pausar</string>
+  <string name="retracks_widget_next_description">Próxima faixa</string>
+  <string name="retracks_widget_replay_description">Tocar esta faixa desde o início</string>
+  <string name="retracks_widget_repeat_description">Repetir</string>
+</resources>

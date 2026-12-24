@@ -47,7 +47,7 @@
         ]
       },
       "infoPlist": {
-        "CFBundleLocalizations": ["en", "ja"],
+        "CFBundleLocalizations": ["en", "ja", "pt"],
         "NSAppleMusicUsageDescription": "Used to access your media library to show and play music stored on your device.",
         "NSPhotoLibraryUsageDescription": "Used to access your photo library to show artwork associated with your music.",
         "UIBackgroundModes": [
@@ -57,7 +57,8 @@
     },
     "locales": {
       "en": "./ios-locales/en.json",
-      "ja": "./ios-locales/ja.json"
+      "ja": "./ios-locales/ja.json",
+      "pt": "./ios-locales/pt.json"
     },
     "plugins": [
       "./plugins/with-ios-app-delegate-fix",
