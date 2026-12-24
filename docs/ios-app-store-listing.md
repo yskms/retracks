@@ -180,7 +180,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 
 アプリ本体がこの3言語に対応する版（要件 v2.191〜v2.192）を出すときに、App Store Connectの「アプリ情報」と「バージョン情報」で言語を追加して貼る（App Store Connect上の言語名は「ポルトガル語（ブラジル）」「ロシア語」「ヒンディー語」）。**まだ公開していない（版・リリース日は未定）**。**英語（U.S.）の概要にあった「Japanese and English interface」の行は、利用者の判断（2026-12-24）で削除した**（日本語の概要にはもともと無く、pt・ru・hiの文面にも入れていない）。アプリ名は3言語とも英語・日本語と同じ（サブタイトルは上の1節）。
 
-文面はネイティブの確認を受けていない（公開前に、読める人に見てもらうのが望ましい）。スクリーンショットは、Androidは作ってある（`docs/google-play-assets/screenshots/{pt,ru,hi}/`）が、**iOS用は作っていない**（iPhone 8では撮れず、SimulatorにはAndroidと同じダミー曲の取り込み手段が無いため。英語の画面のままでよければ、見出しだけ差し替えられる）。**最新情報は、この版の内容だけを書く**（言語を足した旨だけ）。
+文面はネイティブの確認を受けていない（公開前に、読める人に見てもらうのが望ましい）。スクリーンショットは、Androidは`docs/google-play-assets/screenshots/{pt,ru,hi}/`、iOSは`docs/private/app-store-assets/v3/{pt-BR,ru,hi}`（6.5インチは末尾`-6.5`）に作ってある（iOSはiPhone 18 Proの Simulator で撮影。作り方は`docs/requirements.md` 13.10と v2.193。**ロック画面とウィジェットの2枚は、日英の旧キャプチャの流用**で、システムの文字は日本語のまま）。App Store Connectへは未アップロード。**最新情報は、この版の内容だけを書く**（言語を足した旨だけ）。
 
 ### 3-1.1 ポルトガル語（ブラジル）
 
@@ -513,6 +513,9 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 - 日本語 6.9インチ: `docs/private/app-store-assets/ja-JP/`、6.5インチ: `docs/private/app-store-assets/ja-JP-6.5/`
 - **新しい見出しの版（v2、2026-12-11）**: 合成は`docs/private/app-store-assets/build-assets-v2.sh`、出力は同フォルダの`v2/`（`en-US`・`ja-JP`・`en-US-6.5`・`ja-JP-6.5`）。
   見出しはAndroidと共通（`docs/requirements.md` 13.10の表）。**iPhone 8での新規撮影は見送った**（2026-12-12、利用者の判断）。代わりに、旧ジャケットの既存キャプチャへ新しい見出しを当てて`v2/`に作った（メドレー・シャッフル・ライブラリ・ロック画面・ウィジェットの5枚。続きから・最近追加は該当画面が無く未作成。作り方と代用の箇所は`docs/requirements.md` 13.10）。**App Store Connectへは未アップロード**で、上の4つの置き場が、公開中の旧見出しの版
+- **pt・ru・hiの版（v3、2026-12-24）**: 合成は`docs/private/app-store-assets/build-assets-v3.sh`、出力は同フォルダの`v3/{pt-BR,ru,hi}`（6.9インチ。6.5インチは`v3/{pt-BR,ru,hi}-6.5`）。
+  各7枚（メドレー・シャッフル・続きから・最近追加・ライブラリ・ロック画面・ウィジェット）。画面はiOS Simulatorの実機能キャプチャ（`emulator-capture/ios_capture.py`）。
+  ロック画面（Simulatorでは再生中の表示が出せない）とウィジェットは、旧iPhone 8のキャプチャを全言語で流用している。**App Store Connectへは未アップロード**
 
 ### 過去の最新情報（英語）
 
