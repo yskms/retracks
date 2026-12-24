@@ -46,6 +46,7 @@
     "web": "expo start --web",
     "check:i18n": "tsx tools/check-i18n-keys.ts",
     "check:keep-playing": "tsx tools/check-keep-playing.ts",
+    "check:plural-rules": "tsx tools/check-plural-rules.ts",
     "check:privacy-manifests": "tsx tools/check-privacy-manifests.ts",
     "check:queue-end": "tsx tools/check-queue-end.ts",
     "check:queue-removal": "tsx tools/check-queue-removal.ts",

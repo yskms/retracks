@@ -1,5 +1,5 @@
 /**
- * ja / en / pt の翻訳キーが一致しているかを確認する。
+ * ja / en / pt / ru / hi の翻訳キーが一致しているかを確認する。
  *
  * ja が正本（i18next.d.ts の型もここから作る）。en・pt 側のキー抜けは
  * fallbackLng: ['en', 'ja'] で ja に着地するので実害はないが、
@@ -11,9 +11,11 @@
 import ja from '../src/i18n/locales/ja';
 import en from '../src/i18n/locales/en';
 import pt from '../src/i18n/locales/pt';
+import ru from '../src/i18n/locales/ru';
+import hi from '../src/i18n/locales/hi';
 
 /** ja 以外の翻訳。ja と同じキー集合・同じプレースホルダを持つことを検査する。 */
-const TRANSLATIONS: Record<string, object> = { en, pt };
+const TRANSLATIONS: Record<string, object> = { en, pt, ru, hi };
 
 type Flat = Record<string, string>;
 
@@ -54,6 +56,17 @@ for (const [lang, resource] of Object.entries(TRANSLATIONS)) {
   summary.push(`${lang}: ${keys.length} keys`);
 
   const missing = jaKeys.filter((k) => !(k in flat));
+
+  // その言語の複数形のカテゴリ（Node の CLDR）ぶんのキーが、数え上げのキーごとに揃っているか
+  // （ロシア語は _one / _few / _many / _other。足りないと、その数のときだけ別の言語が混ざる）
+  const categories = new Intl.PluralRules(lang).resolvedOptions().pluralCategories;
+  const missingPlural: string[] = [];
+  for (const jaKey of jaKeys.filter((k) => k.endsWith('_other'))) {
+    const base = jaKey.replace(/_other$/, '');
+    for (const category of categories) {
+      if (!(`${base}_${category}` in flat)) missingPlural.push(`${base}_${category}`);
+    }
+  }
   const extra = keys.filter((k) => !(k in jaFlat) && !isPluralOnlyKey(k));
 
   /**
@@ -82,6 +95,10 @@ for (const [lang, resource] of Object.entries(TRANSLATIONS)) {
 
   if (missing.length > 0) {
     console.error(`missing in ${lang}:`, missing);
+    failed = true;
+  }
+  if (missingPlural.length > 0) {
+    console.error(`missing plural forms in ${lang} (${categories.join('/')}):`, missingPlural);
     failed = true;
   }
   if (extra.length > 0) {

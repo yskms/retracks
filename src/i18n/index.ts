@@ -15,6 +15,10 @@
  *
  * ポルトガル語（pt）は languageCode が 'pt' なら、ブラジル（pt-BR）でも
  * ポルトガル（pt-PT）でも同じ文言（ブラジル式）を使う。
+ * ヒンディー語（hi）・ロシア語（ru）も languageCode で選ぶ。
+ *
+ * 実機の Hermes には Intl.PluralRules が無いので、./pluralRules.ts が差し込む
+ * （ロシア語の複数形に必要。以前は ja/en の `_one`/`_other` だけで凌いでいた）。
  *
  * Fast Refresh でこのモジュールが再評価されても二重初期化しないよう
  * isInitialized を見る。
@@ -31,8 +35,11 @@ import * as Localization from 'expo-localization';
 import ja from './locales/ja';
 import en from './locales/en';
 import pt from './locales/pt';
+import ru from './locales/ru';
+import hi from './locales/hi';
+import { installPluralRulesIfNeeded } from './pluralRules';
 
-export const SUPPORTED_LANGUAGES = ['ja', 'en', 'pt'] as const;
+export const SUPPORTED_LANGUAGES = ['ja', 'en', 'pt', 'ru', 'hi'] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 export function detectLanguage(): SupportedLanguage {
@@ -40,6 +47,9 @@ export function detectLanguage(): SupportedLanguage {
   const match = Localization.getLocales().find((locale) => supported.includes(locale.languageCode ?? ''));
   return (match?.languageCode as SupportedLanguage | undefined) ?? 'en';
 }
+
+// 数え上げの語形（ロシア語の 1曲・2曲・5曲 など）を正しく選ぶため、i18next が規則を引く前に差し込む
+installPluralRulesIfNeeded();
 
 if (!i18next.isInitialized) {
   void i18next
@@ -49,6 +59,8 @@ if (!i18next.isInitialized) {
         ja: { translation: ja },
         en: { translation: en },
         pt: { translation: pt },
+        ru: { translation: ru },
+        hi: { translation: hi },
       },
       lng: detectLanguage(),
       fallbackLng: ['en', 'ja'],

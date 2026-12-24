@@ -149,6 +149,8 @@ export default {
     languageJa: '日本語',
     languageEn: 'English',
     languagePt: 'Português',
+    languageRu: 'Русский',
+    languageHi: 'हिन्दी',
     languageWidgetHint: 'ウィジェットの表示は端末の言語設定のままです',
     soundSectionTitle: '音質',
     equalizerFlat: 'オフ',

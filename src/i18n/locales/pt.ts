@@ -1,12 +1,11 @@
 /**
  * Português (do Brasil). 英語（en.ts）を元にした翻訳。
  *
- * 数え上げのキーは `_one` / `_other` の2つだけにしている。ポルトガル語の複数形には
- * CLDR上 one / many / other の3つがあるが、many は100万以上の端数なしの数だけで、
- * 曲数・フォルダ数では起きない。さらに実機の Hermes には Intl.PluralRules が無く、
- * i18next は count===1 のときだけ one を選ぶ英語の規則に落ちる（docs/requirements.md
- * の「言語の手動切り替え」の既知の制約）。そのため 0 は other になり「0 músicas」と出る
- * （CLDRでは 0 も one だが、日常の表記として自然なので許容している）。
+ * 数え上げのキーは `_one` / `_many` / `_other` の3つ（CLDRのポルトガル語のカテゴリ）。
+ * `_many` は100万ちょうど（200万、…）のときだけ使われ、「1 milhão de músicas」のように
+ * `de` が付く形。曲数では起きないが、`Intl.PluralRules` の代わり（../pluralRules.ts）が
+ * CLDRどおりに many を返すので、キーを欠かさない（欠けると、その数のときだけ英語が混ざる）。
+ * 0 は one なので「0 música」と出る（CLDRどおり）。
  */
 export default {
   common: {
@@ -18,8 +17,10 @@ export default {
     delete: 'Excluir',
     songCount_one: '{{count}} música',
     songCount_other: '{{count}} músicas',
+    songCount_many: '{{count}} de músicas',
     albumCount_one: '{{count}} álbum',
     albumCount_other: '{{count}} álbuns',
+    albumCount_many: '{{count}} de álbuns',
   },
   library: {
     tabSongs: 'Músicas',
@@ -29,6 +30,7 @@ export default {
     tabRecent: 'Recentes',
     selectedCount_one: '{{count}} selecionado',
     selectedCount_other: '{{count}} selecionados',
+    selectedCount_many: '{{count}} de selecionados',
     continueFrom: 'Tudo aleatório · {{played}}/{{total}}',
     shuffleAll: 'Tudo aleatório',
     loading: 'Carregando a biblioteca',
@@ -37,6 +39,7 @@ export default {
     deleteConfirmTitle: 'Excluir deste dispositivo?',
     deleteConfirmMessage_one: '{{count}} música selecionada será excluída permanentemente deste dispositivo. Esta ação não pode ser desfeita.',
     deleteConfirmMessage_other: '{{count}} músicas selecionadas serão excluídas permanentemente deste dispositivo. Esta ação não pode ser desfeita.',
+    deleteConfirmMessage_many: '{{count}} de músicas selecionadas serão excluídas permanentemente deste dispositivo. Esta ação não pode ser desfeita.',
     deleteFailedTitle: 'Não foi possível excluir',
     deleteFailedMessage: 'Ocorreu um erro ao excluir a(s) música(s).',
     sortA11y: 'Ordenar',
@@ -62,6 +65,7 @@ export default {
     unknown: 'Fila desconhecida',
     nameWithMore_one: '{{name}} +{{count}} outro',
     nameWithMore_other: '{{name}} +{{count}} outros',
+    nameWithMore_many: '{{name}} +{{count}} de outros',
     modeAll: 'Aleatório',
     modeArtist: 'Artista · Aleatório',
     modeAlbum: 'Álbum · Aleatório',
@@ -110,6 +114,7 @@ export default {
     segmentNote: 'As alterações de início e duração valem a partir da próxima faixa',
     queueTitle_one: 'Fila · {{count}} faixa',
     queueTitle_other: 'Fila · {{count}} faixas',
+    queueTitle_many: 'Fila · {{count}} de faixas',
     jumpToTop: 'Topo',
     jumpToCurrent: 'Tocando agora',
     // Swipe a row of the play queue to remove it from the queue. The song is not deleted from the device.
@@ -123,11 +128,13 @@ export default {
     fallbackTitle: 'Álbum',
     selectedCount_one: '{{count}} música selecionada',
     selectedCount_other: '{{count}} músicas selecionadas',
+    selectedCount_many: '{{count}} de músicas selecionadas',
   },
   artist: {
     fallbackTitle: 'Artista',
     selectedCount_one: '{{count}} música selecionada',
     selectedCount_other: '{{count}} músicas selecionadas',
+    selectedCount_many: '{{count}} de músicas selecionadas',
     albumsSectionTitle: 'Álbuns',
     songsSectionTitle: 'Músicas',
   },
@@ -149,6 +156,8 @@ export default {
     languageJa: '日本語',
     languageEn: 'English',
     languagePt: 'Português',
+    languageRu: 'Русский',
+    languageHi: 'हिन्दी',
     languageWidgetHint: 'O widget continua seguindo o idioma do dispositivo',
     soundSectionTitle: 'Som',
     equalizerFlat: 'Desativado',
@@ -169,6 +178,7 @@ export default {
     excludedFoldersHint: 'Oculta das listas e da reprodução as faixas de pastas específicas',
     excludedFoldersCount_one: '{{count}} pasta excluída',
     excludedFoldersCount_other: '{{count}} pastas excluídas',
+    excludedFoldersCount_many: '{{count}} de pastas excluídas',
     excludedFoldersEmpty: 'Nenhuma pasta excluída',
     excludedFoldersAddA11y: 'Adicionar uma pasta',
     excludedFoldersRemoveA11y: 'Remover das pastas excluídas',

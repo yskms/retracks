@@ -140,6 +140,8 @@ export default {
     languageJa: '日本語',
     languageEn: 'English',
     languagePt: 'Português',
+    languageRu: 'Русский',
+    languageHi: 'हिन्दी',
     languageWidgetHint: 'The widget still follows the device language setting',
     soundSectionTitle: 'Sound',
     equalizerFlat: 'Off',

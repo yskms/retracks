@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retracks_widget_label">RE:TR4CKS</string>
+  <string name="retracks_widget_idle_title">कुछ नहीं चल रहा</string>
+  <string name="retracks_widget_idle_artist">ऐप खोलने के लिए टैप करें</string>
+  <string name="retracks_widget_artwork_description">एल्बम आर्टवर्क</string>
+  <string name="retracks_widget_prev_description">पिछला ट्रैक</string>
+  <string name="retracks_widget_toggle_description">चलाएँ/रोकें</string>
+  <string name="retracks_widget_next_description">अगला ट्रैक</string>
+  <string name="retracks_widget_replay_description">यह ट्रैक शुरू से चलाएँ</string>
+  <string name="retracks_widget_repeat_description">रिपीट</string>
+</resources>

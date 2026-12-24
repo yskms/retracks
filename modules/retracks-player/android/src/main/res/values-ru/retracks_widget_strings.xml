@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retracks_widget_label">RE:TR4CKS</string>
+  <string name="retracks_widget_idle_title">Ничего не играет</string>
+  <string name="retracks_widget_idle_artist">Нажмите, чтобы открыть приложение</string>
+  <string name="retracks_widget_artwork_description">Обложка альбома</string>
+  <string name="retracks_widget_prev_description">Предыдущий трек</string>
+  <string name="retracks_widget_toggle_description">Воспроизведение/пауза</string>
+  <string name="retracks_widget_next_description">Следующий трек</string>
+  <string name="retracks_widget_replay_description">Включить трек с начала</string>
+  <string name="retracks_widget_repeat_description">Повтор</string>
+</resources>

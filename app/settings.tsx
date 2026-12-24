@@ -34,6 +34,8 @@ const LANGUAGE_LABEL_KEY = {
   ja: 'settings.languageJa',
   en: 'settings.languageEn',
   pt: 'settings.languagePt',
+  ru: 'settings.languageRu',
+  hi: 'settings.languageHi',
 } as const satisfies Record<LanguagePreference, string>;
 
 const LANGUAGE_OPTIONS: LanguagePreference[] = ['auto', ...SUPPORTED_LANGUAGES];
@@ -229,7 +231,11 @@ export default function SettingsScreen() {
             {LANGUAGE_OPTIONS.map((option) => (
               <Pressable
                 key={option}
-                style={[styles.segment, language === option && styles.segmentActive]}
+                style={[
+                  styles.segment,
+                  option === 'auto' && styles.segmentFullWidth,
+                  language === option && styles.segmentActive,
+                ]}
                 onPress={() => setLanguage(option)}
               >
                 <Text
@@ -513,14 +519,17 @@ const styles = StyleSheet.create({
   bandLabel: { color: colors.text, fontSize: 13, width: 56 },
   bandSlider: { flex: 1, height: 36 },
   bandValue: { color: colors.textDim, fontSize: 13, width: 56, textAlign: 'right' },
-  segmented: { flexDirection: 'row', gap: 8 },
+  // 言語は6択（端末に従う＋5言語）なので折り返す。「端末に従う」は文言が長いので1行を使い、言語は1行に3つずつ並べる
+  segmented: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   segment: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: '30%',
     alignItems: 'center',
     paddingVertical: 10,
     borderRadius: 8,
     backgroundColor: colors.surfaceHigh,
   },
+  segmentFullWidth: { flexBasis: '100%' },
   segmentActive: { backgroundColor: colors.accent },
   segmentText: { color: colors.text, fontSize: 13, fontWeight: '600' },
   segmentTextActive: { color: '#1a1206' },
