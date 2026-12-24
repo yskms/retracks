@@ -12,6 +12,11 @@
   `include`している**。`docs/`に`.md`を足してもサイトには出ない（既定で非公開）。サイトに出したい`.md`だけ
   `include`に足す。`privacy-policy.md`の`include`は外さない（URLがアプリ・両ストアに登録済みで、外すと404）。
   理由と経緯は`docs/requirements.md`のv2.101。
+- **紹介ページは5言語（`docs/index.html`〔英〕・`docs/{ja,pt,ru,hi}/index.html`）で、同じ構成を手で保っている**（生成スクリプトは無い）。
+  機能の一覧・プライバシーのカード・リンクを変えるときは、5ページとも直す（日英だけ直して、ほかを忘れない）。言語を足すときは、
+  全ページの言語切り替え（`.lang-switch`）・`hreflang`・`og:locale:alternate`・JSON-LDの`inLanguage`も足す。
+  **プライバシーポリシーは、言語を足してもURLを増やさず、`privacy-policy.md`に言語の節を並べる**（URLがアプリ・両ストアに登録済み。
+  先頭の言語ジャンプは、kramdown（GFM）が付ける見出しのid〔`#português-brasil`など〕を使うので、見出しの文言を変えるとリンクが切れる）。
 
 ## RevenueCat / AdMob（Android/iOS共通）
 

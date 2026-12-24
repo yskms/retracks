@@ -10,11 +10,11 @@
 |---|---|---|
 | `requirements.md` | 仕様、設計判断、技術的な調査記録 | 仕様や重要な判断が変わったとき |
 | `development-history.md` | 開発の流れ、リリース、現在地の要約 | マイルストーン達成時 |
-| `privacy-policy.md` | 公開中のプライバシーポリシー | データの扱いが変わったとき |
+| `privacy-policy.md` | 公開中のプライバシーポリシー（英・日・pt・ru・hiの5言語を1ファイルに並べている） | データの扱いが変わったとき |
 | `google-play-listing.md` | Google Play掲載文とリリースノート | Android版の申請時 |
 | `ios-app-store-listing.md` | App Store掲載文と審査向け情報 | iOS版の申請時 |
 | `ios-release-checklist.md` | iOSで未完了のQA・申請項目 | iOSリリース作業時 |
-| `index.html` | GitHub Pagesのサポートページ | 公開情報やリンクが変わったとき |
+| `index.html`・`{ja,pt,ru,hi}/index.html` | GitHub Pagesのサポートページ（5言語。構成は同じ） | 公開情報やリンクが変わったとき |
 | `google-play-assets/` | 公開用のGoogle Play画像 | ストア素材を変えたとき |
 | `app-store-assets/` | 公開用のApp Store画像（App Storeのヘッダー画像） | ストア素材を変えたとき |
 
