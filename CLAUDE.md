@@ -299,6 +299,16 @@
   ストアの説明・リリースノートには「Androidのみ」と書く。
 - 計算の検査は`android/`で`./gradlew :retracks-player:testDebugUnitTest`。
 
+## 多言語（i18n。詳細は`docs/requirements.md`「言語の手動切り替え」）
+
+- **Hermesには`Intl.PluralRules`が無い**ので、`src/i18n/pluralRules.ts`が、CLDRの複数形の規則を代わりに入れる（i18nextの初期化の前に、
+  ネイティブが無い・合わないときだけ差し替える）。**外さない。`_one`/`_other`だけの形に戻さない**：外すと、i18nextが英語の規則に落ち、
+  ロシア語の「5 песни」のような誤りが、tscでも検査でも検出されずに出る。**言語を足したら、`RULES`にも足し、`npm run check:plural-rules`を通す**。
+- 訳には、その言語のCLDRの区分すべての`_<区分>`キーが要る（ruは`_few`・`_many`も、ptは`_many`も）。`npm run check:i18n`が、キー・`{{…}}`・
+  区分の抜けを検出する。足したら、両方（`check:i18n`と`check:plural-rules`）を通す。
+- 言語を足す手順の一式（iOSの権限文言、Androidのウィジェット文字列、ストア掲載文、スクリーンショット）は要件定義書にある。**iOSの権限文言は
+  未翻訳だとApp Storeに差し戻される**（前例あり）ので、足す言語は3文言すべて。
+
 ## iOSウィジェット（`'widget'`ディレクティブの制約）
 
 - `expo-widgets`の`createWidget()`に渡す、関数本体先頭に`'widget';`と書く関数は、

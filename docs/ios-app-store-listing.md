@@ -27,6 +27,24 @@ Non-Stop Medley of Your Music
 好きな位置から好きな秒数だけ再生する「メドレー」を楽しもう
 ```
 
+ポルトガル語（ブラジル。30）
+
+```text
+Medley sem parar da sua música
+```
+
+ロシア語（26）
+
+```text
+Нон-стоп попурри из музыки
+```
+
+ヒンディー語（29）
+
+```text
+आपके संगीत का नॉन-स्टॉप मेडले
+```
+
 ### カテゴリ
 
 ミュージック（セカンダリなし）。言語共通。
@@ -157,6 +175,207 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 
 ```text
 音楽,プレイヤー,オフライン,シャッフル,ミックス,ランダム再生,連続再生,アルバム,アーティスト,ミュージック,プレーヤー,楽曲,再発見,ウィジェット,ローカル,mp3,ジュークボックス
+```
+
+## 3-1. ポルトガル語・ロシア語・ヒンディー語のバージョン情報
+
+アプリ本体がこの3言語に対応する版（要件 v2.191〜v2.192）を出すときに、App Store Connectの「アプリ情報」と「バージョン情報」で言語を追加して貼る（App Store Connect上の言語名は「ポルトガル語（ブラジル）」「ロシア語」「ヒンディー語」）。**まだ公開していない（版・リリース日は未定）**。英語（U.S.）・日本語の概要の「Japanese and English interface」（英語）と、日本語側の同じ趣旨の行は、その版を出すときに「5言語」へ直す。アプリ名は3言語とも英語・日本語と同じ（サブタイトルは上の1節）。
+
+文面はネイティブの確認を受けていない（公開前に、読める人に見てもらうのが望ましい）。スクリーンショットは、Androidは作ってある（`docs/google-play-assets/screenshots/{pt,ru,hi}/`）が、**iOS用は作っていない**（iPhone 8では撮れず、SimulatorにはAndroidと同じダミー曲の取り込み手段が無いため。英語の画面のままでよければ、見出しだけ差し替えられる）。**最新情報は、この版の内容だけを書く**（言語を足した旨だけ）。
+
+### 3-1.1 ポルトガル語（ブラジル）
+
+#### プロモーション用テキスト（138/170）
+
+```text
+Escolha onde cada música começa e quanto toca. Toque sua biblioteca como em um set de DJ e redescubra favoritos esquecidos. Sem streaming.
+```
+
+#### 概要（3008/4000）
+
+```text
+Toque suas próprias músicas como em um set de DJ.
+
+O RE:TR4CKS é um player de música criado em torno da reprodução em Medley: cada faixa toca a partir de um ponto de início e pela duração que você escolher. Não há streaming: ele toca a música disponível na biblioteca de mídia do seu dispositivo, offline.
+
+Encadeie as músicas e os favoritos esquecidos voltam à rotação. Cada modo aleatório gera uma mixagem diferente.
+
+Antigos favoritos. Faixas escondidas de álbuns que você amava. Músicas que você nem lembrava que estavam na biblioteca. Mesmo com uma coleção grande, é fácil acabar ouvindo sempre as mesmas músicas de sempre.
+
+No modo Medley, você escolhe onde a reprodução começa e por quanto tempo cada faixa toca. O RE:TR4CKS então percorre sua música em ordem aleatória automaticamente, para você revisitar mais da sua coleção em menos tempo.
+
+Não há ferramentas de DJ, como sincronização de batidas. O RE:TR4CKS é um player no estilo jukebox, feito para ouvir sua biblioteca sem parar.
+
+Quando algo chamar sua atenção, mude para a reprodução normal e aproveite a música inteira.
+
+O RE:TR4CKS não serve para descobrir música nova. Ele serve para redescobrir a música que você já tem.
+
+Principais recursos
+
+• Reprodução offline da música disponível na biblioteca de mídia do dispositivo (sem streaming)
+• Reprodução em Medley com início, duração, fade-in e fade-out ajustáveis
+• Modo aleatório sem repetição: todas as faixas tocam antes de uma nova rodada
+• O progresso do modo aleatório é mantido: você pode ouvir outra coisa e voltar de onde parou
+• A aba "Continuar" guarda os artistas, álbuns e seleções múltiplas que você tocou, para retomar de onde parou a qualquer momento
+• A aba "Recentes" lista as músicas adicionadas há pouco à biblioteca de mídia do dispositivo, agrupadas por artista e por dia de adição, prontas para tocar
+• Alterne entre a reprodução normal e o Medley
+• Navegue e pesquise por música, artista e álbum
+• Ordenação e filtros para faixas curtas e áudios que não são música
+• Reprodução em segundo plano e controles na tela de bloqueio
+• Widget na tela inicial que mostra a faixa em reprodução
+• Interface em japonês, inglês, português, russo e hindi
+
+Sua música fica no seu dispositivo
+
+Sua biblioteca de música e seu histórico de reprodução não são enviados nem sincronizados com nenhum servidor, e não é preciso criar conta. Para exibir anúncios (Google AdMob) e processar as assinaturas Pro (RevenueCat), informações do dispositivo e da compra são enviadas a essas empresas. Os anúncios podem ser personalizados, conforme seu consentimento e as configurações do dispositivo. Veja a Política de Privacidade para mais detalhes.
+
+O app é gratuito, com um banner de anúncio na versão gratuita. O Pro (assinatura mensal) remove os anúncios.
+
+Não há música incluída. Você precisa de músicas compatíveis disponíveis na biblioteca de mídia do dispositivo que tenha o direito de reproduzir.
+
+Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+#### このバージョンの最新情報（152/4000）
+
+```text
+Agora o app também está disponível em português, russo e hindi. Ele segue o idioma do dispositivo, e você também pode escolher o idioma em Configurações
+```
+
+#### キーワード（99/100）
+
+```text
+música,tocador,offline,aleatório,mix,medley,álbum,artista,biblioteca,mp3,jukebox,widget,faixas,fade
+```
+
+### 3-1.2 ロシア語
+
+#### プロモーション用テキスト（139/170）
+
+```text
+Выберите, с какого места и сколько играет каждая песня. Слушайте коллекцию, как DJ-сет, и вспоминайте забытые любимые треки. Без стриминга.
+```
+
+#### 概要（2948/4000）
+
+```text
+Слушайте свою музыку, как DJ-сет.
+
+Музыкальный плеер RE:TR4CKS построен вокруг режима «Попурри»: каждый трек играет с выбранного вами места и столько секунд, сколько вы зададите. Никакого стриминга: играет музыка из медиатеки устройства, без интернета.
+
+Соединяйте песни одну за другой, и забытые любимые треки вернутся в ротацию. Каждое перемешивание даёт новый микс.
+
+Старые любимцы. Редкие песни с альбомов, которые вы когда-то любили. Треки, о которых вы забыли, что они есть в вашей коллекции. Даже при большой коллекции легко снова и снова слушать одно и то же.
+
+В режиме «Попурри» вы выбираете, с какого места начинается воспроизведение и сколько играет каждый трек. RE:TR4CKS сам проходит по вашей перемешанной музыке, и вы успеваете вспомнить больше песен за меньшее время.
+
+Инструментов диджея, таких как подгонка битов, здесь нет. RE:TR4CKS задуман как плеер в духе музыкального автомата, чтобы слушать вашу коллекцию без остановки.
+
+Когда что-то зацепит, переключитесь на обычное воспроизведение и дослушайте песню целиком.
+
+RE:TR4CKS не про поиск новой музыки. Он про то, чтобы заново открыть музыку, которая у вас уже есть.
+
+Основные возможности
+
+• Воспроизведение музыки из медиатеки устройства без интернета (без стриминга)
+• Режим «Попурри» с настраиваемыми началом, длительностью, нарастанием и затуханием
+• Перемешивание без повторов: сначала играют все треки, и только потом начинается новый круг
+• Прогресс перемешивания сохраняется: можно послушать что-то другое и вернуться на то же место
+• Вкладка «Продолжить» хранит исполнителей, альбомы и наборы песен, которые вы включали, чтобы в любой момент продолжить с того же места
+• Вкладка «Недавние» показывает песни, недавно добавленные в медиатеку устройства, сгруппированные по исполнителю и дню добавления, готовые к воспроизведению
+• Переключение между обычным воспроизведением и «Попурри»
+• Просмотр и поиск по песням, исполнителям и альбомам
+• Сортировка и фильтры для коротких треков и не музыкальных файлов
+• Воспроизведение в фоне и управление с экрана блокировки
+• Виджет на главном экране с текущим треком
+• Интерфейс на японском, английском, португальском, русском и хинди
+
+Ваша музыка остаётся на вашем устройстве
+
+Ваша музыкальная библиотека и история прослушивания не загружаются и не синхронизируются ни с каким сервером, аккаунт не нужен. Чтобы показывать рекламу (Google AdMob) и обрабатывать подписки Pro (RevenueCat), данные об устройстве и покупках передаются этим компаниям. Реклама может быть персонализированной, в зависимости от вашего согласия и настроек устройства. Подробности есть в Политике конфиденциальности.
+
+Приложение бесплатное: в бесплатной версии показывается баннерная реклама. Pro (ежемесячная подписка) отключает рекламу.
+
+Музыка в приложение не входит. Вам нужна подходящая музыка в медиатеке устройства, которую вы вправе воспроизводить.
+
+Условия использования (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+#### このバージョンの最新情報（133/4000）
+
+```text
+Теперь приложение доступно также на португальском, русском и хинди. Оно следует языку устройства, а язык можно выбрать и в настройках
+```
+
+#### キーワード（96/100）
+
+```text
+музыка,плеер,офлайн,перемешать,микс,попурри,альбом,исполнитель,библиотека,mp3,виджет,треки,песни
+```
+
+### 3-1.3 ヒンディー語
+
+#### プロモーション用テキスト（134/170）
+
+```text
+चुनें कि हर गाना कहाँ से शुरू हो और कितनी देर चले। अपनी लाइब्रेरी DJ सेट की तरह सुनें और भूले पसंदीदा गाने फिर खोजें। स्ट्रीमिंग नहीं।
+```
+
+#### 概要（2719/4000）
+
+```text
+अपना संगीत DJ सेट की तरह सुनें।
+
+RE:TR4CKS एक म्यूज़िक प्लेयर है, जो "मेडले" प्लेबैक पर बना है: हर ट्रैक आपके चुने हुए शुरुआती बिंदु से और आपकी चुनी अवधि तक चलता है। इसमें स्ट्रीमिंग नहीं है: यह आपके डिवाइस की मीडिया लाइब्रेरी में मौजूद संगीत ऑफ़लाइन चलाता है।
+
+गानों को एक के बाद एक जोड़ें, और भूले हुए पसंदीदा गाने फिर से सुनने में आने लगते हैं। हर शफ़ल एक नया मिक्स बनाता है।
+
+पुराने पसंदीदा गाने। उन एल्बमों के छिपे हुए गाने, जिन्हें आप कभी बहुत पसंद करते थे। ऐसे ट्रैक, जो लाइब्रेरी में हैं यह आप भूल चुके थे। बड़ा संगीत संग्रह होने पर भी बार-बार वही जाने-पहचाने गाने सुनना आसान है।
+
+मेडले मोड में आप चुनते हैं कि प्लेबैक कहाँ से शुरू हो और हर ट्रैक कितनी देर चले। फिर RE:TR4CKS आपके शफ़ल किए हुए संगीत में अपने आप आगे बढ़ता रहता है, ताकि आप कम समय में अपने संग्रह का ज़्यादा हिस्सा दोबारा सुन सकें।
+
+इसमें बीट मैचिंग जैसे DJ टूल नहीं हैं। RE:TR4CKS जूकबॉक्स जैसा म्यूज़िक प्लेयर है, जो आपकी लाइब्रेरी को बिना रुके सुनने के लिए बना है।
+
+कोई गाना पसंद आए तो सामान्य प्लेबैक पर जाएँ और पूरा गाना सुनें।
+
+RE:TR4CKS नया संगीत खोजने के लिए नहीं है। यह आपके पास पहले से मौजूद संगीत को दोबारा खोजने के लिए है।
+
+मुख्य सुविधाएँ
+
+• डिवाइस की मीडिया लाइब्रेरी में मौजूद संगीत का ऑफ़लाइन प्लेबैक (स्ट्रीमिंग नहीं)
+• शुरुआत, अवधि, फ़ेड इन और फ़ेड आउट बदलने योग्य मेडले प्लेबैक
+• बिना दोहराव का शफ़ल: हर ट्रैक एक बार चलने के बाद ही नया दौर शुरू होता है
+• शफ़ल की प्रगति सुरक्षित रहती है, इसलिए आप कुछ और सुनकर वहीं लौट सकते हैं जहाँ छोड़ा था
+• "जारी रखें" टैब में आपके चलाए कलाकार, एल्बम और एक साथ चुने गए गाने रहते हैं, ताकि आप कभी भी वहीं से सुनना जारी रख सकें
+• "हाल के" टैब में डिवाइस की मीडिया लाइब्रेरी में हाल में जोड़े गए गाने कलाकार और जोड़ने के दिन के अनुसार समूह में दिखते हैं, चलाने के लिए तैयार
+• सामान्य और मेडले प्लेबैक के बीच बदलाव
+• गाने, कलाकार और एल्बम के अनुसार ब्राउज़ और खोज
+• छोटे ट्रैक और संगीत के अलावा ऑडियो के लिए क्रम और फ़िल्टर
+• बैकग्राउंड प्लेबैक और लॉक स्क्रीन से नियंत्रण
+• चल रहे ट्रैक को दिखाने वाला होम स्क्रीन विजेट
+• जापानी, अंग्रेज़ी, पुर्तगाली, रूसी और हिन्दी इंटरफ़ेस
+
+आपका संगीत आपके डिवाइस पर ही रहता है
+
+आपकी म्यूज़िक लाइब्रेरी और सुनने की गतिविधि किसी सर्वर पर अपलोड या सिंक नहीं होती, और खाते की ज़रूरत नहीं है। विज्ञापन दिखाने (Google AdMob) और Pro सदस्यता प्रोसेस करने (RevenueCat) के लिए डिवाइस और खरीदारी की जानकारी उन कंपनियों को भेजी जाती है। आपकी सहमति और डिवाइस की सेटिंग के अनुसार विज्ञापन आपके हिसाब से दिखाए जा सकते हैं। ब्योरे के लिए गोपनीयता नीति देखें।
+
+ऐप मुफ़्त है; मुफ़्त संस्करण में बैनर विज्ञापन दिखता है। Pro (मासिक सदस्यता) विज्ञापन हटा देती है।
+
+संगीत ऐप में शामिल नहीं है। आपके डिवाइस की मीडिया लाइब्रेरी में आपके पास ऐसा संगीत होना चाहिए जिसे चलाने का आपको अधिकार हो।
+
+उपयोग की शर्तें (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+#### このバージョンの最新情報（124/4000）
+
+```text
+ऐप अब पुर्तगाली, रूसी और हिन्दी में भी उपलब्ध है। यह डिवाइस की भाषा के अनुसार चलता है, और आप सेटिंग में भी भाषा चुन सकते हैं
+```
+
+#### キーワード（93/100）
+
+```text
+संगीत,म्यूज़िक,प्लेयर,ऑफ़लाइन,शफ़ल,मिक्स,मेडले,एल्बम,गाने,कलाकार,लाइब्रेरी,mp3,विजेट,जूकबॉक्स
 ```
 
 ## 4. App Reviewに関する情報
