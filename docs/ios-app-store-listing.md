@@ -101,7 +101,7 @@ Music is not included. You need compatible music available in your device’s me
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（次の版。124/4000）
+### このバージョンの最新情報（1.7.0。124/4000）
 
 ```text
 Added Portuguese, Russian and Hindi. The app follows your device language, and you can also choose the language in Settings.
@@ -162,7 +162,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（次の版。62/4000）
+### このバージョンの最新情報（1.7.0。62/4000）
 
 ```text
 ポルトガル語・ロシア語・ヒンディー語の表示に対応しました。端末の言語に合わせて切り替わり、設定から言語を選ぶこともできます。
@@ -178,7 +178,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 
 ## 3-1. ポルトガル語・ロシア語・ヒンディー語のバージョン情報
 
-アプリ本体がこの3言語に対応する版（要件 v2.191〜v2.192）を出すときに、App Store Connectの「アプリ情報」と「バージョン情報」で言語を追加して貼る（App Store Connect上の言語名は「ポルトガル語（ブラジル）」「ロシア語」「ヒンディー語」）。**まだ公開していない（版・リリース日は未定）**。**英語（U.S.）の概要にあった「Japanese and English interface」の行は、利用者の判断（2026-12-24）で削除した**（日本語の概要にはもともと無く、pt・ru・hiの文面にも入れていない）。アプリ名は3言語とも英語・日本語と同じ（サブタイトルは上の1節）。
+アプリ本体がこの3言語に対応する版（要件 v2.191〜v2.192）を出すときに、App Store Connectの「アプリ情報」と「バージョン情報」で言語を追加して貼る（App Store Connect上の言語名は「ポルトガル語（ブラジル）」「ロシア語」「ヒンディー語」）。**まだ公開していない（版は1.7.0。リリース日は未定）**。**英語（U.S.）の概要にあった「Japanese and English interface」の行は、利用者の判断（2026-12-24）で削除した**（日本語の概要にはもともと無く、pt・ru・hiの文面にも入れていない）。アプリ名は3言語とも英語・日本語と同じ（サブタイトルは上の1節）。
 
 文面はネイティブの確認を受けていない（公開前に、読める人に見てもらうのが望ましい）。スクリーンショットは、Androidは`docs/google-play-assets/screenshots/{pt,ru,hi}/`、iOSは`docs/private/app-store-assets/v3/{pt-BR,ru,hi}`（6.5インチは末尾`-6.5`）に作ってある（iOSはiPhone 18 Proの Simulator で撮影。作り方は`docs/requirements.md` 13.10と v2.193。**ロック画面とウィジェットの2枚は、日英の旧キャプチャの流用**で、システムの文字は日本語のまま）。App Store Connectへは未アップロード。**最新情報は、この版の内容だけを書く**（言語を足した旨だけ）。
 
@@ -449,7 +449,7 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 - サポートURL: `https://yskms.github.io/retracks/`
 - マーケティングURL: `https://yskms.github.io/retracks/`
 - プライバシーポリシーURL（英語・日本語共通）: `https://yskms.github.io/retracks/privacy-policy.html`
-- バージョン: `1.5.0`（ビルド29を作成済み）。**`app.json`は、Androidのために1.6.1へ上げてある**（iOSの次のビルドは1.6.1になる。1.6.0・1.6.1の変更〔イコライザーのスライダーと、その並びの入れ替え〕はAndroidだけなので、iOSの掲載文には入れない。iOSに出すものが無いうちは、iOSのビルドを作らない）。1.4.1は、ビルド28で審査を通過して公開済み（2026-12-20、利用者の報告。要件定義書 v2.163）。1.4.0は、ビルド27で審査を通過した（2026-12-15、利用者の報告と、Appleのメール。要件定義書 v2.155）
+- バージョン: `1.5.0`（ビルド29を作成済み）。**`app.json`は1.7.0（Android versionCode 18）へ上げてある**（2026-12-25。iOSの次のビルドも1.7.0になる。1.6.0・1.6.1の変更〔イコライザーのスライダーと、その並びの入れ替え〕はAndroidだけなので、iOSの掲載文には入れない。1.7.0は、ポルトガル語・ロシア語・ヒンディー語の表示への対応で、iOSにも出す）。1.4.1は、ビルド28で審査を通過して公開済み（2026-12-20、利用者の報告。要件定義書 v2.163）。1.4.0は、ビルド27で審査を通過した（2026-12-15、利用者の報告と、Appleのメール。要件定義書 v2.155）
 - 著作権: `2026 yskms`
 - ビルド: 1.5.0はビルド`29`（App Version `1.5.0`、2026-12-22に`eas build --local --profile production`で作成し、検査済み。`build-output/retracks-1.5.0-b29.ipa`。直前のリモート番号は28。同日`eas submit`でApp Store Connectへアップロード〔提出ID `166b3eeb-01f5-43a1-930f-3993c1419e6e`〕）。App Store審査へ提出済み〔2026-12-22、利用者の報告。審査の結果は未確認〕。IPAは削除済み。1.4.1はビルド`28`（公開済み。App Version `1.4.1`、2026-12-15に`eas build --local --profile production`で作成し、検査済み。`build-output/retracks-1.4.1-b28.ipa`。同日`eas submit`でApp Store Connectへアップロード〔提出ID `fbee6f3c-d39b-426b-8a31-20cd2ed2fe99`。Apple側の処理の完了は未確認〕。直前のリモート番号は27）。1.4.0は、下のビルド`26`が`ITMS-91064`でInvalid Binaryになったため、ビルド`27`に差し替えて審査を通過した（2026-12-15、要件定義書 v2.151〜v2.155）。ビルド`26`（App Version `1.4.0`、2026-12-14に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `66efe548-34fa-4426-85eb-e6a3df34e692`〕。TestFlightでの確認は行わず〔利用者の判断〕、App Store審査へ提出済み〔2026-12-14、利用者の報告。審査の結果は未確認〕。直前のリモート番号は25）。1.3.3はビルド25（App Version `1.3.3`、2026-12-10に`eas build --local --profile production`で作成し、2026-12-11に`eas submit`でApp Store Connectへアップロード〔提出ID `0bd4ea92-c2f4-434e-8043-4d38701bd52c`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-12-11、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は24）。1.3.2はビルド24（公開済み。2026-12-11のApp Store Connectの表示が「配信準備完了」。App Version `1.3.2`、2026-10-30に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `62ab4ebe-374f-4994-aeb6-170ad00ee088`〕。TestFlightでの確認とApp Store審査への提出は未。直前のリモート番号は23）。1.3.1はビルド23で公開済み（2026-10-30に利用者の報告で確認。ビルド23：App Version `1.3.1`、2026-10-29に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `34364134-8b47-45ae-9aed-140f68802931`〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-29、いずれも利用者の報告。審査の結果は未確認〕。直前のリモート番号は22）。1.3.0はビルド22で公開済み（2026-10-29に確認、利用者の報告。ビルド22は2026-10-28に`eas build --local --profile production`で作成し、同日`eas submit`でApp Store Connectへアップロード〔提出ID `23d695ba-fb7b-4b59-9d57-050c333d42d6`。EAS側のキューで約20分待った〕。TestFlightで確認済み、App Store審査へ提出済み〔2026-10-28、利用者の報告〕、公開された〔2026-10-29に確認、利用者の報告〕。`appVersionSource: remote`で自動採番、直前のリモート番号は21）。1.2.0はビルド21で公開済み（2026-10-18に作成・アップロード〔提出ID `50dfb682-10fb-458a-96a2-6de76ba6fb58`〕。TestFlightで確認済み、App Store審査へ提出済み、2026-10-20に公開済みを確認〔いずれも利用者の報告〕。直前のリモート番号は20）。1.1.1はビルド18で公開済み（ビルド17は2026-10-02に`eas build --local` → `eas submit`でTestFlightへアップロード）
 - サインインが必要: いいえ
