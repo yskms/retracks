@@ -2,17 +2,28 @@
 
 Play Consoleへ貼る順に並べてある。各ブロックの中身だけを、そのまま貼る。括弧内は字数と上限（2026-12-11時点。直したら数え直す）。
 
-## 1. リリースノート（1.6.1、versionCode 17）
+## 1. リリースノート（次の版。版番号・versionCodeは未定）
 
-リリースの作成画面の「リリースノート」欄。英語・日本語の2言語を、この形（言語タグ付き）で1回に貼る。タグの中は、日本語48字・英語106字（各言語の上限は500）。
+リリースの作成画面の「リリースノート」欄。5言語を、この形（言語タグ付き）で1回に貼る。字数（各言語の上限は500）: en-US 125字、ja-JP 62字、pt-BR 154字、ru-RU 135字、hi-IN 126字。
+
+**今回の版の内容だけを書いた**（言語の追加だけ。1.6.1の文面は、下の履歴にある）。pt・ru・hiの訳は、ネイティブの確認を受けていない。Playの「詳しい説明」などは、この版に合わせて変えるものは無い（アプリ名・説明の言語の追加は、4節）。
 
 ```text
 <en-US>
-• Reordered the equalizer sliders under "Sound" in Settings so treble is at the top and bass at the bottom
+• Added Portuguese, Russian and Hindi. The app follows your device language, and you can also choose the language in Settings
 </en-US>
 <ja-JP>
-・設定の「音質」のイコライザーで、スライダーの並びを、上が高音・下が低音になるよう入れ替えました
+・ポルトガル語・ロシア語・ヒンディー語の表示に対応しました。端末の言語に合わせて切り替わり、設定から言語を選ぶこともできます
 </ja-JP>
+<pt-BR>
+• Agora o app também está disponível em português, russo e hindi. Ele segue o idioma do dispositivo, e você também pode escolher o idioma em Configurações
+</pt-BR>
+<ru-RU>
+• Теперь приложение доступно также на португальском, русском и хинди. Оно следует языку устройства, а язык можно выбрать и в настройках
+</ru-RU>
+<hi-IN>
+• ऐप अब पुर्तगाली, रूसी और हिन्दी में भी उपलब्ध है। यह डिवाइस की भाषा के अनुसार चलता है, और आप सेटिंग में भी भाषा चुन सकते हैं
+</hi-IN>
 ```
 
 ## 2. デフォルト言語（英語 en-US）
@@ -31,7 +42,7 @@ RE:TR4CKS Local Music Player
 Choose where each song starts and how long it plays. Like a DJ set, offline.
 ```
 
-### 詳しい説明（2735/4000）
+### 詳しい説明（2702/4000）
 
 ```text
 Play your own music like a DJ set.
@@ -64,7 +75,6 @@ Key features
 • Equalizer in Settings with per-band sliders and presets (bass boost, treble boost, vocal boost, and more)
 • Background playback and controls from notifications, the lock screen, and headsets
 • Home-screen widget with play/pause, skip, and repeat controls
-• Japanese and English interface
 
 Your music stays on your device
 
@@ -131,32 +141,9 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 
 ## 4. サブ言語（ポルトガル語 pt-BR、ロシア語 ru-RU、ヒンディー語 hi-IN）
 
-アプリ本体がこの3言語に対応する版（`feat/i18n-pt-ru-hi`。要件 v2.191〜v2.192）を出すときに、「ストアの掲載情報」で言語を追加して貼る。**まだ公開していない（版・リリース日は未定）**。en-US・ja-JPの掲載文の「Japanese and English interface」（英語）と、日本語側の同じ趣旨の行は、その版を出すときに「5言語（日本語・英語・ポルトガル語・ロシア語・ヒンディー語）」へ直す（上の2、3節は、いま公開中の文面なので直していない）。
+アプリ本体がこの3言語に対応する版（`feat/i18n-pt-ru-hi`。要件 v2.191〜v2.192）を出すときに、「ストアの掲載情報」で言語を追加して貼る。**まだ公開していない（版・リリース日は未定）**。リリースノートは1節に、5言語まとめて書いてある。**英語・日本語の掲載文にあった「Japanese and English interface」の行は、利用者の判断（2026-12-24）で削除した**（pt・ru・hiの文面にも、同じ趣旨の行は入れていない）。
 
 アプリ名は3言語とも英語・日本語と同じ。文面は、参考にした英語版の構成に沿った翻訳で、ネイティブの確認は受けていない（公開前に、読める人に見てもらうのが望ましい）。ブラジル向けの表現で書いてあり、pt-PT（ポルトガル）の利用者にも、そのまま読める想定。スクリーンショットは`docs/google-play-assets/screenshots/{pt,ru,hi}/`（要件 13.10）。
-
-### 4.0 リリースノート（言語を足す版）
-
-リリースの作成画面の「リリースノート」欄に、この形（言語タグ付き）で貼る。en-US・ja-JPも同じ版に書く（案を含めた）。
-```text
-<en-US>
-• Added Portuguese, Russian and Hindi. The app follows your device language, and you can also choose the language in Settings
-</en-US>
-<ja-JP>
-・ポルトガル語・ロシア語・ヒンディー語の表示に対応しました。端末の言語に合わせて切り替わり、設定から言語を選ぶこともできます
-</ja-JP>
-<pt-BR>
-• Agora o app também está disponível em português, russo e hindi. Ele segue o idioma do dispositivo, e você também pode escolher o idioma em Configurações
-</pt-BR>
-<ru-RU>
-• Теперь приложение доступно также на португальском, русском и хинди. Оно следует языку устройства, а язык можно выбрать и в настройках
-</ru-RU>
-<hi-IN>
-• ऐप अब पुर्तगाली, रूसी और हिन्दी में भी उपलब्ध है। यह डिवाइस की भाषा के अनुसार चलता है, और आप सेटिंग में भी भाषा चुन सकते हैं
-</hi-IN>
-```
-
-字数（各言語の上限は500）: pt-BR 154字, ru-RU 135字, hi-IN 126字。
 
 ### 4.1 ポルトガル語（ブラジル）（pt-BR）
 
@@ -172,7 +159,7 @@ RE:TR4CKS Local Music Player
 Escolha onde cada música começa e quanto toca. Como um set de DJ, offline.
 ```
 
-#### 詳しい説明（3022/4000）
+#### 詳しい説明（2965/4000）
 
 ```text
 Toque suas próprias músicas como em um set de DJ.
@@ -205,7 +192,6 @@ Principais recursos
 • Equalizador nas Configurações, com controles por banda e predefinições (mais graves, mais agudos, mais voz e outras)
 • Reprodução em segundo plano e controles pela notificação, pela tela de bloqueio e por fones de ouvido
 • Widget na tela inicial com reproduzir/pausar, pular faixa e repetir
-• Interface em japonês, inglês, português, russo e hindi
 
 Sua música fica no seu dispositivo
 
@@ -230,7 +216,7 @@ RE:TR4CKS Local Music Player
 Выберите, где начинается каждая песня и сколько она играет. Как DJ-сет, офлайн.
 ```
 
-#### 詳しい説明（3028/4000）
+#### 詳しい説明（2960/4000）
 
 ```text
 Слушайте свою музыку, как DJ-сет.
@@ -263,7 +249,6 @@ RE:TR4CKS не про поиск новой музыки. Он про то, чт
 • Эквалайзер в настройках: ползунки по полосам и пресеты (усиление баса, высоких, вокала и другие)
 • Воспроизведение в фоне и управление из уведомления, с экрана блокировки и с гарнитуры
 • Виджет на главном экране: воспроизведение/пауза, переход к другому треку и повтор
-• Интерфейс на японском, английском, португальском, русском и хинди
 
 Ваша музыка остаётся на вашем устройстве
 
@@ -288,7 +273,7 @@ RE:TR4CKS Local Music Player
 चुनें कि हर गाना कहाँ से शुरू हो और कितनी देर चले। DJ सेट जैसा, ऑफ़लाइन।
 ```
 
-#### 詳しい説明（2724/4000）
+#### 詳しい説明（2668/4000）
 
 ```text
 अपना संगीत DJ सेट की तरह सुनें।
@@ -321,7 +306,6 @@ RE:TR4CKS नया संगीत खोजने के लिए नही�
 • सेटिंग में इक्वलाइज़र: बैंड के अनुसार स्लाइडर और प्रीसेट (बेस बढ़ाएँ, ट्रेबल बढ़ाएँ, वोकल बढ़ाएँ आदि)
 • बैकग्राउंड प्लेबैक, और नोटिफ़िकेशन, लॉक स्क्रीन व हेडसेट से नियंत्रण
 • प्ले/पॉज़, अगला-पिछला ट्रैक और रिपीट वाला होम स्क्रीन विजेट
-• जापानी, अंग्रेज़ी, पुर्तगाली, रूसी और हिन्दी इंटरफ़ेस
 
 आपका संगीत आपके डिवाइस पर ही रहता है
 
@@ -337,6 +321,10 @@ RE:TR4CKS नया संगीत खोजने के लिए नही�
 ## 履歴: リリースノートの方針と過去のリリースノート
 
 公開済みの版の文面は、掲載し直すことはない。次のリリースノートを書くときの参考に、方針と過去の文面を残す（原文は`git log`でも追える）。
+
+### 方針（言語を足す版で採ったもの）
+
+**今回の版の内容だけを書く**（1.4.1からの方針のまま）。中身は、ポルトガル語・ロシア語・ヒンディー語の追加の1行だけ（要件 v2.191・v2.192）。「端末の言語に合わせて切り替わり、設定から選べる」まで1行に入れた（言語の手動切り替えは以前からあるが、新しい言語を足した旨の説明として付けた）。イコライザーなどの前の版の項目は残さない。英語・日本語は**公開する言語どおりの5言語**（`en-US`・`ja-JP`・`pt-BR`・`ru-RU`・`hi-IN`）を1回に貼る。
 
 ### 方針（1.6.1で採ったもの）
 
@@ -485,6 +473,10 @@ versionCode 5（1.2.0）の公開から間もないので、更新前の利用�
 
 ・再生キューから外すときの確認メッセージを、読みやすくしました
 
+#### 1.6.1 リリースノート
+
+・設定の「音質」のイコライザーで、スライダーの並びを、上が高音・下が低音になるよう入れ替えました
+
 ### English（過去）
 
 #### Initial release notes
@@ -570,3 +562,7 @@ Same reason as the Japanese notes: 1.3.0 has just been published, so keep its th
 #### 1.4.1 release notes
 
 • Made the confirmation message for removing a song from the play queue easier to read
+
+#### 1.6.1 release notes
+
+• Reordered the equalizer sliders under "Sound" in Settings so treble is at the top and bass at the bottom

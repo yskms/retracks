@@ -57,7 +57,7 @@ Medley sem parar da sua música
 Choose where each song starts and how long it plays. Play your library like a DJ set and rediscover forgotten favorites. No streaming.
 ```
 
-### 概要（2721/4000）
+### 概要（2688/4000）
 
 ```text
 Play your own music like a DJ set.
@@ -89,7 +89,6 @@ Key features
 • Sorting and filters for short tracks and non-music audio
 • Background playback and lock-screen controls
 • Home-screen widget showing the currently playing track
-• Japanese and English interface
 
 Your music stays on your device
 
@@ -102,10 +101,10 @@ Music is not included. You need compatible music available in your device’s me
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.5.0。132/4000）
+### このバージョンの最新情報（次の版。124/4000）
 
 ```text
-Fixed an issue where, with repeat off, playing the same artist or list again after it had finished stopped after just the last song.
+Added Portuguese, Russian and Hindi. The app follows your device language, and you can also choose the language in Settings.
 ```
 
 ### キーワード（100/100）
@@ -163,10 +162,10 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### このバージョンの最新情報（1.5.0。64/4000）
+### このバージョンの最新情報（次の版。62/4000）
 
 ```text
-リピートOFFで最後まで再生し終えたあと、同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる不具合を修正しました。
+ポルトガル語・ロシア語・ヒンディー語の表示に対応しました。端末の言語に合わせて切り替わり、設定から言語を選ぶこともできます。
 ```
 
 ### キーワード（94/100）
@@ -179,7 +178,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 
 ## 3-1. ポルトガル語・ロシア語・ヒンディー語のバージョン情報
 
-アプリ本体がこの3言語に対応する版（要件 v2.191〜v2.192）を出すときに、App Store Connectの「アプリ情報」と「バージョン情報」で言語を追加して貼る（App Store Connect上の言語名は「ポルトガル語（ブラジル）」「ロシア語」「ヒンディー語」）。**まだ公開していない（版・リリース日は未定）**。英語（U.S.）・日本語の概要の「Japanese and English interface」（英語）と、日本語側の同じ趣旨の行は、その版を出すときに「5言語」へ直す。アプリ名は3言語とも英語・日本語と同じ（サブタイトルは上の1節）。
+アプリ本体がこの3言語に対応する版（要件 v2.191〜v2.192）を出すときに、App Store Connectの「アプリ情報」と「バージョン情報」で言語を追加して貼る（App Store Connect上の言語名は「ポルトガル語（ブラジル）」「ロシア語」「ヒンディー語」）。**まだ公開していない（版・リリース日は未定）**。**英語（U.S.）の概要にあった「Japanese and English interface」の行は、利用者の判断（2026-12-24）で削除した**（日本語の概要にはもともと無く、pt・ru・hiの文面にも入れていない）。アプリ名は3言語とも英語・日本語と同じ（サブタイトルは上の1節）。
 
 文面はネイティブの確認を受けていない（公開前に、読める人に見てもらうのが望ましい）。スクリーンショットは、Androidは作ってある（`docs/google-play-assets/screenshots/{pt,ru,hi}/`）が、**iOS用は作っていない**（iPhone 8では撮れず、SimulatorにはAndroidと同じダミー曲の取り込み手段が無いため。英語の画面のままでよければ、見出しだけ差し替えられる）。**最新情報は、この版の内容だけを書く**（言語を足した旨だけ）。
 
@@ -191,7 +190,7 @@ RE:TR4CKSは、指定した位置から一定時間ずつ曲を再生する「�
 Escolha onde cada música começa e quanto toca. Toque sua biblioteca como em um set de DJ e redescubra favoritos esquecidos. Sem streaming.
 ```
 
-#### 概要（3008/4000）
+#### 概要（2951/4000）
 
 ```text
 Toque suas próprias músicas como em um set de DJ.
@@ -223,7 +222,6 @@ Principais recursos
 • Ordenação e filtros para faixas curtas e áudios que não são música
 • Reprodução em segundo plano e controles na tela de bloqueio
 • Widget na tela inicial que mostra a faixa em reprodução
-• Interface em japonês, inglês, português, russo e hindi
 
 Sua música fica no seu dispositivo
 
@@ -236,10 +234,10 @@ Não há música incluída. Você precisa de músicas compatíveis disponíveis 
 Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-#### このバージョンの最新情報（152/4000）
+#### このバージョンの最新情報（153/4000）
 
 ```text
-Agora o app também está disponível em português, russo e hindi. Ele segue o idioma do dispositivo, e você também pode escolher o idioma em Configurações
+Agora o app também está disponível em português, russo e hindi. Ele segue o idioma do dispositivo, e você também pode escolher o idioma em Configurações.
 ```
 
 #### キーワード（99/100）
@@ -256,7 +254,7 @@ música,tocador,offline,aleatório,mix,medley,álbum,artista,biblioteca,mp3,juke
 Выберите, с какого места и сколько играет каждая песня. Слушайте коллекцию, как DJ-сет, и вспоминайте забытые любимые треки. Без стриминга.
 ```
 
-#### 概要（2948/4000）
+#### 概要（2880/4000）
 
 ```text
 Слушайте свою музыку, как DJ-сет.
@@ -288,7 +286,6 @@ RE:TR4CKS не про поиск новой музыки. Он про то, чт
 • Сортировка и фильтры для коротких треков и не музыкальных файлов
 • Воспроизведение в фоне и управление с экрана блокировки
 • Виджет на главном экране с текущим треком
-• Интерфейс на японском, английском, португальском, русском и хинди
 
 Ваша музыка остаётся на вашем устройстве
 
@@ -301,10 +298,10 @@ RE:TR4CKS не про поиск новой музыки. Он про то, чт
 Условия использования (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-#### このバージョンの最新情報（133/4000）
+#### このバージョンの最新情報（134/4000）
 
 ```text
-Теперь приложение доступно также на португальском, русском и хинди. Оно следует языку устройства, а язык можно выбрать и в настройках
+Теперь приложение доступно также на португальском, русском и хинди. Оно следует языку устройства, а язык можно выбрать и в настройках.
 ```
 
 #### キーワード（96/100）
@@ -321,7 +318,7 @@ RE:TR4CKS не про поиск новой музыки. Он про то, чт
 चुनें कि हर गाना कहाँ से शुरू हो और कितनी देर चले। अपनी लाइब्रेरी DJ सेट की तरह सुनें और भूले पसंदीदा गाने फिर खोजें। स्ट्रीमिंग नहीं।
 ```
 
-#### 概要（2719/4000）
+#### 概要（2663/4000）
 
 ```text
 अपना संगीत DJ सेट की तरह सुनें।
@@ -353,7 +350,6 @@ RE:TR4CKS नया संगीत खोजने के लिए नही�
 • छोटे ट्रैक और संगीत के अलावा ऑडियो के लिए क्रम और फ़िल्टर
 • बैकग्राउंड प्लेबैक और लॉक स्क्रीन से नियंत्रण
 • चल रहे ट्रैक को दिखाने वाला होम स्क्रीन विजेट
-• जापानी, अंग्रेज़ी, पुर्तगाली, रूसी और हिन्दी इंटरफ़ेस
 
 आपका संगीत आपके डिवाइस पर ही रहता है
 
@@ -366,10 +362,10 @@ RE:TR4CKS नया संगीत खोजने के लिए नही�
 उपयोग की शर्तें (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-#### このバージョンの最新情報（124/4000）
+#### このバージョンの最新情報（125/4000）
 
 ```text
-ऐप अब पुर्तगाली, रूसी और हिन्दी में भी उपलब्ध है। यह डिवाइस की भाषा के अनुसार चलता है, और आप सेटिंग में भी भाषा चुन सकते हैं
+ऐप अब पुर्तगाली, रूसी और हिन्दी में भी उपलब्ध है। यह डिवाइस की भाषा के अनुसार चलता है, और आप सेटिंग में भी भाषा चुन सकते हैं.
 ```
 
 #### キーワード（93/100）
@@ -428,6 +424,10 @@ Photo Library APIs are referenced by an included image-processing library. RE:TR
 ## 履歴・設定の記録
 
 RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画面ウィジェット（表示専用）を追加。1.1.1でAdMobバナー広告とRevenueCatによるPro月額購読（広告非表示）を追加。通知操作、指定フォルダ除外はAndroid限定の機能のため、引き続き掲載文へ含めない。
+
+### 最新情報の書き方の方針（言語を足す版）
+
+**今回の版の内容だけを書く**（1.4.1からの方針のまま）。中身は、ポルトガル語・ロシア語・ヒンディー語の追加の1行だけ（要件 v2.191・v2.192）。**言語の追加はiOSにも入るので、Androidの掲載文と同じ趣旨で書く**（イコライザーはAndroidだけなので入れない）。英語（U.S.）・日本語・ポルトガル語（ブラジル）・ロシア語・ヒンディー語の5言語に入れる（3-1節の3言語は、ここで先に書いたものを、その節にも置いてある）。
 
 ### 最新情報の書き方の方針（1.5.0）
 
@@ -516,6 +516,12 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 
 ### 過去の最新情報（英語）
 
+#### 1.5.0（ビルド29。公開済み）
+
+```text
+Fixed an issue where, with repeat off, playing the same artist or list again after it had finished stopped after just the last song.
+```
+
 #### 1.4.1（ビルド28。公開済み）
 
 Made the confirmation message for removing a song from the play queue easier to read.
@@ -577,6 +583,12 @@ Added a banner ad in the free tier. A new Pro monthly subscription removes ads.
 ```
 
 ### 過去の最新情報（日本語）
+
+#### 1.5.0（ビルド29。公開済み）
+
+```text
+リピートOFFで最後まで再生し終えたあと、同じアーティストなどをもう一度再生すると、最後の1曲だけで止まる不具合を修正しました。
+```
 
 #### 1.4.1（ビルド28。公開済み）
 
