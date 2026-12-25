@@ -536,6 +536,7 @@ RE:TR4CKS iOS版のApp Store Connect入力用テキスト。1.1.0でホーム画
 - **pt・ru・hiの版（v3、2026-12-24）**: 合成は`docs/private/app-store-assets/build-assets-v3.sh`、出力は同フォルダの`v3/{pt-BR,ru,hi}`（6.9インチ。6.5インチは`v3/{pt-BR,ru,hi}-6.5`）。
   各7枚（メドレー・シャッフル・続きから・最近追加・ライブラリ・ロック画面・ウィジェット）。画面はiOS Simulatorの実機能キャプチャ（`emulator-capture/ios_capture.py`）。
   ロック画面（Simulatorでは再生中の表示が出せない）とウィジェットは、旧iPhone 8のキャプチャを全言語で流用している。**App Store Connectへは未アップロード**
+- **アップロード用に、v3を言語とインチ数が名前で分かる形へコピーしてある**（2026-12-25）：`docs/private/app-store-assets/upload-1.7.0/{pt-BR,ru,hi}/6.9inch-1290x2796/`と`6.5inch-1284x2778/`（各7枚。中身は`v3/`と同じで、元の`v3/`は残してある）。**App Store Connectの6.9インチの欄には`6.9inch-1290x2796`、6.5インチの欄には`6.5inch-1284x2778`を入れる**（取り違えると「サイズが無効です」になる。6.5インチの欄は1290x2796を受け付けない）。1290x2796は6.9インチの有効なサイズ（Appleの資料）で、画像は8bit RGB・透過なし。
 
 ### 過去の最新情報（英語）
 
