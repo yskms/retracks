@@ -11,17 +11,32 @@
 * { box-sizing: border-box; }
 
 /*
-  背景は、アプリアイコンの色（左上のマゼンタ、中央上の青、右上のシアン）を、暗い地に放射状のグラデーションで
-  重ねたもの（filto-appの紹介ページと同じ作り）。色はアイコンから取った：#DC37E4（マゼンタ）、#11A0F6（青）、#01E1F9（シアン）。
-  カードは不透明度85%の面なので、グラデーションが透けすぎない。
+  背景は、アプリアイコンの色（ピンク寄りのマゼンタ、青、シアン）を、暗い地に放射状のグラデーションで重ねたもの
+  （filto-appの紹介ページと同じ作り）。色はアイコンから取った：#DC37E4（マゼンタ）、#11A0F6（青）、#01E1F9（シアン）。
+  上に3つ、下に3つ（左下がシアン、下の中央寄りが青、右下がマゼンタ）、中ほどの左右の端に2つ（左が青紫、右がピンク）置いて、
+  ページの下まで、長いページでも色が途切れないようにした。
+  **背景は`html`に付ける**：`body`に付けると、ページが短いとき（`body`の高さが画面より低い）に、下端の基準が内容の下端になって
+  しまう。`html`の`min-height: 100%`で、内容が短くても下端を画面の下端にそろえ、`no-repeat`で繰り返しを止める。
+  `background-attachment: fixed`は使わない（iOS Safariが無視し、スクロールも重くなる）。
+  カードは不透明度85%の面なので、色が強くても本文の読みやすさは保たれる。
 */
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 6% -8%, rgb(255 60 205 / 48%) 0, transparent 56rem),
+    radial-gradient(circle at 58% -22%, rgb(70 100 255 / 52%) 0, transparent 58rem),
+    radial-gradient(circle at 100% 2%, rgb(0 205 255 / 36%) 0, transparent 44rem),
+    radial-gradient(circle at -4% 48%, rgb(130 90 255 / 30%) 0, transparent 40rem),
+    radial-gradient(circle at 104% 52%, rgb(255 70 170 / 26%) 0, transparent 38rem),
+    radial-gradient(circle at 0% 104%, rgb(0 205 255 / 40%) 0, transparent 52rem),
+    radial-gradient(circle at 62% 112%, rgb(70 100 255 / 38%) 0, transparent 50rem),
+    radial-gradient(circle at 100% 100%, rgb(255 60 205 / 46%) 0, transparent 54rem),
+    var(--background);
+  background-repeat: no-repeat;
+}
+
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at 8% -10%, rgb(236 64 200 / 26%) 0, transparent 44rem),
-    radial-gradient(circle at 60% -22%, rgb(60 110 250 / 30%) 0, transparent 46rem),
-    radial-gradient(circle at 96% 0, rgb(10 190 250 / 18%) 0, transparent 34rem),
-    var(--background);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Kohinoor Devanagari", "Noto Sans Devanagari", Roboto, sans-serif;
   line-height: 1.65;
