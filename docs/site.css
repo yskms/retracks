@@ -106,15 +106,15 @@ main {
 h1, h2 { line-height: 1.2; }
 h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.75rem); }
 /*
-  ブランド名（h1の「RE:TR4CKS」）は白のままにして、「4」の1文字だけを、アプリのアイコンの色で薄っすら塗る
-  （各ページのHTMLで`<span class="brand-four">4</span>`にしてある）。色はアイコンの三角から取り
-  （#FD4EAA・#C537F0・#4087F9・#00F2F9）、本文の色（#F6F4F1）へ40%だけ寄せた。濃くするときは、寄せる割合を上げる
-  （50%で、ピンクが#FAA1CE、シアンが#7BF3F5）。1文字の中で、左がピンク、右がシアンになる。文字の形で背景を切り抜くので、
-  背景の切り抜きに対応しない古い環境では、`color`の単色（淡い紫）が残る。
+  ブランド名（h1の「RE:TR4CKS」）は白のままにして、「4」の1文字だけを、アプリのアイコンの色で塗る
+  （各ページのHTMLで`<span class="brand-four">4</span>`にしてある）。色はアイコンの三角から取った、ピンク #FD4EAA・
+  紫 #C537F0・青 #4087F9・シアン #00F2F9で、薄めずにそのまま使う。1文字の中で、左がピンク、右がシアンになる。
+  （本文の色へ40%寄せた淡い色〔#F9B2D5・#E2A8F1・#ADC8F4・#94F3F4〕も試したが、利用者の指定で、淡くする前の色にした。）
+  文字の形で背景を切り抜くので、背景の切り抜きに対応しない古い環境では、`color`の単色（紫）が残る。
 */
 .brand-four {
-  color: #e2a8f1;
-  background: linear-gradient(90deg, #f9b2d5 0%, #e2a8f1 36%, #adc8f4 70%, #94f3f4 100%);
+  color: #c537f0;
+  background: linear-gradient(90deg, #fd4eaa 0%, #c537f0 36%, #4087f9 70%, #00f2f9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
