@@ -105,6 +105,21 @@ main {
 
 h1, h2 { line-height: 1.2; }
 h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.75rem); }
+/*
+  ブランド名（h1の「RE:TR4CKS」）は、アプリのアイコンの三角と同じ、ピンク → 紫 → 青 → シアンの順で塗る
+  （色はアイコンの三角から取った。#FD4EAA・#C537F0・#4087F9・#00F2F9）。文字の形で背景を切り抜くので、
+  h1の幅を文字に合わせ（fit-content）、グラデーションが文字の左端から右端までに収まるようにする。
+  幅いっぱいのままだと、文字は左の一部にしかないので、ピンクから紫のあたりまでしか見えない。
+  背景の切り抜きに対応しない古い環境では、`color`の単色（紫）が残る。
+*/
+.hero-copy h1 {
+  width: fit-content;
+  color: #c537f0;
+  background: linear-gradient(90deg, #fd4eaa 0%, #c537f0 36%, #4087f9 70%, #00f2f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 h2 { margin: 0 0 16px; font-size: 1.35rem; }
 p { margin: 0 0 16px; }
 .tagline { margin: 10px 0 0; color: var(--muted); font-size: 1.15rem; }
@@ -189,6 +204,7 @@ footer a { color: var(--muted); }
   main { padding-top: 40px; }
   .lang-switch { margin-top: -16px; }
   .hero { gap: 20px; text-align: center; }
+  .hero-copy h1 { margin-inline: auto; }
   /* 狭い幅では、アイコンを96pxで置く（Solo + Usの紹介ページと揃える） */
   .hero-visual img { width: 96px; height: 96px; aspect-ratio: 1; border: 0; border-radius: 22px; box-shadow: 0 8px 24px rgb(0 0 0 / 38%); margin: 0 auto; }
   .actions { justify-content: center; }
