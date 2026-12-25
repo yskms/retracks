@@ -106,15 +106,13 @@ main {
 h1, h2 { line-height: 1.2; }
 h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.75rem); }
 /*
-  ブランド名（h1の「RE:TR4CKS」）は、アプリのアイコンの三角と同じ、ピンク → 紫 → 青 → シアンの順で、薄っすら塗る。
-  色はアイコンの三角から取り（#FD4EAA・#C537F0・#4087F9・#00F2F9）、本文の色（#F6F4F1）へ40%だけ寄せた
-  （最初は、アイコンの色そのままで塗ったが、派手すぎるという利用者の判断で淡くした。濃くするときは、寄せる割合を上げる。
-  50%で、ピンクが#FAA1CE、シアンが#7BF3F5）。文字の形で背景を切り抜くので、h1の幅を文字に合わせ（fit-content）、
-  グラデーションが文字の左端から右端までに収まるようにする。幅いっぱいのままだと、文字は左の一部にしかないので、
-  ピンクから紫のあたりまでしか見えない。背景の切り抜きに対応しない古い環境では、`color`の単色（淡い紫）が残る。
+  ブランド名（h1の「RE:TR4CKS」）は白のままにして、「4」の1文字だけを、アプリのアイコンの色で薄っすら塗る
+  （各ページのHTMLで`<span class="brand-four">4</span>`にしてある）。色はアイコンの三角から取り
+  （#FD4EAA・#C537F0・#4087F9・#00F2F9）、本文の色（#F6F4F1）へ40%だけ寄せた。濃くするときは、寄せる割合を上げる
+  （50%で、ピンクが#FAA1CE、シアンが#7BF3F5）。1文字の中で、左がピンク、右がシアンになる。文字の形で背景を切り抜くので、
+  背景の切り抜きに対応しない古い環境では、`color`の単色（淡い紫）が残る。
 */
-.hero-copy h1 {
-  width: fit-content;
+.brand-four {
   color: #e2a8f1;
   background: linear-gradient(90deg, #f9b2d5 0%, #e2a8f1 36%, #adc8f4 70%, #94f3f4 100%);
   -webkit-background-clip: text;
@@ -205,7 +203,6 @@ footer a { color: var(--muted); }
   main { padding-top: 40px; }
   .lang-switch { margin-top: -16px; }
   .hero { gap: 20px; text-align: center; }
-  .hero-copy h1 { margin-inline: auto; }
   /* 狭い幅では、アイコンを96pxで置く（Solo + Usの紹介ページと揃える） */
   .hero-visual img { width: 96px; height: 96px; aspect-ratio: 1; border: 0; border-radius: 22px; box-shadow: 0 8px 24px rgb(0 0 0 / 38%); margin: 0 auto; }
   .actions { justify-content: center; }
