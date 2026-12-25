@@ -55,6 +55,10 @@ modules/*/android/build/
 
 # Zenn等への投稿下書き。リポジトリでは公開しない私的メモ置き場
 docs/private/
+# App Store用の素材（スクリーンショット・元画像・合成スクリプト・ダミーライブラリ。旧iPhoneの実機キャプチャを含む）は手元だけに置く。
+# 公開するのは、紹介サイトの元になるヘッダー画像1枚だけ。ほかは既定で無視されるので、新しいファイルを足しても公開されない。
+docs/app-store-assets/*
+!docs/app-store-assets/app_store_header_3840x1646.png
 
 # Google Play用の実機スクリーンショット。楽曲名やアートワークを含むためローカル保管
 docs/google-play-assets/screenshots/

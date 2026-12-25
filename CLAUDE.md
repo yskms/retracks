@@ -18,6 +18,13 @@
   **プライバシーポリシーは、言語を足してもURLを増やさず、`privacy-policy.md`に言語の節を並べる**（URLがアプリ・両ストアに登録済み。
   先頭の言語ジャンプは、kramdown（GFM）が付ける見出しのid〔`#português-brasil`など〕を使うので、見出しの文言を変えるとリンクが切れる）。
 
+- **App Store用の素材（スクリーンショット・元画像・合成スクリプト・ダミーライブラリ）は、`docs/app-store-assets/`の1か所に置く**
+  （`docs/private/`側に`app-store-assets`を作り直さない。2つに分かれていたのを2026-12-25に統合した）。**`.gitignore`は許可リスト方式で、
+  公開（git管理）するのは`app_store_header_3840x1646.png`の1枚だけ**。中に旧iPhoneの実機キャプチャ（個人のライブラリ）があるので、
+  許可リストを外さない・`git add -f`しない。**iOSのスクリーンショットは、1206x2622の1サイズだけ作る**（App Store Connectの
+  「Dynamic Island搭載iPhone（中型ディスプレイ）」の欄。6.5・6.9インチの複数サイズは作らない。1290x2796を入れると「サイズが無効です」。
+  利用者の判断。`docs/requirements.md`のv2.205）。
+
 ## RevenueCat / AdMob（Android/iOS共通）
 
 - RevenueCat（`react-native-purchases`）とAdMob（`react-native-google-mobile-ads`）は
