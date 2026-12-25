@@ -85,6 +85,7 @@ RE:TR4CKSがどのような順序で作られてきたかを、主要な成果�
 | 2026-12-25 | 1.7.0（Android versionCode 18）をPlay Consoleへ提出 | 利用者の報告。AAB（`retracks-1.7.0-vc18.aab`）は、アップロードが済んだので削除した。マネージド公開はオフなので、審査を通れば自動で公開される。iOSは未着手（IPAの作成から）。 |
 | 2026-12-25 | iOS 1.7.0（ビルド30）のIPAを作成・検査 | `main`の`4c99989`から`eas build --local`（Xcode 27）。署名・版・拡張・プライバシーマニフェストは問題なし、`CFBundleLocalizations`は5言語で、pt・ru・hiの権限文言3つが入っている。App Store Connectへのアップロードは、していない（利用者の指示待ち。要件定義書 v2.201）。 |
 | 2026-12-25 | iOS 1.7.0（ビルド30）のIPAをApp Store Connectへアップロード | 利用者の指示。`eas submit`で成功（提出ID `96d294ce-…`）。Apple側の処理の完了は未確認。バージョンページ・3言語の掲載文とスクリーンショットの入力・審査提出は、していない（利用者が行う。要件定義書 v2.202）。 |
+| 2026-12-25 | iOSのpt・ru・hiのアプリ名を、英語・日本語と別の名前にした | App Store Connectで、pt-BRの名前に`RE:TR4CKS Local Music Player`を入れると「すでに使用されています」で保存できなかったため。3言語ともPlayと同じ名前（`Player de Música`・`Музыкальный плеер`・`म्यूज़िक प्लेयर`）にした（`docs/ios-app-store-listing.md`の1節。要件定義書 v2.203）。入力して通るかは、利用者が確かめる。 |
 
 ## リリース履歴
 
